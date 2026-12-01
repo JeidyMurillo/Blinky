@@ -48,6 +48,9 @@ fatiga-visual/
     Calibracion_EAR_pruebas.md  procedimiento de exactitud calibrado vs fijo
     design/                     referencia visual (PNG y React)
   tools/
+    perf_vision.py              ← NUEVO: mide CPU/RAM del pipeline de visión
+    perf_app.py                 ← NUEVO: mide CPU/RAM de la aplicación completa
+    perf_common.py              ← NUEVO: muestreo de CPU/RAM sin dependencias
     nodo_simulado.py            ← NUEVO: publica MQTT falso
     mqtt_latency_test.py        latencia corregida (paho 2.x)
     blink_eval.py               evaluación de EAR y comparación de umbrales
@@ -72,6 +75,20 @@ En Windows se ajusta el DPI al importar `ui/theme.py`.
 - La captura corre en un hilo propio en `vision/camera.py`; la UI solo lee
   el último fotograma con `after()`, nunca bloquea el hilo de Tk.
 - Al cerrar la ventana o apagar la cámara se libera el dispositivo.
+- La captura por defecto es 640x480 @ 15 fps y el análisis se sondea cada
+  50 ms. Si el coste por fotograma sube, `VisionBudget` baja la frecuencia
+  hasta 10 fps y el panel ocular lo indica (`· ahorro N fps`).
+
+## Rendimiento
+
+Resolución, FPS, consumo medido (CPU/RAM) y cómo reproducir las mediciones:
+[`docs/rendimiento_vision.md`](docs/rendimiento_vision.md).
+
+```powershell
+python tools\perf_vision.py --profile baseline --seconds 20 --replay
+python tools\perf_vision.py --profile tuned --seconds 20 --replay
+python tools\perf_app.py --seconds 15
+```
 
 ## Datos y flujo
 
@@ -134,6 +151,7 @@ El detector real vive en `app/src/fatiga_visual/vision/`:
 | Archivo | Función |
 | --- | --- |
 | `camera.py` | Captura la webcam en un hilo y comparte el último frame RGB |
+| `budget.py` | Ajusta la frecuencia de análisis al coste medido por fotograma |
 | `face_landmarks.py` | MediaPipe Face Landmarker + blendshapes `eyeBlink` |
 | `ear.py` | EAR por ojo y EAR medio |
 | `smoothing.py` | Filtro EMA para reducir el temblor del EAR |

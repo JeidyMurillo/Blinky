@@ -2,9 +2,11 @@
 
 camera:
   index: 0
-  width: 1280
-  height: 720
-  fps: 30
+  # 640x480 @ 15 fps: suficiente para EAR/landmarks y ~4x menos píxeles que
+  # 720p. El feed de la UI escala desde esta resolución (ver docs/rendimiento_vision.md).
+  width: 640
+  height: 480
+  fps: 15
 
 session:
   initial_seconds: 0        # cada ejecución empieza en cero
@@ -31,13 +33,13 @@ vision:
   calibration_path: ""      # vacío = app/blinky_calibration.json
   auto_calibrate: true      # recalibrar al iniciar cada sesión
   smoothing_alpha: 0.65     # 1.0 desactiva el suavizado EMA
-  processing_width: 640     # se reduce el frame antes de MediaPipe
+  processing_width: 640     # techo antes de MediaPipe; con 640 de cámara no hay resize
   use_blendshapes: true     # usar eyeBlink como señal auxiliar
   blink_score_threshold: 0.65
   blink_cooldown_seconds: 0.06
   face_grace_seconds: 0.4   # tolerancia a frames sin rostro
   # min_confidence se centralizó en thresholds: (lo consumen visión y motor).
-  overlay_publish_seconds: 0.05  # puntos del overlay enviados a la UI (0 = cada frame)
+  overlay_publish_seconds: 0.10  # puntos del overlay enviados a la UI (0 = cada frame)
   model_path: ""            # vacío = caché del usuario (se descarga una vez)
   allow_model_download: true
 
@@ -97,7 +99,10 @@ ambient:
 runtime:
   source: real              # real = cámara + MediaPipe; simulated = demo sin hardware
   publish_seconds: 0.5
-  frame_interval_ms: 40     # ~25 fps de procesamiento de visión
+  frame_interval_ms: 50     # sondeo a 20 fps; con cámara a 15 da ~15 fps efectivos
+  adaptive_vision: true     # baja a 10 fps si el coste por fotograma sube
+  max_frame_interval_ms: 100  # suelo de 10 fps (24 muestras de calibración < 4 s)
+  cpu_duty_target: 0.25     # fracción objetivo de un núcleo para visión
   auto_start_camera: false  # true si quieres que el pipeline abra la cámara solo
   simulated:
     blink_rate: 18.0

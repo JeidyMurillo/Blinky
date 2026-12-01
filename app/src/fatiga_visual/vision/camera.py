@@ -27,7 +27,11 @@ class CameraStream:
         self.index = index
         self.width = width
         self.height = height
-        self.target_fps = fps
+        self.target_fps = max(1, int(fps))
+        # La API de DirectShow no siempre respeta CAP_PROP_FPS: el hilo de
+        # captura espacia además las lecturas para no decodificar más cuadros
+        # de los necesarios.
+        self._period = 1.0 / self.target_fps
         self._lock = threading.Lock()
         self._stop_event = threading.Event()
         self._thread = None
@@ -121,8 +125,16 @@ class CameraStream:
         last = time.perf_counter()
         count = 0
         failures = 0
+        next_read = time.perf_counter()
         while not self._stop_event.is_set():
+            wait = next_read - time.perf_counter()
+            if wait > 0:
+                # Event.wait despierta enseguida al apagar la cámara.
+                self._stop_event.wait(wait)
+                continue
             ok, frame = cap.read()
+            # Si la lectura tardó más del periodo, no acumulamos retraso.
+            next_read = time.perf_counter() + self._period
             if not ok:
                 failures += 1
                 if failures >= 30:

@@ -26,7 +26,7 @@ except ImportError:
     YAML = None
 
 DEFAULTS = {
-    "camera": {"index": 0, "width": 1280, "height": 720, "fps": 30},
+    "camera": {"index": 0, "width": 640, "height": 480, "fps": 15},
     "session": {
         "initial_seconds": 0,
         "initial_blinks": 0,
@@ -57,7 +57,7 @@ DEFAULTS = {
         "blink_score_threshold": 0.65,
         "blink_cooldown_seconds": 0.06,
         "face_grace_seconds": 0.4,
-        "overlay_publish_seconds": 0.05,
+        "overlay_publish_seconds": 0.10,
         "model_path": "",
         "allow_model_download": True,
     },
@@ -105,7 +105,10 @@ DEFAULTS = {
     "runtime": {
         "source": "real",
         "publish_seconds": 0.5,
-        "frame_interval_ms": 40,
+        "frame_interval_ms": 50,
+        "adaptive_vision": True,
+        "max_frame_interval_ms": 100,
+        "cpu_duty_target": 0.25,
         "auto_start_camera": False,
         "simulated": {
             "blink_rate": 18.0,

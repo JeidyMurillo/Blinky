@@ -315,6 +315,11 @@ class BlinkPanel(ctk.CTkFrame):
             title, fg, dot, text = "Normal", "#e9f8f1", "#39a977", "#2d8a63"
             subtitle = "Deteccion activa"
 
+        # El presupuesto de visión baja la frecuencia de análisis si el equipo
+        # se carga; el aviso evita que parezca un fallo del detector (HU E6).
+        if getattr(status, "degraded", False) and available and camera_running:
+            subtitle += f" · ahorro {getattr(status, 'processing_fps', 0.0):.0f} fps"
+
         self.status_label.configure(text=title, fg=text, bg=fg)
         self.status_pill.configure(fg_color=fg)
         self.status_dot.configure(fg_color=dot)
