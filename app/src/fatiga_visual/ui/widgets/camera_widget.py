@@ -306,10 +306,8 @@ class CameraWidget(ctk.CTkFrame):
             self.placeholder_button.configure(text="Activar camara")
             self.placeholder_button.place(relx=0.5, rely=0.5, anchor="center", y=59)
 
-    def start(self, on_ready):
-        if self.stream.state() in (CameraStream.STARTING, CameraStream.RUNNING):
-            return
-        self._on_ready = on_ready
+    def _prepare_live(self):
+        """Estado común cuando la cámara ya entrega fotogramas."""
         self._dead_reported = False
         self._last_seq = 0
         if self.state is not None and hasattr(self.state, "clear_face_overlay"):
@@ -318,8 +316,44 @@ class CameraWidget(ctk.CTkFrame):
             light_image=self.image_active.cget("light_image"),
             dark_image=self.image_active.cget("dark_image"),
         )
+
+    def _show_live(self):
+        self._state = "on"
+        self.canvas_label.configure(image=self.live_image)
+        self.placeholder_button.place_forget()
+        if self._render_job is None:
+            self._render_job = self.after(15, self._render_tick)
+
+    def start(self, on_ready):
+        if self.stream.state() in (CameraStream.STARTING, CameraStream.RUNNING):
+            return
+        self._on_ready = on_ready
+        self._prepare_live()
         self.stream.start()
         self._start_job = self.after(60, self._poll_start)
+
+    def auto_start(self, on_ready):
+        """Engancha el widget a una cámara abierta por el runtime.
+
+        El pipeline real abre el dispositivo al arrancar, antes de que el
+        usuario interactúe con la vista. Aquí solo conectamos el renderizado y
+        el estado del botón; nunca volvemos a abrir la cámara.
+        """
+        stream_state = self.stream.state()
+        if stream_state == CameraStream.IDLE:
+            return False
+        self._on_ready = on_ready
+        self._prepare_live()
+        if stream_state == CameraStream.RUNNING:
+            self._show_live()
+            callback = self._on_ready
+            self._on_ready = None
+            if callback is not None:
+                callback(True, "")
+            return True
+        self.set_state("connecting")
+        self._start_job = self.after(60, self._poll_auto_start)
+        return True
 
     def _poll_start(self):
         self._start_job = None
@@ -328,10 +362,7 @@ class CameraWidget(ctk.CTkFrame):
             self._start_job = self.after(60, self._poll_start)
             return
         if state == CameraStream.RUNNING:
-            self._state = "on"
-            self.canvas_label.configure(image=self.live_image)
-            self.placeholder_button.place_forget()
-            self._render_job = self.after(15, self._render_tick)
+            self._show_live()
             ok, message = True, ""
         else:
             ok, message = False, self.stream.message()
@@ -339,6 +370,22 @@ class CameraWidget(ctk.CTkFrame):
         self._on_ready = None
         if callback is not None:
             callback(ok, message)
+
+    def _poll_auto_start(self):
+        self._start_job = None
+        state = self.stream.state()
+        if state == CameraStream.STARTING:
+            self._start_job = self.after(60, self._poll_auto_start)
+            return
+        ok = state == CameraStream.RUNNING
+        if ok:
+            self._show_live()
+        else:
+            self.set_state("error")
+        callback = self._on_ready
+        self._on_ready = None
+        if callback is not None:
+            callback(ok, "" if ok else self.stream.message())
 
     def _fresh_overlay(self):
         """Solo dibuja landmarks recientes: un dato viejo no es un rostro."""

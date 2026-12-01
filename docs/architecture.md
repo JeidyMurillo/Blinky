@@ -23,9 +23,12 @@ La fuente de datos se elige en `runtime.source`:
 
 - `ui`: `AppState` simula dentro de la UI.
 - `simulated`: `runtime/simulated.py` publica eventos sin hardware.
-- `real`: `runtime/pipeline.py` conecta cámara, visión, exposición y motor.
-  Es la fuente por defecto. La calibración empieza con el primer rostro y la
-  detección queda suspendida hasta tener el umbral personal.
+- `real`: `runtime/real_pipeline.py` conecta el ESP32 (MQTT), la cámara, la
+  visión, la exposición, el motor de decisión, el storage y la UI sobre el
+  mismo `EventBus`. Es la fuente por defecto y arranca sin intervención manual.
+  `runtime/pipeline.py` es el nodo de visión/exposición/decisión dentro de ese
+  grafo. La calibración empieza con el primer rostro y la detección queda
+  suspendida hasta tener el umbral personal.
 
 ## Responsabilidades
 
@@ -37,7 +40,7 @@ La fuente de datos se elige en `runtime.source`:
 | `exposure` | Presencia, tiempo de sesión, pausas | Reglas de alerta |
 | `ambient` | MQTT y validación del contrato | Abrir ventanas |
 | `decision` | Reglas y recomendaciones | Leer cámara o MQTT directo |
-| `runtime` | Unir fuentes, decidir y publicar | Dibujar o hablar SQL |
+| `runtime` | Unir fuentes, decidir, publicar y arrancar el grafo (IoT + storage + UI) | Dibujar widgets o hablar SQL directamente |
 | `storage` | Esquema SQLite y series | Reglas de negocio |
 | `ui` | Vistas, widgets, tema | Lógica de negocio |
 
@@ -71,6 +74,44 @@ no hay `AmbientReading`: el panel muestra «Sin datos» en vez de un valor falso
 
 Los eventos pueden originarse en hilos distintos (paho, runtime). `AppState`
 los encola y `MainWindow` los consume en el hilo de Tk cada 100 ms.
+
+## Arranque del pipeline real
+
+`runtime/real_pipeline.py` es el único punto de entrada del modo `real`. Su
+método `start()` hace, en este orden:
+
+1. Suscribe `AmbientState` y el escritor de SQLite a `ambient.reading`,
+   `blink.metrics`, `exposure.metrics` y `decision.recommendation`.
+2. Inicia el cliente MQTT del ESP32 (`runtime/iot.py`).
+3. Marca la cámara como activa en `AppState`; `RuntimePipeline` abre el
+   dispositivo automáticamente y la vista de Monitoreo se engancha al feed
+   mediante `MainView._sync_camera()`, sin botón de activación.
+4. Arranca el hilo de visión/exposición/decisión (`runtime/pipeline.py`).
+
+El resultado es un flujo continuo:
+
+```text
+ESP32 -> MQTT -> AmbientReading ----+
+                                    +-> DecisionEngine -> Recommendation
+cámara -> visión -> BlinkMetrics ---+          |
+                    exposure.metrics ----------+
+                         |                     |
+                         +--> EventBus -> AppState -> dashboard
+                         +--> EventBus -> storage -> SQLite
+```
+
+`stop()` revierte el orden: detiene el motor, MQTT y la cámara, y cierra la
+sesión en SQLite. El dashboard nunca escribe ni consulta datos directamente.
+
+### Contrato con el ESP32
+
+El firmware publica `{lux, temperature, humidity, seq}` en `fatiga/ambient`
+(QoS 0, sin retain) y `online/offline` en `fatiga/ambient/status` (QoS 1, con
+retain y LWT), según `contracts/topics.md`. `runtime/iot.py` usa esos mismos
+tópicos desde `settings.yaml`, y `ambient/mqtt_client.py` valida el payload con
+`contracts/ambient.schema.json` antes de publicar `ambient.reading`. Si el nodo
+deja de enviar datos, `AmbientState.latest()` marca la lectura como vencida y
+las reglas ambientales no generan recomendaciones con valores viejos.
 
 ## Persistencia
 
