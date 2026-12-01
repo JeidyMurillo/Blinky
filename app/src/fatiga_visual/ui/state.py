@@ -112,6 +112,9 @@ class AppState:
 
         self._listeners = []
         self._events = queue.Queue()
+        self._pending_wakeup = False
+        # MainWindow asigna un callback seguro para despertar el hilo de Tk.
+        self.wakeup = None
         if bus is not None:
             bus.subscribe("blink.metrics", self.update_blink_metrics)
             bus.subscribe(
@@ -173,6 +176,13 @@ class AppState:
         # Los eventos pueden llegar desde MQTT o desde el runtime. Se encolan
         # para que MainWindow los consuma en el hilo de Tk.
         self._events.put(topic)
+        wakeup = self.wakeup
+        if wakeup is not None and not self._pending_wakeup:
+            self._pending_wakeup = True
+            try:
+                wakeup()
+            except Exception:
+                self._pending_wakeup = False
         for listener in list(self._listeners):
             try:
                 listener(topic)
@@ -180,6 +190,7 @@ class AppState:
                 pass
 
     def drain_events(self):
+        self._pending_wakeup = False
         topics = []
         while True:
             try:
