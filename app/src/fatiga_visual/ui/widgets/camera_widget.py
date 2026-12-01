@@ -37,6 +37,10 @@ class CameraWidget(ctk.CTkFrame):
         self.on_toggle = on_toggle
         self.on_lost = None
         self.stream = stream or CameraStream()
+        self.resolution_label = (
+            f"{max(1, int(self.stream.height))}p - "
+            f"{max(1, int(self.stream.target_fps))} FPS"
+        )
         self.state = state
         self._state = "off"
         self._on_ready = None
@@ -154,13 +158,13 @@ class CameraWidget(ctk.CTkFrame):
             )
 
         if mode == "on":
-            dot, status, right = (67, 220, 156, 255), "CAMARA CONECTADA", "720p - 30 FPS"
+            dot, status, right = (67, 220, 156, 255), "CAMARA CONECTADA", self.resolution_label
         elif mode == "connecting":
             dot, status, right = (235, 154, 74, 255), "CONECTANDO CAMARA", "-"
         elif mode == "error":
             dot, status, right = (201, 110, 91, 255), "CAMARA NO DISPONIBLE", "-"
         else:
-            dot, status, right = (235, 154, 74, 255), "CAMARA EN ESPERA", "720p - 30 FPS"
+            dot, status, right = (235, 154, 74, 255), "CAMARA EN ESPERA", self.resolution_label
 
         od.ellipse([14, 21, 21, 28], fill=dot)
         od.text(

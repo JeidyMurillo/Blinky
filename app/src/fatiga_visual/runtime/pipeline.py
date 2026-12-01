@@ -35,6 +35,7 @@ from fatiga_visual.exposure.exposure_timer import ExposureTimer
 from fatiga_visual.exposure.presence import PresenceTracker
 from fatiga_visual.vision.blink_detector import BlinkDetector
 from fatiga_visual.vision.blink_metrics import BlinkMetricsAggregator
+from fatiga_visual.vision.budget import VisionBudget
 from fatiga_visual.vision.calibration import EarCalibration
 from fatiga_visual.vision.camera import CameraStream
 from fatiga_visual.vision.ear import average_eye_aspect_ratio, eye_aspect_ratios
@@ -117,7 +118,16 @@ class RuntimePipeline:
         self.exposure_bus = ExposureBusPublisher(bus, settings)
         self.publish_seconds = max(0.2, float(settings.get("runtime.publish_seconds", 1.0)))
         self.frame_interval = max(
-            0.0, float(settings.get("runtime.frame_interval_ms", 40)) / 1000.0
+            0.0, float(settings.get("runtime.frame_interval_ms", 66)) / 1000.0
+        )
+        self.budget = VisionBudget(
+            interval=self.frame_interval,
+            max_interval=float(
+                settings.get("runtime.max_frame_interval_ms", 100)
+            )
+            / 1000.0,
+            duty_target=float(settings.get("runtime.cpu_duty_target", 0.25)),
+            enabled=bool(settings.get("runtime.adaptive_vision", True)),
         )
         self.auto_start_camera = bool(settings.get("runtime.auto_start_camera", False))
         self.processing_width = int(settings.get("vision.processing_width", 640))
@@ -221,11 +231,13 @@ class RuntimePipeline:
             if (
                 frame is not None
                 and seq != last_frame_seq
-                and now - last_frame_at >= self.frame_interval
+                and now - last_frame_at >= self.budget.interval
             ):
                 last_frame_seq = seq
                 last_frame_at = now
+                started = time.perf_counter()
                 self._process_frame(frame, now)
+                self.budget.observe(time.perf_counter() - started, now)
 
             if now - last_publish >= self.publish_seconds:
                 elapsed = max(0.0, now - last_publish)
@@ -477,6 +489,8 @@ class RuntimePipeline:
             calibration_progress=self.calibration_progress,
             threshold=self.blink_detector.threshold,
             message=message,
+            processing_fps=self.budget.processing_fps,
+            degraded=self.budget.degraded,
         )
 
         self.bus.publish("blink.metrics", blink)

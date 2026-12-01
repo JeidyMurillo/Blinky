@@ -171,3 +171,5 @@ class VisionStatus:
     calibration_progress: float = 1.0
     threshold: float = 0.21
     message: str = ""
+    processing_fps: float = 0.0  # frecuencia real de análisis de visión
+    degraded: bool = False       # True cuando el presupuesto bajó a modo ahorro
