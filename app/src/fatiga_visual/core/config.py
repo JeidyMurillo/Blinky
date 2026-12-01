@@ -90,7 +90,7 @@ DEFAULTS = {
         "humidity_max": 60,
     },
     "mqtt": {
-        "enabled": True,
+        "enabled": True,  # el pipeline real conecta el ESP32 al arrancar
         "host": "127.0.0.1",
         "port": 1883,
         "keepalive": 30,
@@ -109,7 +109,7 @@ DEFAULTS = {
         "adaptive_vision": True,
         "max_frame_interval_ms": 100,
         "cpu_duty_target": 0.25,
-        "auto_start_camera": False,
+        "auto_start_camera": True,  # la fuente real abre la cámara sin intervención manual
         "simulated": {
             "blink_rate": 18.0,
             "ambient_seconds": 5.0,

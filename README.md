@@ -16,15 +16,18 @@ fatiga-visual/
     requirements.txt
     blinky.db                   SQLite (se crea al arrancar; no se versiona)
     src/fatiga_visual/
-      main.py                   arma el grafo y arranca
+      main.py                   elige fuente; el grafo real vive en runtime/
       core/                     modelos, EventBus, settings
       vision/                   cámara, EAR, landmarks, parpadeo
       exposure/                 presencia, tiempo de sesión, pausas
       ambient/                  MQTT -> AmbientReading
       decision/                 reglas + motor
       runtime/                  ← NUEVO: conecta todas las piezas
-        pipeline.py             fuente real: cámara + visión + motor
+        real_pipeline.py        grafo real completo: IoT + visión + exposición + motor + storage + UI
+        pipeline.py             visión + exposición + motor sobre el bus
         simulated.py            fuente demo: mismos eventos, sin hardware
+        iot.py                  ESP32/MQTT -> AmbientReading -> bus
+        storage_wiring.py       bus -> SQLite (escritor no bloqueante)
       storage/                  ← NUEVO: históricos e informes
         database.py             SQLite, esquema y 2 vistas
         repository.py           guardar muestras / consultar series
@@ -96,6 +99,8 @@ python tools\perf_app.py --seconds 15
 Cámara -> vision -> BlinkMetrics --------\
 Cámara -> presence -> ExposureMetrics ----> runtime/pipeline.py
 ESP32  -> MQTT   -> AmbientReading -----/          |
+                                                    v
+                                       runtime/real_pipeline.py (grafo completo)
                                                    v
                                         decision/engine.py -> Recommendation
                                                    |              |
@@ -109,7 +114,10 @@ ESP32  -> MQTT   -> AmbientReading -----/          |
 - Los módulos publican en `EventBus` (`blink.metrics`, `blink.event`,
   `vision.status`, `exposure.metrics`, `ambient.reading`, `ambient.status`,
   `decision.recommendation`).
-- `runtime/` conecta cámara, visión, exposición y motor. La UI solo consume.
+- `runtime/real_pipeline.py` construye y arranca el grafo completo: suscribe el
+  storage y `AmbientState` antes de conectar el ESP32, abre la cámara, arranca
+  visión/exposición/motor y entrega el estado a la UI. Con cámara y ESP32
+  reales los datos llegan solos al dashboard, sin intervención manual.
 - `ui/state.py` concentra el estado de las tres vistas y encola los eventos;
   `MainWindow` los consume en el hilo de Tk cada 100 ms.
 - `storage/` guarda muestras y expone series diarias. La vista Estadísticas
@@ -126,13 +134,16 @@ runtime:
 
 - `ui`: simulación dentro de `AppState` (comportamiento anterior).
 - `simulated`: `runtime/simulated.py` publica los mismos eventos sin hardware.
-- `real`: `runtime/pipeline.py` usa la cámara compartida con la UI. Si
+- `real`: `runtime/real_pipeline.py` conecta el ESP32 por MQTT, abre la cámara
+  compartida con la UI y arranca el grafo completo sobre el `EventBus`. Si
   MediaPipe o el modelo no están disponibles, cae automáticamente en
   simulación y avisa por consola.
 
-Activa la cámara desde la interfaz de Monitoreo para que el pipeline real
-reciba fotogramas. `runtime.auto_start_camera: true` permite que el pipeline
-abra la cámara por su cuenta.
+No hace falta activar la cámara desde la interfaz: con
+`runtime.auto_start_camera: true` (valor por defecto) el pipeline la abre al
+arrancar y la vista de Monitoreo se engancha sola al feed. Tampoco hace falta
+publicar ni configurar nada a mano: `mqtt.enabled: true` conecta al ESP32 y
+`storage.enabled: true` escribe las muestras en SQLite.
 
 El contador de sesión arranca en cero en cada ejecución, sin importar la fuente
 de datos (`session.initial_*`).
@@ -284,7 +295,8 @@ devuelve una `Recommendation` o `None`; los umbrales viven en `thresholds` de
 | `combined_blink_light` | Poco parpadeo **y** luz inadecuada | `blink-light`: aviso específico que corrige la luz y pide una pausa visual |
 
 Con `runtime.source: real` y MQTT activo, las lecturas del nodo IoT llegan por
-`fatiga/ambient` y `runtime/pipeline.py` se las pasa al motor con
+`fatiga/ambient`, `runtime/iot.py` las publica en el bus y `runtime/pipeline.py`
+se las pasa al motor con
 `ambient_state.latest()`. Si no hay una lectura válida (o está vencida), las
 reglas no emiten nada y el panel muestra «Sin datos» en lugar de valores viejos.
 Los avisos llegan a la vista Recomendaciones por `decision.recommendation` y se
@@ -369,9 +381,14 @@ python -m unittest discover -s tests
 Las pruebas cubren EAR por ojo, histéresis y duración de parpadeos, calibración,
 PERCLOS, cierres largos, cronómetro continuo, detección de pausas y reinicio
 del conteo, pipeline real con detector simulado, extracción y proyección de
-landmarks para el overlay,
-backend de MediaPipe, reglas, bus de eventos, configuración, contrato
-ambiental, almacenamiento y runtime simulado.
+landmarks para el overlay, backend de MediaPipe, reglas, bus de eventos,
+configuración, contrato ambiental, almacenamiento y runtime simulado.
+`tests/test_real_pipeline.py` verifica el grafo completo de extremo a extremo:
+una lectura IoT y un parpadeo de cámara falsos llegan al dashboard y a SQLite
+solo con `start()`, sin pulsar ningún control. También alimenta el cliente MQTT
+real con el payload exacto que publica el firmware (`lux`, `temperature`,
+`humidity`, `seq` en `fatiga/ambient`) y comprueba que termina en el dashboard,
+las recomendaciones y SQLite.
 
 ## Documentación
 

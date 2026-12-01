@@ -33,6 +33,7 @@ from fatiga_visual.ui.theme import (
     label,
 )
 from fatiga_visual.ui.widgets.camera_widget import CameraWidget
+from fatiga_visual.vision.camera import CameraStream
 
 
 class MainView(ctk.CTkFrame):
@@ -215,6 +216,18 @@ class MainView(ctk.CTkFrame):
         )
         self.pause_button.pack(side="right")
 
+    def _sync_camera(self):
+        """Muestra el feed cuando el runtime ya abrió la cámara solo."""
+        if self.camera_on or self._camera_busy:
+            return
+        stream = getattr(self.state, "camera_stream", None)
+        if stream is None or stream.state() not in (CameraStream.STARTING, CameraStream.RUNNING):
+            return
+        self._camera_busy = True
+        self.camera_button.configure(text="Conectando...", state="disabled")
+        self.feed.set_state("connecting")
+        self.feed.auto_start(self._on_camera_ready)
+
     def _toggle_camera(self):
         if self._camera_busy:
             return
@@ -266,6 +279,7 @@ class MainView(ctk.CTkFrame):
 
     def refresh(self, topic=None):
         state = self.state
+        self._sync_camera()
         if state.running:
             self.status_pill.configure(fg_color=GREEN_SOFT)
             self.status_dot.configure(fg_color=GREEN)

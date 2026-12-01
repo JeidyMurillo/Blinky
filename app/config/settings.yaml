@@ -79,7 +79,7 @@ thresholds:
   humidity_max: 60             # %HR: por encima aparece bochorno y riesgo de moho (ASHRAE 55).
 
 mqtt:
-  enabled: false           # true cuando el ESP32 y el broker estén activos
+  enabled: true            # el nodo ESP32 se conecta al arrancar el pipeline real
   host: 127.0.0.1
   port: 1883
   keepalive: 30
@@ -95,7 +95,7 @@ ambient:
 # Fuente de datos del runtime:
 #   ui        -> deja la simulación dentro de AppState (comportamiento anterior)
 #   simulated -> runtime/simulated.py publica eventos sin hardware
-#   real      -> runtime/pipeline.py usa la cámara compartida con la UI
+#   real      -> runtime/real_pipeline.py conecta todo el grafo sobre el bus
 runtime:
   source: real              # real = cámara + MediaPipe; simulated = demo sin hardware
   publish_seconds: 0.5
@@ -103,7 +103,7 @@ runtime:
   adaptive_vision: true     # baja a 10 fps si el coste por fotograma sube
   max_frame_interval_ms: 100  # suelo de 10 fps (24 muestras de calibración < 4 s)
   cpu_duty_target: 0.25     # fracción objetivo de un núcleo para visión
-  auto_start_camera: false  # true si quieres que el pipeline abra la cámara solo
+  auto_start_camera: true   # el pipeline real abre la cámara sin intervención manual
   simulated:
     blink_rate: 18.0
     ambient_seconds: 5.0
