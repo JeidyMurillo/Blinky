@@ -48,6 +48,14 @@ bool bhInit() {
 }
 
 bool bhRead(float &lux) {
+  // One-shot por ciclo: en este montaje el modo continuo devuelve lecturas corruptas.
+  Wire.beginTransmission(BH1750_ADDR);
+  Wire.write(0x01);
+  if (Wire.endTransmission() != 0) return false;
+  Wire.beginTransmission(BH1750_ADDR);
+  Wire.write(0x20);
+  if (Wire.endTransmission() != 0) return false;
+  delay(180);
   if (Wire.requestFrom((uint8_t)BH1750_ADDR, (uint8_t)2) != 2) return false;
   uint8_t hi = Wire.read();
   uint8_t lo = Wire.read();
@@ -87,13 +95,13 @@ void loop() {
     float h = 0;
     bool ok = false;
 
-    if (bhOk && bhRead(lux)) {
+    // shortcut: la 1a transaccion I2C de cada ciclo falla; el reintento repite la medicion completa.
+    if (bhOk && (bhRead(lux) || bhRead(lux))) {
       ok = true;
     }
     if (shtOk) {
-      t = sht.readTemperature();
-      h = sht.readHumidity();
-      if (!isnan(t) && !isnan(h)) {
+      // shortcut: la 1a lectura tras el reposo del bus falla (cableado/pull-ups); reintentar una vez. Revisar si el cableado se hace definitivo.
+      if (sht.readBoth(&t, &h) || sht.readBoth(&t, &h)) {
         ok = true;
       }
     }
@@ -106,7 +114,7 @@ void loop() {
       reading.valid = true;
       publishAmbient(reading);
     } else {
-      Serial.println("Lectura invalida, se omite");
+      Serial.printf("Lectura invalida, se omite (bh=%d sht=%d T=%.2f H=%.2f)\n", bhOk, shtOk, t, h);
     }
   }
 
