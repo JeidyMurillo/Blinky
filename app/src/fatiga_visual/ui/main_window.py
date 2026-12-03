@@ -41,6 +41,9 @@ SWP_FRAMECHANGED = 0x0020
 
 
 class MainWindow(ctk.CTk):
+    DASHBOARD_POLL_MS = 250
+    DASHBOARD_WAKE_EVENT = "<<StateUpdate>>"
+
     def __init__(self, state: AppState, repository=None):
         super().__init__(fg_color=BG)
         self.app_state = state
@@ -62,6 +65,7 @@ class MainWindow(ctk.CTk):
         self._tick_job = None
         self._poll_job = None
         self._pending_borderless = False
+        self._state_wakeup_bound = False
 
         self.protocol("WM_DELETE_WINDOW", self._close)
         self.bind("<Map>", self._on_map)
@@ -70,8 +74,9 @@ class MainWindow(ctk.CTk):
         self._content.pack(fill="both", expand=True)
 
         self.show("monitoring")
+        self._bind_state_wakeup()
         self._tick_job = self.after(1000, self._tick)
-        self._poll_job = self.after(100, self._poll_state)
+        self._poll_job = self.after(self.DASHBOARD_POLL_MS, self._poll_state)
 
     def _build_bar(self):
         bar = ctk.CTkFrame(self, fg_color="#ffffff", corner_radius=0, height=50)
@@ -172,6 +177,35 @@ class MainWindow(ctk.CTk):
             else:
                 button.configure(fg_color="transparent", text_color="#6b7385", hover_color="#f2f2f8")
 
+    def _bind_state_wakeup(self):
+        """Despierta el hilo de Tk cuando llega un evento del bus."""
+        if self._state_wakeup_bound:
+            return
+
+        def wakeup():
+            try:
+                self.event_generate(self.DASHBOARD_WAKE_EVENT, when="tail")
+            except Exception:
+                # Si la ventana ya no existe, el polling de respaldo evita fugas.
+                pass
+
+        self.bind(self.DASHBOARD_WAKE_EVENT, self._on_state_wakeup)
+        self.app_state.wakeup = wakeup
+        self._state_wakeup_bound = True
+
+    def _on_state_wakeup(self, _event=None):
+        self._flush_state_events()
+
+    def _flush_state_events(self):
+        seen = set()
+        for topic in self.app_state.drain_events():
+            if topic in seen:
+                continue
+            seen.add(topic)
+            self._on_state(topic)
+            if topic == "blink":
+                self.after(180, self.app_state.release_blink_visual)
+
     def _on_state(self, topic):
         current = self._views.get(self._current)
         if current is not None:
@@ -180,16 +214,9 @@ class MainWindow(ctk.CTk):
     def _poll_state(self):
         self._poll_job = None
         try:
-            seen = set()
-            for topic in self.app_state.drain_events():
-                if topic in seen:
-                    continue
-                seen.add(topic)
-                self._on_state(topic)
-                if topic == "blink":
-                    self.after(180, self.app_state.release_blink_visual)
+            self._flush_state_events()
         finally:
-            self._poll_job = self.after(100, self._poll_state)
+            self._poll_job = self.after(self.DASHBOARD_POLL_MS, self._poll_state)
 
     def _tick(self):
         self._tick_job = None
@@ -298,4 +325,6 @@ class MainWindow(ctk.CTk):
             except Exception:
                 pass
         self._views.clear()
+        if self._state_wakeup_bound and getattr(self.app_state, "wakeup", None):
+            self.app_state.wakeup = None
         super().destroy()
