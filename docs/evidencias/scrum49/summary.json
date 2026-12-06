@@ -1,0 +1,123 @@
+{
+  "task": "SCRUM-49",
+  "started": "2026-12-05T14:02:19",
+  "ended": "2026-12-05T15:02:24",
+  "duration_minutes": 60.0,
+  "interval_seconds": 5.0,
+  "error": null,
+  "real_vision": true,
+  "mqtt_enabled": true,
+  "sim_node": true,
+  "machine": {
+    "cpu_logical": 8,
+    "cpu_physical": 4,
+    "ram_gb": 23.8,
+    "python": "3.10.0",
+    "platform": "win32"
+  },
+  "db_rows": {
+    "schema_meta": 1,
+    "sessions": 1,
+    "sqlite_sequence": 4,
+    "blink_samples": 7079,
+    "ambient_samples": 1795,
+    "exposure_samples": 7079,
+    "recommendations": 19
+  },
+  "analysis": {
+    "samples": 699,
+    "steady_samples": 630,
+    "warmup_seconds": 360.0,
+    "cpu_pct_one_core": {
+      "mean": 18.24,
+      "p50": 17.9,
+      "p95": 24.3,
+      "max": 39.1,
+      "min": 8.2
+    },
+    "cpu_pct_system": {
+      "mean": 2.28,
+      "p50": 2.24,
+      "p95": 3.04,
+      "max": 4.89,
+      "min": 1.02
+    },
+    "system_cpu_pct": {
+      "mean": 4.48,
+      "p50": 3.6,
+      "p95": 10.3,
+      "max": 28.9,
+      "min": 1.6
+    },
+    "rss_mb": {
+      "mean": 175.63,
+      "p50": 182.2,
+      "p95": 186.3,
+      "max": 191.5,
+      "min": 156.6
+    },
+    "private_mb": {
+      "mean": 471.36,
+      "p50": 471.1,
+      "p95": 473.1,
+      "max": 477.6,
+      "min": 467.0
+    },
+    "threads": {
+      "mean": 40.51,
+      "p50": 40,
+      "p95": 42,
+      "max": 42,
+      "min": 40
+    },
+    "handles": {
+      "mean": 804.53,
+      "p50": 804,
+      "p95": 807,
+      "max": 810,
+      "min": 801
+    },
+    "camera_fps": {
+      "mean": 12.8,
+      "p50": 12.8,
+      "p95": 12.9,
+      "max": 13.0,
+      "min": 12.4
+    },
+    "py_objects": {
+      "mean": 101340.37,
+      "p50": 101300,
+      "p95": 101689,
+      "max": 101810,
+      "min": 101116
+    },
+    "slopes": {
+      "rss_mb_per_hour": -34.48,
+      "private_mb_per_hour": 0.86,
+      "threads_per_hour": -0.86,
+      "handles_per_hour": -0.34,
+      "py_objects_per_hour": 370.0
+    },
+    "first_vs_last_quarter": {
+      "rss_mb": {
+        "first": 183.8,
+        "last": 161.3
+      },
+      "private_mb": {
+        "first": 471.0,
+        "last": 471.7
+      },
+      "threads": {
+        "first": 40.7,
+        "last": 40.3
+      },
+      "handles": {
+        "first": 804.2,
+        "last": 804.5
+      }
+    },
+    "leak_threshold_mb_per_hour": 10.0,
+    "memory_leak_detected": false
+  },
+  "video_persisted": false
+}

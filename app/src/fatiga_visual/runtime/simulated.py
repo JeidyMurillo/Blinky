@@ -28,6 +28,13 @@ from fatiga_visual.decision.engine import DecisionEngine
 from fatiga_visual.exposure.bus import ExposureBusPublisher
 from fatiga_visual.exposure.exposure_timer import ExposureTimer
 
+SCENARIOS = {
+    "normal": {"lux": 420.0, "temperature": 23.4, "humidity": 48.0, "blink_rate": 18.0},
+    "low-light": {"lux": 120.0, "temperature": 23.4, "humidity": 48.0, "blink_rate": 10.0},
+    "hot": {"lux": 500.0, "temperature": 29.5, "humidity": 68.0, "blink_rate": 16.0},
+    "unstable": {"lux": 380.0, "temperature": 24.0, "humidity": 52.0, "blink_rate": 14.0},
+}
+
 
 class SimulatedPipeline:
     def __init__(
@@ -37,6 +44,7 @@ class SimulatedPipeline:
         ambient_state=None,
         is_running=None,
         simulate_ambient=True,
+        scenario=None,
     ):
         self.settings = settings
         self.bus = bus
@@ -44,15 +52,27 @@ class SimulatedPipeline:
         self.is_running = is_running or (lambda: True)
         self.simulate_ambient = simulate_ambient
         self.interval = max(0.05, float(settings.get("runtime.publish_seconds", 1.0)))
-        self.blink_target = float(settings.get("runtime.simulated.blink_rate", 18.0))
-        self.ambient_seconds = max(self.interval, float(settings.get("runtime.simulated.ambient_seconds", 5.0)))
+        self.scenario = str(
+            scenario or settings.get("runtime.simulated.scenario", "normal")
+        ).lower()
+        preset = dict(SCENARIOS.get(self.scenario, SCENARIOS["normal"]))
+        # Un escenario distinto de "normal" (CLI o YAML) prioriza su perfil para
+        # que las alertas y el dashboard sean coherentes sin tocar mas ajustes.
+        use_preset = self.scenario != "normal" or scenario is not None
+        self.blink_target = float(
+            preset["blink_rate"]
+            if use_preset
+            else settings.get("runtime.simulated.blink_rate", preset["blink_rate"])
+        )
+        self.ambient_seconds = max(
+            self.interval, float(settings.get("runtime.simulated.ambient_seconds", 5.0))
+        )
         self._jitter = float(settings.get("runtime.simulated.jitter", 2.0))
-        # Centro de las lecturas ambientales simuladas. Se pueden sacar de rango
-        # desde settings.yaml para probar las recomendaciones sin ESP32.
+        # Centro de las lecturas ambientales simuladas.
         self._ambient_center = (
-            float(settings.get("runtime.simulated.ambient_lux", 420.0)),
-            float(settings.get("runtime.simulated.ambient_temperature", 23.4)),
-            float(settings.get("runtime.simulated.ambient_humidity", 48.0)),
+            float(preset["lux"] if use_preset else settings.get("runtime.simulated.ambient_lux", preset["lux"])),
+            float(preset["temperature"] if use_preset else settings.get("runtime.simulated.ambient_temperature", preset["temperature"])),
+            float(preset["humidity"] if use_preset else settings.get("runtime.simulated.ambient_humidity", preset["humidity"])),
         )
 
         self.timer = ExposureTimer(

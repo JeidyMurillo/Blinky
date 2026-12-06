@@ -280,5 +280,111 @@ class BlinkMetricsBusTests(unittest.TestCase):
         self.assertIn("blink-low", {item.id for item in recommendations})
 
 
+class SimulatedScenarioTests(unittest.TestCase):
+    """SCRUM-40: un escenario define vision/exposicion/ambiente coherentes."""
+
+    def _run(self, scenario, expect_recommendations=True, thresholds=None, wait_ids=None):
+        values = {"runtime": {"publish_seconds": 0.05, "simulated": {"jitter": 0.0}}}
+        if thresholds:
+            values["thresholds"] = thresholds
+        settings = Settings(values)
+        bus = EventBus()
+        ambient = []
+        recommendations = []
+        bus.subscribe("ambient.reading", ambient.append)
+        bus.subscribe("decision.recommendation", recommendations.append)
+        pipeline = SimulatedPipeline(settings, bus, scenario=scenario)
+        pipeline.start()
+        try:
+            self.assertTrue(wait_for(lambda: len(ambient) > 0))
+            if wait_ids:
+                self.assertTrue(
+                    wait_for(lambda: set(wait_ids) <= {r.id for r in recommendations}),
+                    f"no llegaron {wait_ids}: {[r.id for r in recommendations]}",
+                )
+            elif expect_recommendations:
+                self.assertTrue(wait_for(lambda: len(recommendations) > 0))
+        finally:
+            pipeline.stop()
+        return pipeline, ambient[-1], {item.id for item in recommendations}
+
+    def test_low_light_scenario_warns_light_and_low_blink(self):
+        pipeline, reading, ids = self._run("low-light")
+        self.assertLess(reading.lux, 300)
+        self.assertEqual(pipeline.blink_target, 10.0)
+        self.assertIn("light-low", ids)
+
+    def test_hot_scenario_warns_temperature_and_humidity(self):
+        _, reading, ids = self._run("hot")
+        self.assertGreater(reading.temperature_c, 26)
+        self.assertGreater(reading.humidity, 60)
+        self.assertTrue({"temperature-high", "humidity-high"}.issubset(ids))
+
+    def test_low_light_scenario_emits_combined_blink_light(self):
+        _, _, ids = self._run("low-light", wait_ids={"blink-light"})
+        self.assertIn("blink-light", ids)
+
+    def test_unstable_scenario_confirms_sustained_low_blink(self):
+        # Ventana de confirmacion corta para no esperar 60 s en la prueba.
+        thresholds = {
+            "blink_warmup_seconds": 0,
+            "blink_low_window_seconds": 0.2,
+            "blink_low_min_samples": 3,
+        }
+        pipeline, reading, ids = self._run(
+            "unstable", thresholds=thresholds, wait_ids={"blink-low"}
+        )
+        self.assertEqual(pipeline.blink_target, 14.0)
+        self.assertGreaterEqual(reading.lux, 300)
+        self.assertIn("blink-low", ids)
+        self.assertFalse({"light-low", "temperature-high", "humidity-high"} & ids)
+
+    def test_unknown_scenario_falls_back_to_normal_profile(self):
+        settings = Settings({"runtime": {"publish_seconds": 0.05}})
+        pipeline = SimulatedPipeline(settings, EventBus(), scenario="no-existe")
+        self.assertEqual(pipeline.blink_target, 18.0)
+
+    def test_normal_scenario_warns_nothing_ambient(self):
+        _, reading, ids = self._run("normal", expect_recommendations=False)
+        self.assertGreaterEqual(reading.lux, 300)
+        self.assertLessEqual(reading.lux, 1000)
+        self.assertFalse(
+            {"light-low", "light-high", "temperature-high", "humidity-high"} & ids
+        )
+
+
+class MainCliTests(unittest.TestCase):
+    """SCRUM-40: validacion de --scenario y aviso cuando no aplica."""
+
+    def setUp(self):
+        from fatiga_visual import main as main_module
+
+        self.main = main_module
+
+    def test_simulated_flag_with_valid_scenario(self):
+        args = self.main._parse_args(["--simulated", "--scenario", "low-light"])
+        self.assertTrue(args.simulated)
+        self.assertEqual(args.scenario, "low-light")
+
+    def test_invalid_scenario_is_rejected(self):
+        with mock.patch("sys.stderr"), self.assertRaises(SystemExit) as ctx:
+            self.main._parse_args(["--simulated", "--scenario", "lowlight"])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_scenario_with_real_source_warns_and_is_ignored(self):
+        settings = Settings({"runtime": {"source": "real"}})
+        with mock.patch.object(self.main, "load_settings", return_value=settings),                 mock.patch.object(self.main, "_run_real") as run_real,                 mock.patch("sys.stderr") as stderr:
+            self.main.main(["--scenario", "hot"])
+        run_real.assert_called_once_with(settings)
+        written = "".join(call.args[0] for call in stderr.write.call_args_list)
+        self.assertIn("se ignora", written)
+
+    def test_simulated_flag_passes_scenario_to_pipeline(self):
+        settings = Settings({"runtime": {"source": "real"}})
+        with mock.patch.object(self.main, "load_settings", return_value=settings),                 mock.patch.object(self.main, "_run_without_hardware") as run_sim:
+            self.main.main(["--simulated", "--scenario", "hot"])
+        run_sim.assert_called_once_with(settings, "simulated", scenario="hot")
+
+
 if __name__ == "__main__":
     unittest.main()

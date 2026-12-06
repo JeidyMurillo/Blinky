@@ -58,7 +58,7 @@ def main():
     with mock.patch.object(app_main, "load_settings", lambda: settings), mock.patch.object(
         MainWindow, "mainloop", timed_mainloop
     ):
-        app_main.main()
+        app_main.main([])  # sin argv: main.py ahora parsea argumentos propios
     wall = time.monotonic() - started
     sampler.stop()
     summary = sampler.summary(wall)
