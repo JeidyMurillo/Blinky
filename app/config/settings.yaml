@@ -105,6 +105,7 @@ runtime:
   cpu_duty_target: 0.25     # fracción objetivo de un núcleo para visión
   auto_start_camera: true   # el pipeline real abre la cámara sin intervención manual
   simulated:
+    scenario: normal          # normal | low-light | hot | unstable
     blink_rate: 18.0
     ambient_seconds: 5.0
     jitter: 2.0
