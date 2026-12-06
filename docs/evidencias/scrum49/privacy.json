@@ -1,0 +1,223 @@
+{
+  "persistence_api_calls": [],
+  "open_files_seen": [
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\1c31427aae0db24b2639145aa8087739\\ddraw.dll.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\3e98b1bca56b9bd9a4808d66bd997a83\\msacm32.drv.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\81abff1f665315504ea35e9d0912674b\\wdmaud.drv.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\86949bb39e786e60a1e8393ab927365b\\dsound.dll.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\916e0675ef87c1663d33cb3c1e5e5fb4\\KernelBase.dll.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\ba801c41aa4aa1ad2184fabd9e61fcb4\\msvfw32.dll.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\f1ab22292220b9456d82069ca0a909cc\\kernel32.dll.mui",
+    "C:\\Program Files\\WindowsApps\\Microsoft.LanguageExperiencePackes-ES_22621.143.464.0_neutral__8wekyb3d8bbwe\\windows\\System32\\es-ES\\f99c3d98393226c5f5bdab070d889cc2\\MMDevAPI.dll.mui",
+    "C:\\Users\\usuario\\AppData\\Local\\Blinky\\models\\face_landmarker.task",
+    "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\soak.db",
+    "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\soak.db-shm",
+    "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\soak.db-wal",
+    "C:\\Users\\usuario\\AppData\\Local\\Temp\\claude\\s\\227788552506\\scratchpad\\soak60.log",
+    "C:\\Windows\\Fonts\\StaticCache.dat"
+  ],
+  "open_media_files": [],
+  "files_changed_during_session": [
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\127c2f46-da46-40c1-9809-7f80f700f701.tmp",
+      "bytes": 34332,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\2158a861-633b-490f-bb7d-10f3c1ac49ef.tmp",
+      "bytes": 1258192,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\3795ad27-979e-4a44-b772-728ebaa23a74.tmp",
+      "bytes": 3701901,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\56f89522-e7f8-4092-88cb-d3c06bf89dd3.tmp",
+      "bytes": 41570,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\bd06c5fc-bc00-47b8-9817-8ed6bc997479.tmp",
+      "bytes": 3231,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\be362eda-c7a0-4cb5-a159-9b280e9ed3a4.tmp",
+      "bytes": 0,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\cv_debug.log",
+      "bytes": 3855,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\d4837d3a-6964-4cf7-bad8-46e2fa9d7b64.tmp",
+      "bytes": 173613,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\e919f989-d600-4ca4-9868-0b88ac23384f.tmp",
+      "bytes": 581844,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\f2ea05aa-5452-47b4-bc5c-be4e32c36c3b.tmp",
+      "bytes": 0,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\calibration.json",
+      "bytes": 258,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\soak.db",
+      "bytes": 1495040,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\claude\\cache-break-state-c1b8b1f1-8764-4f68-9fad-a7d7fab25dde.json",
+      "bytes": 6166,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\claude\\s\\227788552506\\scratchpad\\soak60.log",
+      "bytes": 273,
+      "media": false
+    },
+    {
+      "area": "temp",
+      "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\remote-file-71752ccfe2464e99\\c3c247d2650b9e9812703cea263cadd9fb0d64e7c87f24655f7c07229d6dcc36\\01a247a523cc-0x8DA40081B2F7F5B",
+      "bytes": 986,
+      "media": false
+    }
+  ],
+  "media_files_changed_during_session": [],
+  "database": {
+    "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\soak.db",
+    "exists": true,
+    "bytes": 1495040,
+    "tables": {
+      "schema_meta": {
+        "rows": 1,
+        "columns": {
+          "key": "TEXT",
+          "value": "TEXT"
+        }
+      },
+      "sessions": {
+        "rows": 1,
+        "columns": {
+          "id": "INTEGER",
+          "started_at": "TEXT",
+          "ended_at": "TEXT",
+          "source": "TEXT"
+        }
+      },
+      "sqlite_sequence": {
+        "rows": 4,
+        "columns": {
+          "name": "",
+          "seq": ""
+        }
+      },
+      "blink_samples": {
+        "rows": 7079,
+        "columns": {
+          "id": "INTEGER",
+          "session_id": "INTEGER",
+          "ts": "TEXT",
+          "blinks": "INTEGER",
+          "blink_rate": "REAL",
+          "eyes_closed": "INTEGER",
+          "ear": "REAL",
+          "mean_blink_duration_ms": "REAL",
+          "inter_blink_seconds": "REAL",
+          "perclos": "REAL",
+          "long_closures": "INTEGER",
+          "confidence": "REAL",
+          "source": "TEXT"
+        }
+      },
+      "ambient_samples": {
+        "rows": 1795,
+        "columns": {
+          "id": "INTEGER",
+          "session_id": "INTEGER",
+          "ts": "TEXT",
+          "lux": "REAL",
+          "temperature_c": "REAL",
+          "humidity": "REAL",
+          "connected": "INTEGER"
+        }
+      },
+      "exposure_samples": {
+        "rows": 7079,
+        "columns": {
+          "id": "INTEGER",
+          "session_id": "INTEGER",
+          "ts": "TEXT",
+          "session_seconds": "INTEGER",
+          "continuous_seconds": "INTEGER",
+          "breaks_taken": "INTEGER",
+          "break_due": "INTEGER"
+        }
+      },
+      "recommendations": {
+        "rows": 19,
+        "columns": {
+          "id": "TEXT",
+          "session_id": "INTEGER",
+          "created_at": "TEXT",
+          "title": "TEXT",
+          "message": "TEXT",
+          "severity": "TEXT",
+          "active": "INTEGER"
+        }
+      }
+    },
+    "blob_columns": [],
+    "blob_values": 0,
+    "max_text_length": 176
+  },
+  "calibration_file": {
+    "path": "C:\\Users\\usuario\\AppData\\Local\\Temp\\blinky_soak_gij9l8i3\\calibration.json",
+    "keys": [
+      "ready",
+      "stats",
+      "threshold",
+      "updated_at"
+    ],
+    "content": {
+      "threshold": 0.1579,
+      "ready": true,
+      "stats": {
+        "samples": 57,
+        "elapsed_seconds": 4.02,
+        "median": 0.2582,
+        "open_ear_p75": 0.2632,
+        "deviation": 0.0097,
+        "threshold": 0.1579
+      },
+      "updated_at": "2026-12-05T15:02:23"
+    }
+  },
+  "video_persisted": false
+}
