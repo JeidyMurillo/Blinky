@@ -448,6 +448,9 @@ venv/
 
 # Calibración EAR aprendida en esta máquina
 blinky_calibration.json
+
+# Preferencias elegidas en la interfaz (cámara, SCRUM-61)
+blinky_prefs.json
 *.tmp
 
 # Grabaciones locales de EAR para evidencia de calibración (SCRUM-23)

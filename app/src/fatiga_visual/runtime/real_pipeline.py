@@ -30,12 +30,13 @@ caer a la fuente simulada, pero se avisa por consola y no se abre la cámara.
 
 from fatiga_visual.ambient.ambient_state import AmbientState
 from fatiga_visual.core.events import EventBus
+from fatiga_visual.core.preferences import camera_index
 from fatiga_visual.runtime.iot import start_mqtt
 from fatiga_visual.runtime.pipeline import RuntimePipeline
 from fatiga_visual.runtime.simulated import SimulatedPipeline
 from fatiga_visual.runtime.storage_wiring import start_storage
 from fatiga_visual.ui.state import AppState
-from fatiga_visual.vision.camera import CameraStream
+from fatiga_visual.vision.camera import CameraStream, pick_live_camera
 
 
 class RealPipeline:
@@ -56,7 +57,9 @@ class RealPipeline:
         self.source = "real"
 
         self.camera = camera if camera is not None else CameraStream(
-            index=int(settings.get("camera.index", 0)),
+            # La última cámara elegida solo si está en vivo: una virtual
+            # apagada (DroidCam sin celular, OBS) entrega un cuadro fijo.
+            index=pick_live_camera(camera_index(settings)),
             width=int(settings.get("camera.width", 1280)),
             height=int(settings.get("camera.height", 720)),
             fps=int(settings.get("camera.fps", 30)),

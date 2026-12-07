@@ -27,6 +27,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+from fatiga_visual.core.preferences import camera_index
 from fatiga_visual.core.models import BlinkEvent, FaceOverlay, PresenceEvent, VisionStatus
 from fatiga_visual.decision.engine import DecisionEngine
 from fatiga_visual.exposure.breaks import BreakDetector
@@ -55,7 +56,7 @@ class RuntimePipeline:
         self.ambient_state = ambient_state
         self.is_running = is_running or (lambda: True)
         self.camera = camera or CameraStream(
-            index=int(settings.get("camera.index", 0)),
+            index=camera_index(settings),
             width=int(settings.get("camera.width", 1280)),
             height=int(settings.get("camera.height", 720)),
             fps=int(settings.get("camera.fps", 30)),
@@ -220,13 +221,27 @@ class RuntimePipeline:
             self._owns_camera = False
             self.camera.stop()
 
+    def _camera_changed(self):
+        """Otra cámara implica otra óptica y otra luz: se recalibra."""
+        self._reset_vision_state()
+        if self.calibration.ready:
+            self.calibration.fallback = self.calibration.threshold_value
+        self.calibration.reset()
+        self._calibration_started = False
+
     def _run(self):
         last_frame_seq = -1
         last_frame_at = 0.0
         last_publish = time.monotonic() - self.publish_seconds
+        camera_index = getattr(self.camera, "index", None)
 
         while not self._stop.is_set():
             now = time.monotonic()
+            current_index = getattr(self.camera, "index", None)
+            if current_index != camera_index:
+                camera_index = current_index
+                last_frame_seq = -1
+                self._camera_changed()
             seq, frame, _fps = self.camera.read_frame()
             if (
                 frame is not None

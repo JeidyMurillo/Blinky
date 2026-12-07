@@ -186,6 +186,16 @@ def render_icon(name, px, color, stroke=1.8):
         line([(5, 12), (19, 12)], w=width + 1)
     elif name == "chevron_right":
         line([(9.5, 5.5), (15.5, 12), (9.5, 18.5)])
+    elif name == "chevron_down":
+        line([(6, 9.5), (12, 15.5), (18, 9.5)])
+    elif name == "refresh":
+        # Arco de ~300° con punta de flecha arriba a la derecha.
+        points = [
+            (12 + 7.5 * math.cos(math.radians(a)), 12 + 7.5 * math.sin(math.radians(a)))
+            for a in range(-60, 241, 10)
+        ]
+        line(points)
+        line([(15.2, 3.6), (15.75, 5.5), (20.3, 4.6)])
 
     img = img.resize((max(8, int(px)), max(8, int(px))), Image.LANCZOS)
     return img

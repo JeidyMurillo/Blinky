@@ -1,7 +1,7 @@
 # Configuración de Blinky. Los valores por defecto viven en core/config.py.
 
 camera:
-  index: 0
+  index: 0                  # cámara inicial; la elegida en la app (SCRUM-61) se guarda en blinky_prefs.json y tiene prioridad
   # 640x480 @ 15 fps: suficiente para EAR/landmarks y ~4x menos píxeles que
   # 720p. El feed de la UI escala desde esta resolución (ver docs/rendimiento_vision.md).
   width: 640
@@ -120,3 +120,6 @@ storage:
   enabled: true
   path: ""                  # vacío = app/blinky.db
   retention_days: 90
+
+preferences:
+  path: ""                  # vacío = app/blinky_prefs.json (cámara elegida en la interfaz)

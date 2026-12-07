@@ -4,8 +4,14 @@ Qué va aquí:
 - Evolución semanal de parpadeos leída desde SQLite.
 - Historial de sesiones guardadas: parpadeo, exposición y alertas.
 - Resumen de la sesión actual y lecturas ambientales desde AppState.
+
+La vista se refresca con cada evento del bus (varias veces por segundo), pero
+el historial guardado cambia mucho más despacio: SQLite se consulta al abrir la
+pestaña y, después, como mucho cada DB_REFRESH_SECONDS. Consultarlo en cada
+evento dejaba la ventana sin responder con historiales grandes.
 """
 
+import time
 import tkinter as tk
 from datetime import datetime
 
@@ -144,15 +150,44 @@ class BlinkChart(tk.Canvas):
             )
 
 
+DB_REFRESH_SECONDS = 5.0
+
+# La página se desplaza; el bloque de arriba conserva la altura que tenía
+# cuando llenaba la ventana, y el historial muestra al menos 10 sesiones.
+TOP_GRID_HEIGHT = 561
+HISTORY_HEADER_HEIGHT = 33  # fila de títulos + separación
+HISTORY_ROW_HEIGHT = 37  # fila de datos + separación
+HISTORY_VISIBLE_ROWS = 10
+# El marco desplazable mete ~6 px de margen a la izquierda y su barra ocupa
+# espacio a la derecha: se descuentan de PAD para que el contenido quede en la
+# misma posición y con el mismo ancho que antes (medido con capturas).
+PAGE_INNER_OFFSET = 6
+PAGE_SCROLLBAR_ROOM = 17
+
+
 class StatsView(ctk.CTkFrame):
     def __init__(self, master, state, repository=None):
         super().__init__(master, fg_color=BG)
         self.state = state
         self.repository = repository
         self._history_signature = None
+        self._last_db_refresh = None
 
-        main = ctk.CTkFrame(self, fg_color="transparent")
-        main.pack(fill="both", expand=True, padx=PAD, pady=(28, 36))
+        self.page = ctk.CTkScrollableFrame(
+            self,
+            fg_color=BG,
+            scrollbar_button_color="#dfe3ea",
+            scrollbar_button_hover_color="#cfd5df",
+        )
+        self.page.pack(
+            fill="both",
+            expand=True,
+            padx=(max(0, PAD - PAGE_INNER_OFFSET), max(0, PAD - PAGE_SCROLLBAR_ROOM)),
+        )
+        main = ctk.CTkFrame(self.page, fg_color="transparent")
+        # La página desplazable añade ~6 px arriba: se descuentan para que el
+        # título quede donde estaba.
+        main.pack(fill="x", expand=True, pady=(22, 36))
 
         header = ctk.CTkFrame(main, fg_color="transparent")
         header.pack(fill="x")
@@ -168,8 +203,10 @@ class StatsView(ctk.CTkFrame):
         period.pack(side="right", anchor="s", pady=(0, 4))
         label(period, "Ultimos 7 dias", 12, "#5a4fd1", True, bg=PURPLE_SOFT).pack(padx=16, pady=6)
 
-        grid = ctk.CTkFrame(main, fg_color="transparent")
-        grid.pack(fill="both", expand=True, pady=(24, 0))
+        grid = ctk.CTkFrame(main, fg_color="transparent", height=TOP_GRID_HEIGHT)
+        grid.pack(fill="x", pady=(24, 0))
+        # Altura fija: dentro de una página desplazable ya no "llena" la ventana.
+        grid.grid_propagate(False)
         grid.grid_columnconfigure(0, weight=2, uniform="stats")
         grid.grid_columnconfigure(1, weight=1, uniform="stats")
         grid.grid_rowconfigure(0, weight=1)
@@ -244,8 +281,13 @@ class StatsView(ctk.CTkFrame):
         self.history_count = label(top, "", 11, "#8b93a2")
         self.history_count.pack(side="right", anchor="n", pady=(2, 0))
 
+        # Alto para HISTORY_VISIBLE_ROWS sesiones; si hay más, la tabla se
+        # desplaza por dentro (con el mouse encima solo se mueve la tabla).
         self.history_body = ctk.CTkScrollableFrame(
-            history_card, fg_color=CARD, scrollbar_button_color="#e1e4eb", height=170
+            history_card,
+            fg_color=CARD,
+            scrollbar_button_color="#e1e4eb",
+            height=HISTORY_HEADER_HEIGHT + HISTORY_ROW_HEIGHT * HISTORY_VISIBLE_ROWS,
         )
         self.history_body.pack(fill="x", padx=12, pady=(10, 14))
 
@@ -348,6 +390,15 @@ class StatsView(ctk.CTkFrame):
             self._history_row(session, index)
 
     def refresh(self, topic=None):
+        now = time.monotonic()
+        # Sin topic = refresco explícito (al abrir la pestaña): siempre lee.
+        stale = self._last_db_refresh is None or now - self._last_db_refresh >= DB_REFRESH_SECONDS
+        if topic is None or stale:
+            self._last_db_refresh = now
+            self._refresh_stored()
+        self._refresh_live()
+
+    def _refresh_stored(self):
         history = self._daily_history()
         self.chart.set_history(history)
         if history:
@@ -367,6 +418,7 @@ class StatsView(ctk.CTkFrame):
             text=f"{len(sessions)} sesiones guardadas" if self.repository else "Sin almacenamiento"
         )
 
+    def _refresh_live(self):
         self.summary["Tiempo activo"].configure(text=format_clock(self.state.session_seconds))
         self.summary["Tiempo continuo"].configure(
             text=format_clock(self.state.continuous_seconds)
