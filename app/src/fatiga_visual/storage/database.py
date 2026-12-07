@@ -84,6 +84,14 @@ CREATE INDEX IF NOT EXISTS idx_blink_ts ON blink_samples(ts);
 CREATE INDEX IF NOT EXISTS idx_ambient_ts ON ambient_samples(ts);
 CREATE INDEX IF NOT EXISTS idx_exposure_ts ON exposure_samples(ts);
 CREATE INDEX IF NOT EXISTS idx_recommendations_created ON recommendations(created_at);
+
+-- El historial de sesiones agrega muestras por session_id. Sin estos índices
+-- cada consulta recorre las tablas completas (~300 ms con 25k muestras) y la
+-- vista de Estadísticas dejaba la ventana sin responder.
+CREATE INDEX IF NOT EXISTS idx_blink_session ON blink_samples(session_id);
+CREATE INDEX IF NOT EXISTS idx_ambient_session ON ambient_samples(session_id);
+CREATE INDEX IF NOT EXISTS idx_exposure_session ON exposure_samples(session_id);
+CREATE INDEX IF NOT EXISTS idx_recommendations_session ON recommendations(session_id);
 """
 
 # Las vistas se recrean en cada arranque para que una actualización del esquema

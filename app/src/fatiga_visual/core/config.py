@@ -121,6 +121,7 @@ DEFAULTS = {
         },
     },
     "storage": {"enabled": True, "path": "", "retention_days": 90},
+    "preferences": {"path": ""},
 }
 
 
