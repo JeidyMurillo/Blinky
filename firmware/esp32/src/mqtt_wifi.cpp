@@ -67,7 +67,18 @@ static bool connectMqtt() {
 
     Serial.println("ok");
     mqtt.publish(MQTT_TOPIC_STATUS, MQTT_STATUS_ONLINE, MQTT_RETAIN_STATUS);
+    mqtt.subscribe(MQTT_TOPIC_PING);
     return true;
+}
+
+static void onMessage(char *topic, byte *payload, unsigned int length) {
+    // payload apunta al buffer interno de PubSubClient; publish lo reescribe.
+    uint8_t copy[256];
+    if (length > sizeof(copy) || strcmp(topic, MQTT_TOPIC_PING) != 0) {
+        return;
+    }
+    memcpy(copy, payload, length);
+    mqtt.publish(MQTT_TOPIC_PONG, copy, length, false);
 }
 
 void networkBegin() {
@@ -78,6 +89,7 @@ void networkBegin() {
     mqtt.setServer(MQTT_HOST, MQTT_PORT);
     mqtt.setKeepAlive(MQTT_KEEPALIVE_SECONDS);
     mqtt.setBufferSize(256);
+    mqtt.setCallback(onMessage);
 }
 
 void networkLoop() {
