@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from fatiga_visual.core.config import DEFAULTS
 from fatiga_visual.core.models import AmbientReading
 from fatiga_visual.ui.panels.ambient_panel import AmbientPanel, AmbientStrip
 
@@ -119,21 +120,32 @@ class AmbientStripTests(unittest.TestCase):
         self.assertEqual(strip.humidity_note.text, "Sin datos")
         self.assertEqual(strip.lux_note.text, "Sin datos")
 
-    def test_strip_marks_readings_outside_configured_range(self):
+    def _refresh_at(self, temperature_c, humidity, lux):
         strip = self._strip()
-        reading = AmbientReading(
+        strip.refresh(AmbientReading(
             timestamp=datetime(2026, 1, 1, 12, 0, 0),
-            lux=60.0,
-            temperature_c=31.0,
-            humidity=75.0,
+            lux=lux,
+            temperature_c=temperature_c,
+            humidity=humidity,
             connected=True,
-        )
+        ))
+        return strip
 
-        strip.refresh(reading)
+    def test_strip_says_direction_below_inside_and_above_each_threshold(self):
+        t = DEFAULTS["thresholds"]
+        below = self._refresh_at(t["temperature_min"] - 1, t["humidity_min"] - 1, t["lux_min"] - 1)
+        inside = self._refresh_at(t["temperature_min"], t["humidity_max"], t["lux_min"])
+        above = self._refresh_at(t["temperature_max"] + 1, t["humidity_max"] + 1, t["lux_max"] + 1)
 
-        self.assertEqual(strip.temperature_note.text, "Fuera de rango")
-        self.assertEqual(strip.humidity_note.text, "Fuera de rango")
-        self.assertEqual(strip.lux_note.text, "Fuera de rango")
+        self.assertEqual(below.temperature_note.text, "Baja: sube la temperatura")
+        self.assertEqual(below.humidity_note.text, "Baja: aire seco")
+        self.assertEqual(below.lux_note.text, "Baja: aumenta la luz")
+        self.assertEqual(inside.temperature_note.text, "Óptima")
+        self.assertEqual(inside.humidity_note.text, "Confortable")
+        self.assertEqual(inside.lux_note.text, "Adecuada")
+        self.assertEqual(above.temperature_note.text, "Alta: ventila o enfría")
+        self.assertEqual(above.humidity_note.text, "Alta: ventila el espacio")
+        self.assertEqual(above.lux_note.text, "Alta: reduce el brillo")
 
     def test_strip_keeps_last_values_when_node_is_offline(self):
         strip = self._strip()
