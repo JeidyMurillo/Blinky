@@ -157,25 +157,23 @@ class AmbientStrip(ctk.CTkFrame):
         offline_color = AMBER_TEXT if not connected else None
         value_color = MUTED_SOFT if not connected else TEXT_STRONG
 
-        temp_min, temp_max = self._threshold("temperature_min")
-        hum_min, hum_max = self._threshold("humidity_min")
-        lux_min, lux_max = self._threshold("lux_min")
-        temp_ok = temp_min <= ambient.temperature_c <= temp_max
-        hum_ok = hum_min <= ambient.humidity <= hum_max
-        lux_ok = lux_min <= ambient.lux <= lux_max
-
-        self.temperature.configure(text=f"{ambient.temperature_c:.1f}", fg=value_color)
-        self.temperature_note.configure(
-            text=offline_note or ("Óptima" if temp_ok else "Fuera de rango"),
-            fg=offline_color or ("#5eb68d" if temp_ok else "#dd8141"),
-        )
-        self.humidity.configure(text=f"{ambient.humidity:.0f}", fg=value_color)
-        self.humidity_note.configure(
-            text=offline_note or ("Confortable" if hum_ok else "Fuera de rango"),
-            fg=offline_color or ("#5eb68d" if hum_ok else "#dd8141"),
-        )
-        self.lux.configure(text=f"{ambient.lux:.0f}", fg=value_color)
-        self.lux_note.configure(
-            text=offline_note or ("Adecuada" if lux_ok else "Fuera de rango"),
-            fg=offline_color or ("#5eb68d" if lux_ok else "#dd8141"),
-        )
+        # Mismo lenguaje que decision/recommendations.py, corto para la columna.
+        for value, note, reading, text, name, ok, low, high in (
+            (self.temperature, self.temperature_note, ambient.temperature_c,
+             f"{ambient.temperature_c:.1f}", "temperature_min",
+             "Óptima", "Baja: sube la temperatura", "Alta: ventila o enfría"),
+            (self.humidity, self.humidity_note, ambient.humidity,
+             f"{ambient.humidity:.0f}", "humidity_min",
+             "Confortable", "Baja: aire seco", "Alta: ventila el espacio"),
+            (self.lux, self.lux_note, ambient.lux,
+             f"{ambient.lux:.0f}", "lux_min",
+             "Adecuada", "Baja: aumenta la luz", "Alta: reduce el brillo"),
+        ):
+            minimum, maximum = self._threshold(name)
+            in_range = minimum <= reading <= maximum
+            message = ok if in_range else (low if reading < minimum else high)
+            value.configure(text=text, fg=value_color)
+            note.configure(
+                text=offline_note or message,
+                fg=offline_color or ("#5eb68d" if in_range else "#dd8141"),
+            )

@@ -157,13 +157,13 @@ class DashboardCases(unittest.TestCase):
         self.assertIn("ptima", norm(self.ambient_strip.temperature_note.cget("text")))
 
     def test_d5_ambient_strip_out_of_range(self):
-        # D5: valores fuera de rango => notas Fuera de rango
+        # D5: valores fuera de rango => la nota indica si está alto o bajo (SCRUM-62)
         reading = AmbientReading(timestamp=datetime.now(), lux=60.0, temperature_c=31.0, humidity=75.0, connected=True)
         ms = self.measure(lambda: self.ambient_strip.refresh(reading))
         self.assertLess(ms, 1000)
-        self.assertIn("Fuera de rango", self.ambient_strip.temperature_note.cget("text"))
-        self.assertIn("Fuera de rango", self.ambient_strip.humidity_note.cget("text"))
-        self.assertIn("Fuera de rango", self.ambient_strip.lux_note.cget("text"))
+        self.assertEqual(self.ambient_strip.temperature_note.cget("text"), "Alta: ventila o enfría")
+        self.assertEqual(self.ambient_strip.humidity_note.cget("text"), "Alta: ventila el espacio")
+        self.assertEqual(self.ambient_strip.lux_note.cget("text"), "Baja: aumenta la luz")
 
     def test_d6_ambient_strip_offline_keeps_last_values(self):
         # D6: offline conserva último valor pero marca Sin señal
