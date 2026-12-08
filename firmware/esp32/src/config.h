@@ -38,6 +38,10 @@
 #define MQTT_STATUS_ONLINE "online"
 #define MQTT_STATUS_OFFLINE "offline"
 
+// Eco para tools/mqtt_latency_test.py --echo (SCRUM-45): ping -> pong sin cambios.
+#define MQTT_TOPIC_PING "fatiga/test/ping"
+#define MQTT_TOPIC_PONG "fatiga/test/pong"
+
 // Bus I2C compartido: BH1750 (luz) + SHT31 (temperatura y humedad).
 #define I2C_SDA 21
 #define I2C_SCL 22

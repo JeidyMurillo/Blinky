@@ -11,8 +11,13 @@ Correcciones respecto a la versión anterior:
 - Calcula media, mediana, p95, mínimo, máximo y pérdidas.
 - Sale con código 1 si no recibe nada.
 
-La latencia incluye app -> broker -> app y sirve para validar el enlace antes
-de la demo. No mide el tiempo del ESP32.
+Sin --echo la latencia es app -> broker -> app y no mide el ESP32.
+Con --echo publica en fatiga/test/ping y el ESP32 devuelve el mismo payload en
+fatiga/test/pong (SCRUM-45): el RTT es una cota superior de la latencia
+ESP32 -> app, sin sincronizar relojes. El ESP32 sigue publicando fatiga/ambient
+mientras tanto, así que se mide con su carga normal.
+
+    python tools/mqtt_latency_test.py --echo --count 300 --interval 0.2 --timeout 10
 """
 
 import argparse
@@ -56,10 +61,14 @@ def main():
     parser.add_argument("--interval", type=float, default=0.1)
     parser.add_argument("--qos", type=int, choices=(0, 1), default=0)
     parser.add_argument("--timeout", type=float, default=5.0)
+    parser.add_argument("--echo", action="store_true",
+                        help="mide ida y vuelta a través del ESP32 (ping/pong)")
     args = parser.parse_args()
 
     run_id = uuid.uuid4().hex[:8]
-    run_topic = f"{args.topic}/{run_id}"
+    publish_topic = subscribe_topic = f"{args.topic}/{run_id}"
+    if args.echo:
+        publish_topic, subscribe_topic = "fatiga/test/ping", "fatiga/test/pong"
     connected = threading.Event()
     subscribed = threading.Event()
     latencies = []
@@ -67,7 +76,7 @@ def main():
     def on_connect(client, userdata, flags, reason_code, properties=None):
         if not _ok(reason_code):
             return
-        client.subscribe(run_topic, qos=args.qos)
+        client.subscribe(subscribe_topic, qos=args.qos)
         connected.set()
 
     def on_subscribe(client, userdata, mid, *args):
@@ -77,6 +86,8 @@ def main():
         try:
             payload = json.loads(message.payload.decode("utf-8"))
             received = time.perf_counter()
+            if payload.get("run") != run_id:
+                return
             latencies.append((received - float(payload["sent"])) * 1000.0)
         except Exception:
             return
@@ -109,7 +120,7 @@ def main():
     for index in range(args.count):
         payload = {"sent": time.perf_counter(), "index": index, "run": run_id}
         info = client.publish(
-            run_topic,
+            publish_topic,
             json.dumps(payload, separators=(",", ":")),
             qos=args.qos,
             retain=False,
@@ -134,7 +145,7 @@ def main():
 
     ordered = sorted(latencies)
     p95_index = min(received - 1, int(round(received * 0.95)) - 1)
-    print(f"tópico:   {run_topic}")
+    print(f"tópico:   {publish_topic} -> {subscribe_topic}")
     print(f"mensajes: {received}/{args.count} (perdidos: {lost})")
     print(f"media:    {statistics.fmean(latencies):.2f} ms")
     print(f"mediana:  {statistics.median(latencies):.2f} ms")
