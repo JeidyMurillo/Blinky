@@ -3,7 +3,7 @@ import tempfile
 import time
 import types
 import unittest
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -23,6 +23,7 @@ from fatiga_visual.storage.repository import Repository
 from fatiga_visual.ui.panels.ambient_panel import AmbientPanel, AmbientStrip
 from fatiga_visual.ui.panels.blink_panel import BlinkPanel
 from fatiga_visual.ui.state import AppState
+from fatiga_visual.ui.theme import ICON_CACHE
 from fatiga_visual.vision.camera import CameraStream
 
 
@@ -110,6 +111,8 @@ class ResilienceCases(unittest.TestCase):
             }
         )
         ctk.set_appearance_mode("light")
+        # Los iconos cacheados de otra clase de pruebas apuntan a un CTk ya destruido.
+        ICON_CACHE.clear()
         try:
             cls.root = ctk.CTk()
             cls.root.withdraw()
@@ -261,6 +264,28 @@ class ResilienceCases(unittest.TestCase):
         panel.refresh(stale)
         self.root.update()
         self.assertIn("Sin datos", norm(panel.status.cget("text")))
+
+    def test_3b_sensor_stops_publishing_while_node_online_ui_marks_stale(self):
+        # Falla real observada: el nodo sigue online pero no publica; la UI no debe quedar congelada.
+        bus, state, panel, strip, _blink = self._make_ui()
+        old = datetime.now() - timedelta(seconds=self.settings.get("ambient.stale_after_seconds") + 1)
+        bus.publish("ambient.reading", AmbientReading(timestamp=old, lux=12.0, temperature_c=27.0, humidity=67.0, connected=True))
+        state.drain_events()
+        self.assertTrue(state.ambient.connected)
+
+        state.tick()
+        self.assertIn("ambient", state.drain_events())
+        strip.refresh(state.ambient)
+        panel.refresh(state.ambient)
+        self.assertFalse(state.ambient.connected)
+        self.assertIn("Sin se", norm(strip.temperature_note.cget("text")))
+        self.assertIn("Sin datos", norm(panel.status.cget("text")))
+
+        # vuelve el sensor: la lectura nueva recupera la UI sin reiniciar
+        bus.publish("ambient.reading", AmbientReading(timestamp=datetime.now(), lux=12.0, temperature_c=27.0, humidity=67.0, connected=True))
+        state.drain_events()
+        state.tick()
+        self.assertTrue(state.ambient.connected)
 
     def test_4_camera_loss_reports_error_and_recovers_without_manual_restart(self):
         # Pérdida de cámara: stream pasa a ERROR, UI/panel lo indica, datos guardados intactos; puede reiniciarse.

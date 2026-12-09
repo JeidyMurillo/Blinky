@@ -27,5 +27,6 @@ class AmbientState:
             received = self._received_at
         if reading is None:
             return None
-        connected = (datetime.now() - received).total_seconds() <= self.stale_after_seconds
+        elapsed = (datetime.now() - received).total_seconds()
+        connected = self.stale_after_seconds > 0 and elapsed <= self.stale_after_seconds
         return reading.__class__(**{**reading.__dict__, "connected": connected})
