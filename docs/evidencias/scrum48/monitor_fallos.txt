@@ -1,0 +1,1673 @@
+09:40:25 DB {'ambient_samples': 449, 'blink_samples': 63816, 'sessions': 17}
+09:40:25 MONITOR conectado al broker rc=Success
+09:40:25 MQTT fatiga/ambient/status online (retain)
+09:40:26 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.04,"humidity":68.39,"seq":529}
+09:40:28 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.03,"humidity":68.37,"seq":530}
+09:40:30 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.03,"humidity":68.33,"seq":531}
+09:40:30 DB {'ambient_samples': 450, 'blink_samples': 63817, 'sessions': 18}
+09:40:31 DB {'ambient_samples': 450, 'blink_samples': 63819, 'sessions': 18}
+09:40:32 MQTT fatiga/ambient {"lux":17.5,"temperature":27.01,"humidity":68.24,"seq":532}
+09:40:32 DB {'ambient_samples': 451, 'blink_samples': 63821, 'sessions': 18}
+09:40:33 DB {'ambient_samples': 451, 'blink_samples': 63823, 'sessions': 18}
+09:40:34 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.01,"humidity":68.13,"seq":533}
+09:40:34 DB {'ambient_samples': 452, 'blink_samples': 63825, 'sessions': 18}
+09:40:35 DB {'ambient_samples': 452, 'blink_samples': 63827, 'sessions': 18}
+09:40:36 MQTT fatiga/ambient {"lux":17.5,"temperature":27.04,"humidity":68.1,"seq":534}
+09:40:36 DB {'ambient_samples': 453, 'blink_samples': 63829, 'sessions': 18}
+09:40:37 DB {'ambient_samples': 453, 'blink_samples': 63831, 'sessions': 18}
+09:40:38 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.03,"humidity":68.08,"seq":535}
+09:40:38 DB {'ambient_samples': 454, 'blink_samples': 63833, 'sessions': 18}
+09:40:39 DB {'ambient_samples': 454, 'blink_samples': 63835, 'sessions': 18}
+09:40:40 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.04,"humidity":68.06,"seq":536}
+09:40:40 DB {'ambient_samples': 455, 'blink_samples': 63838, 'sessions': 18}
+09:40:41 DB {'ambient_samples': 455, 'blink_samples': 63840, 'sessions': 18}
+09:40:42 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.03,"humidity":68.08,"seq":537}
+09:40:42 DB {'ambient_samples': 456, 'blink_samples': 63842, 'sessions': 18}
+09:40:43 DB {'ambient_samples': 456, 'blink_samples': 63844, 'sessions': 18}
+09:40:44 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.03,"humidity":68.08,"seq":538}
+09:40:44 DB {'ambient_samples': 457, 'blink_samples': 63846, 'sessions': 18}
+09:40:45 DB {'ambient_samples': 457, 'blink_samples': 63848, 'sessions': 18}
+09:40:46 MQTT fatiga/ambient {"lux":17.5,"temperature":27.03,"humidity":68.04,"seq":539}
+09:40:46 DB {'ambient_samples': 458, 'blink_samples': 63850, 'sessions': 18}
+09:40:46 ===== ESCENARIO 1: nodo ESP32 cae (reset sostenido 60 s) =====
+09:40:47 DB {'ambient_samples': 458, 'blink_samples': 63852, 'sessions': 18}
+09:40:48 DB {'ambient_samples': 458, 'blink_samples': 63854, 'sessions': 18}
+09:40:49 DB {'ambient_samples': 458, 'blink_samples': 63856, 'sessions': 18}
+09:40:50 DB {'ambient_samples': 458, 'blink_samples': 63858, 'sessions': 18}
+09:40:51 DB {'ambient_samples': 458, 'blink_samples': 63860, 'sessions': 18}
+09:40:52 DB {'ambient_samples': 458, 'blink_samples': 63862, 'sessions': 18}
+09:40:53 DB {'ambient_samples': 458, 'blink_samples': 63864, 'sessions': 18}
+09:40:54 DB {'ambient_samples': 458, 'blink_samples': 63866, 'sessions': 18}
+09:40:55 DB {'ambient_samples': 458, 'blink_samples': 63868, 'sessions': 18}
+09:40:56 DB {'ambient_samples': 458, 'blink_samples': 63870, 'sessions': 18}
+09:40:57 DB {'ambient_samples': 458, 'blink_samples': 63872, 'sessions': 18}
+09:40:58 DB {'ambient_samples': 458, 'blink_samples': 63874, 'sessions': 18}
+09:40:59 DB {'ambient_samples': 458, 'blink_samples': 63876, 'sessions': 18}
+09:41:00 DB {'ambient_samples': 458, 'blink_samples': 63878, 'sessions': 18}
+09:41:01 DB {'ambient_samples': 458, 'blink_samples': 63880, 'sessions': 18}
+09:41:02 DB {'ambient_samples': 458, 'blink_samples': 63882, 'sessions': 18}
+09:41:03 DB {'ambient_samples': 458, 'blink_samples': 63885, 'sessions': 18}
+09:41:04 DB {'ambient_samples': 458, 'blink_samples': 63887, 'sessions': 18}
+09:41:05 DB {'ambient_samples': 458, 'blink_samples': 63889, 'sessions': 18}
+09:41:06 DB {'ambient_samples': 458, 'blink_samples': 63891, 'sessions': 18}
+09:41:07 DB {'ambient_samples': 458, 'blink_samples': 63893, 'sessions': 18}
+09:41:08 DB {'ambient_samples': 458, 'blink_samples': 63895, 'sessions': 18}
+09:41:09 DB {'ambient_samples': 458, 'blink_samples': 63897, 'sessions': 18}
+09:41:10 DB {'ambient_samples': 458, 'blink_samples': 63899, 'sessions': 18}
+09:41:11 DB {'ambient_samples': 458, 'blink_samples': 63901, 'sessions': 18}
+09:41:12 DB {'ambient_samples': 458, 'blink_samples': 63903, 'sessions': 18}
+09:41:13 DB {'ambient_samples': 458, 'blink_samples': 63905, 'sessions': 18}
+09:41:15 DB {'ambient_samples': 458, 'blink_samples': 63907, 'sessions': 18}
+09:41:16 DB {'ambient_samples': 458, 'blink_samples': 63909, 'sessions': 18}
+09:41:17 DB {'ambient_samples': 458, 'blink_samples': 63911, 'sessions': 18}
+09:41:18 DB {'ambient_samples': 458, 'blink_samples': 63913, 'sessions': 18}
+09:41:19 DB {'ambient_samples': 458, 'blink_samples': 63915, 'sessions': 18}
+09:41:20 DB {'ambient_samples': 458, 'blink_samples': 63917, 'sessions': 18}
+09:41:21 DB {'ambient_samples': 458, 'blink_samples': 63919, 'sessions': 18}
+09:41:22 DB {'ambient_samples': 458, 'blink_samples': 63921, 'sessions': 18}
+09:41:23 DB {'ambient_samples': 458, 'blink_samples': 63923, 'sessions': 18}
+09:41:24 DB {'ambient_samples': 458, 'blink_samples': 63925, 'sessions': 18}
+09:41:25 DB {'ambient_samples': 458, 'blink_samples': 63927, 'sessions': 18}
+09:41:26 DB {'ambient_samples': 458, 'blink_samples': 63929, 'sessions': 18}
+09:41:27 DB {'ambient_samples': 458, 'blink_samples': 63932, 'sessions': 18}
+09:41:28 DB {'ambient_samples': 458, 'blink_samples': 63934, 'sessions': 18}
+09:41:29 DB {'ambient_samples': 458, 'blink_samples': 63936, 'sessions': 18}
+09:41:30 DB {'ambient_samples': 458, 'blink_samples': 63938, 'sessions': 18}
+09:41:31 DB {'ambient_samples': 458, 'blink_samples': 63940, 'sessions': 18}
+09:41:31 MQTT fatiga/ambient/status offline
+09:41:32 DB {'ambient_samples': 458, 'blink_samples': 63942, 'sessions': 18}
+09:41:33 DB {'ambient_samples': 458, 'blink_samples': 63944, 'sessions': 18}
+09:41:34 DB {'ambient_samples': 458, 'blink_samples': 63946, 'sessions': 18}
+09:41:35 DB {'ambient_samples': 458, 'blink_samples': 63948, 'sessions': 18}
+09:41:36 DB {'ambient_samples': 458, 'blink_samples': 63950, 'sessions': 18}
+09:41:37 DB {'ambient_samples': 458, 'blink_samples': 63952, 'sessions': 18}
+09:41:38 DB {'ambient_samples': 458, 'blink_samples': 63954, 'sessions': 18}
+09:41:39 DB {'ambient_samples': 458, 'blink_samples': 63956, 'sessions': 18}
+09:41:40 DB {'ambient_samples': 458, 'blink_samples': 63958, 'sessions': 18}
+09:41:41 DB {'ambient_samples': 458, 'blink_samples': 63960, 'sessions': 18}
+09:41:42 DB {'ambient_samples': 458, 'blink_samples': 63962, 'sessions': 18}
+09:41:43 DB {'ambient_samples': 458, 'blink_samples': 63964, 'sessions': 18}
+09:41:44 DB {'ambient_samples': 458, 'blink_samples': 63966, 'sessions': 18}
+09:41:45 DB {'ambient_samples': 458, 'blink_samples': 63968, 'sessions': 18}
+09:41:46 DB {'ambient_samples': 458, 'blink_samples': 63970, 'sessions': 18}
+09:41:46 ===== ESCENARIO 1: ESP32 liberado =====
+09:41:47 DB {'ambient_samples': 458, 'blink_samples': 63972, 'sessions': 18}
+09:41:48 DB {'ambient_samples': 458, 'blink_samples': 63974, 'sessions': 18}
+09:41:49 DB {'ambient_samples': 458, 'blink_samples': 63976, 'sessions': 18}
+09:41:50 DB {'ambient_samples': 458, 'blink_samples': 63978, 'sessions': 18}
+09:41:51 DB {'ambient_samples': 458, 'blink_samples': 63981, 'sessions': 18}
+09:41:52 MQTT fatiga/ambient/status online
+09:41:52 DB {'ambient_samples': 458, 'blink_samples': 63983, 'sessions': 18}
+09:41:53 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.04,"humidity":68.1,"seq":0}
+09:41:53 DB {'ambient_samples': 459, 'blink_samples': 63985, 'sessions': 18}
+09:41:54 DB {'ambient_samples': 459, 'blink_samples': 63987, 'sessions': 18}
+09:41:55 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.07,"humidity":68.09,"seq":1}
+09:41:55 DB {'ambient_samples': 460, 'blink_samples': 63989, 'sessions': 18}
+09:41:56 DB {'ambient_samples': 460, 'blink_samples': 63991, 'sessions': 18}
+09:41:57 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.1,"humidity":68.07,"seq":2}
+09:41:57 DB {'ambient_samples': 461, 'blink_samples': 63993, 'sessions': 18}
+09:41:58 DB {'ambient_samples': 461, 'blink_samples': 63995, 'sessions': 18}
+09:41:59 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.05,"humidity":67.99,"seq":3}
+09:41:59 DB {'ambient_samples': 462, 'blink_samples': 63997, 'sessions': 18}
+09:42:00 DB {'ambient_samples': 462, 'blink_samples': 63999, 'sessions': 18}
+09:42:01 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.04,"humidity":67.88,"seq":4}
+09:42:02 DB {'ambient_samples': 463, 'blink_samples': 64001, 'sessions': 18}
+09:42:03 DB {'ambient_samples': 463, 'blink_samples': 64003, 'sessions': 18}
+09:42:03 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.07,"humidity":67.82,"seq":5}
+09:42:04 DB {'ambient_samples': 464, 'blink_samples': 64005, 'sessions': 18}
+09:42:05 DB {'ambient_samples': 464, 'blink_samples': 64007, 'sessions': 18}
+09:42:05 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.07,"humidity":67.76,"seq":6}
+09:42:06 DB {'ambient_samples': 465, 'blink_samples': 64009, 'sessions': 18}
+09:42:07 DB {'ambient_samples': 465, 'blink_samples': 64011, 'sessions': 18}
+09:42:07 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.08,"humidity":67.75,"seq":7}
+09:42:08 DB {'ambient_samples': 466, 'blink_samples': 64013, 'sessions': 18}
+09:42:09 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.1,"humidity":67.69,"seq":8}
+09:42:09 DB {'ambient_samples': 467, 'blink_samples': 64015, 'sessions': 18}
+09:42:10 DB {'ambient_samples': 467, 'blink_samples': 64017, 'sessions': 18}
+09:42:11 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.1,"humidity":67.71,"seq":9}
+09:42:11 DB {'ambient_samples': 468, 'blink_samples': 64019, 'sessions': 18}
+09:42:12 DB {'ambient_samples': 468, 'blink_samples': 64021, 'sessions': 18}
+09:42:13 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.1,"humidity":67.69,"seq":10}
+09:42:13 DB {'ambient_samples': 469, 'blink_samples': 64023, 'sessions': 18}
+09:42:14 DB {'ambient_samples': 469, 'blink_samples': 64025, 'sessions': 18}
+09:42:15 MQTT fatiga/ambient {"lux":15,"temperature":27.11,"humidity":67.7,"seq":11}
+09:42:15 DB {'ambient_samples': 470, 'blink_samples': 64027, 'sessions': 18}
+09:42:16 DB {'ambient_samples': 470, 'blink_samples': 64030, 'sessions': 18}
+09:42:17 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.07,"humidity":67.64,"seq":12}
+09:42:17 DB {'ambient_samples': 471, 'blink_samples': 64032, 'sessions': 18}
+09:42:18 DB {'ambient_samples': 471, 'blink_samples': 64034, 'sessions': 18}
+09:42:19 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.08,"humidity":67.66,"seq":13}
+09:42:19 DB {'ambient_samples': 472, 'blink_samples': 64036, 'sessions': 18}
+09:42:20 DB {'ambient_samples': 472, 'blink_samples': 64038, 'sessions': 18}
+09:42:21 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.08,"humidity":67.71,"seq":14}
+09:42:21 DB {'ambient_samples': 473, 'blink_samples': 64040, 'sessions': 18}
+09:42:22 DB {'ambient_samples': 473, 'blink_samples': 64042, 'sessions': 18}
+09:42:23 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.1,"humidity":67.78,"seq":15}
+09:42:23 DB {'ambient_samples': 474, 'blink_samples': 64044, 'sessions': 18}
+09:42:24 DB {'ambient_samples': 474, 'blink_samples': 64046, 'sessions': 18}
+09:42:25 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.14,"humidity":68.34,"seq":16}
+09:42:25 DB {'ambient_samples': 475, 'blink_samples': 64048, 'sessions': 18}
+09:42:26 DB {'ambient_samples': 475, 'blink_samples': 64050, 'sessions': 18}
+09:42:27 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.12,"humidity":68.64,"seq":17}
+09:42:27 DB {'ambient_samples': 476, 'blink_samples': 64052, 'sessions': 18}
+09:42:28 DB {'ambient_samples': 476, 'blink_samples': 64054, 'sessions': 18}
+09:42:29 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.14,"humidity":68.75,"seq":18}
+09:42:29 DB {'ambient_samples': 477, 'blink_samples': 64056, 'sessions': 18}
+09:42:30 DB {'ambient_samples': 477, 'blink_samples': 64058, 'sessions': 18}
+09:42:31 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.14,"humidity":68.57,"seq":19}
+09:42:31 DB {'ambient_samples': 478, 'blink_samples': 64060, 'sessions': 18}
+09:42:32 DB {'ambient_samples': 478, 'blink_samples': 64062, 'sessions': 18}
+09:42:33 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.12,"humidity":68.35,"seq":20}
+09:42:33 DB {'ambient_samples': 479, 'blink_samples': 64064, 'sessions': 18}
+09:42:34 DB {'ambient_samples': 479, 'blink_samples': 64066, 'sessions': 18}
+09:42:35 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.16,"humidity":68.47,"seq":21}
+09:42:35 DB {'ambient_samples': 480, 'blink_samples': 64068, 'sessions': 18}
+09:42:36 DB {'ambient_samples': 480, 'blink_samples': 64070, 'sessions': 18}
+09:42:37 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.15,"humidity":68.58,"seq":22}
+09:42:37 DB {'ambient_samples': 481, 'blink_samples': 64072, 'sessions': 18}
+09:42:38 DB {'ambient_samples': 481, 'blink_samples': 64074, 'sessions': 18}
+09:42:39 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.16,"humidity":68.55,"seq":23}
+09:42:39 DB {'ambient_samples': 482, 'blink_samples': 64077, 'sessions': 18}
+09:42:40 DB {'ambient_samples': 482, 'blink_samples': 64079, 'sessions': 18}
+09:42:41 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.16,"humidity":68.5,"seq":24}
+09:42:41 DB {'ambient_samples': 483, 'blink_samples': 64081, 'sessions': 18}
+09:42:42 DB {'ambient_samples': 483, 'blink_samples': 64083, 'sessions': 18}
+09:42:43 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.15,"humidity":68.32,"seq":25}
+09:42:43 DB {'ambient_samples': 484, 'blink_samples': 64085, 'sessions': 18}
+09:42:44 DB {'ambient_samples': 484, 'blink_samples': 64087, 'sessions': 18}
+09:42:45 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.2,"humidity":68.13,"seq":26}
+09:42:45 DB {'ambient_samples': 485, 'blink_samples': 64089, 'sessions': 18}
+09:42:46 DB {'ambient_samples': 485, 'blink_samples': 64091, 'sessions': 18}
+09:42:47 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.16,"humidity":68.01,"seq":27}
+09:42:47 DB {'ambient_samples': 486, 'blink_samples': 64093, 'sessions': 18}
+09:42:48 DB {'ambient_samples': 486, 'blink_samples': 64095, 'sessions': 18}
+09:42:49 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.18,"humidity":67.99,"seq":28}
+09:42:50 DB {'ambient_samples': 487, 'blink_samples': 64097, 'sessions': 18}
+09:42:51 DB {'ambient_samples': 487, 'blink_samples': 64099, 'sessions': 18}
+09:42:51 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.18,"humidity":67.93,"seq":29}
+09:42:52 DB {'ambient_samples': 488, 'blink_samples': 64101, 'sessions': 18}
+09:42:53 DB {'ambient_samples': 488, 'blink_samples': 64103, 'sessions': 18}
+09:42:53 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.2,"humidity":67.93,"seq":30}
+09:42:54 DB {'ambient_samples': 489, 'blink_samples': 64105, 'sessions': 18}
+09:42:55 DB {'ambient_samples': 489, 'blink_samples': 64107, 'sessions': 18}
+09:42:55 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.21,"humidity":67.88,"seq":31}
+09:42:56 DB {'ambient_samples': 490, 'blink_samples': 64109, 'sessions': 18}
+09:42:57 DB {'ambient_samples': 490, 'blink_samples': 64111, 'sessions': 18}
+09:42:57 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.21,"humidity":67.87,"seq":32}
+09:42:58 DB {'ambient_samples': 491, 'blink_samples': 64113, 'sessions': 18}
+09:42:59 DB {'ambient_samples': 491, 'blink_samples': 64115, 'sessions': 18}
+09:42:59 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.22,"humidity":67.79,"seq":33}
+09:43:00 DB {'ambient_samples': 492, 'blink_samples': 64117, 'sessions': 18}
+09:43:01 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.21,"humidity":67.75,"seq":34}
+09:43:01 DB {'ambient_samples': 492, 'blink_samples': 64119, 'sessions': 18}
+09:43:02 DB {'ambient_samples': 493, 'blink_samples': 64121, 'sessions': 18}
+09:43:03 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.2,"humidity":67.69,"seq":35}
+09:43:03 DB {'ambient_samples': 494, 'blink_samples': 64123, 'sessions': 18}
+09:43:04 DB {'ambient_samples': 494, 'blink_samples': 64125, 'sessions': 18}
+09:43:05 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.21,"humidity":67.65,"seq":36}
+09:43:05 DB {'ambient_samples': 495, 'blink_samples': 64128, 'sessions': 18}
+09:43:06 DB {'ambient_samples': 495, 'blink_samples': 64130, 'sessions': 18}
+09:43:07 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.2,"humidity":67.57,"seq":37}
+09:43:07 DB {'ambient_samples': 496, 'blink_samples': 64132, 'sessions': 18}
+09:43:08 DB {'ambient_samples': 496, 'blink_samples': 64134, 'sessions': 18}
+09:43:09 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.22,"humidity":67.5,"seq":38}
+09:43:09 DB {'ambient_samples': 497, 'blink_samples': 64136, 'sessions': 18}
+09:43:10 DB {'ambient_samples': 497, 'blink_samples': 64138, 'sessions': 18}
+09:43:10 MQTT fatiga/ambient/status offline
+09:43:10 MONITOR desconectado del broker
+09:43:11 DB {'ambient_samples': 497, 'blink_samples': 64140, 'sessions': 18}
+09:43:12 DB {'ambient_samples': 497, 'blink_samples': 64142, 'sessions': 18}
+09:43:13 DB {'ambient_samples': 497, 'blink_samples': 64144, 'sessions': 18}
+09:43:14 DB {'ambient_samples': 497, 'blink_samples': 64146, 'sessions': 18}
+09:43:15 DB {'ambient_samples': 497, 'blink_samples': 64148, 'sessions': 18}
+09:43:16 DB {'ambient_samples': 497, 'blink_samples': 64150, 'sessions': 18}
+09:43:17 DB {'ambient_samples': 497, 'blink_samples': 64152, 'sessions': 18}
+09:43:18 DB {'ambient_samples': 497, 'blink_samples': 64154, 'sessions': 18}
+09:43:19 DB {'ambient_samples': 497, 'blink_samples': 64156, 'sessions': 18}
+09:43:20 DB {'ambient_samples': 497, 'blink_samples': 64158, 'sessions': 18}
+09:43:21 DB {'ambient_samples': 497, 'blink_samples': 64160, 'sessions': 18}
+09:43:22 DB {'ambient_samples': 497, 'blink_samples': 64162, 'sessions': 18}
+09:43:23 DB {'ambient_samples': 497, 'blink_samples': 64164, 'sessions': 18}
+09:43:24 DB {'ambient_samples': 497, 'blink_samples': 64166, 'sessions': 18}
+09:43:25 DB {'ambient_samples': 497, 'blink_samples': 64168, 'sessions': 18}
+09:43:26 DB {'ambient_samples': 497, 'blink_samples': 64170, 'sessions': 18}
+09:43:27 DB {'ambient_samples': 497, 'blink_samples': 64173, 'sessions': 18}
+09:43:28 DB {'ambient_samples': 497, 'blink_samples': 64175, 'sessions': 18}
+09:43:29 DB {'ambient_samples': 497, 'blink_samples': 64177, 'sessions': 18}
+09:43:30 DB {'ambient_samples': 497, 'blink_samples': 64179, 'sessions': 18}
+09:43:31 DB {'ambient_samples': 497, 'blink_samples': 64181, 'sessions': 18}
+09:43:32 DB {'ambient_samples': 497, 'blink_samples': 64183, 'sessions': 18}
+09:43:33 DB {'ambient_samples': 497, 'blink_samples': 64185, 'sessions': 18}
+09:43:34 DB {'ambient_samples': 497, 'blink_samples': 64187, 'sessions': 18}
+09:43:35 DB {'ambient_samples': 497, 'blink_samples': 64189, 'sessions': 18}
+09:43:36 DB {'ambient_samples': 497, 'blink_samples': 64191, 'sessions': 18}
+09:43:37 DB {'ambient_samples': 497, 'blink_samples': 64193, 'sessions': 18}
+09:43:39 DB {'ambient_samples': 497, 'blink_samples': 64195, 'sessions': 18}
+09:43:40 DB {'ambient_samples': 497, 'blink_samples': 64197, 'sessions': 18}
+09:43:41 DB {'ambient_samples': 497, 'blink_samples': 64199, 'sessions': 18}
+09:43:42 DB {'ambient_samples': 497, 'blink_samples': 64201, 'sessions': 18}
+09:43:43 DB {'ambient_samples': 497, 'blink_samples': 64203, 'sessions': 18}
+09:43:44 DB {'ambient_samples': 497, 'blink_samples': 64205, 'sessions': 18}
+09:43:45 DB {'ambient_samples': 497, 'blink_samples': 64207, 'sessions': 18}
+09:43:46 DB {'ambient_samples': 497, 'blink_samples': 64209, 'sessions': 18}
+09:43:47 DB {'ambient_samples': 497, 'blink_samples': 64211, 'sessions': 18}
+09:43:48 DB {'ambient_samples': 497, 'blink_samples': 64213, 'sessions': 18}
+09:43:49 DB {'ambient_samples': 497, 'blink_samples': 64215, 'sessions': 18}
+09:43:50 DB {'ambient_samples': 497, 'blink_samples': 64217, 'sessions': 18}
+09:43:51 DB {'ambient_samples': 498, 'blink_samples': 64219, 'sessions': 18}
+09:43:51 MONITOR conectado al broker rc=Success
+09:43:51 MQTT fatiga/ambient/status online (retain)
+09:43:52 DB {'ambient_samples': 498, 'blink_samples': 64221, 'sessions': 18}
+09:43:52 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.21,"humidity":67.24,"seq":40}
+09:43:53 DB {'ambient_samples': 499, 'blink_samples': 64224, 'sessions': 18}
+09:43:54 DB {'ambient_samples': 499, 'blink_samples': 64226, 'sessions': 18}
+09:43:54 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.2,"humidity":67.21,"seq":41}
+09:43:55 DB {'ambient_samples': 500, 'blink_samples': 64228, 'sessions': 18}
+09:43:56 DB {'ambient_samples': 500, 'blink_samples': 64230, 'sessions': 18}
+09:43:56 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.22,"humidity":67.45,"seq":42}
+09:43:57 DB {'ambient_samples': 501, 'blink_samples': 64232, 'sessions': 18}
+09:43:58 DB {'ambient_samples': 501, 'blink_samples': 64234, 'sessions': 18}
+09:43:58 MQTT fatiga/ambient {"lux":15.83333,"temperature":27.21,"humidity":67.44,"seq":43}
+09:43:59 DB {'ambient_samples': 502, 'blink_samples': 64236, 'sessions': 18}
+09:44:00 DB {'ambient_samples': 502, 'blink_samples': 64238, 'sessions': 18}
+09:44:00 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.22,"humidity":67.31,"seq":44}
+09:44:01 DB {'ambient_samples': 503, 'blink_samples': 64240, 'sessions': 18}
+09:44:02 DB {'ambient_samples': 503, 'blink_samples': 64242, 'sessions': 18}
+09:44:02 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.22,"humidity":67.24,"seq":45}
+09:44:03 DB {'ambient_samples': 504, 'blink_samples': 64244, 'sessions': 18}
+09:44:04 DB {'ambient_samples': 504, 'blink_samples': 64246, 'sessions': 18}
+09:44:04 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.24,"humidity":67.19,"seq":46}
+09:44:05 DB {'ambient_samples': 505, 'blink_samples': 64248, 'sessions': 18}
+09:44:06 DB {'ambient_samples': 505, 'blink_samples': 64250, 'sessions': 18}
+09:44:06 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.22,"humidity":67.16,"seq":47}
+09:44:07 DB {'ambient_samples': 506, 'blink_samples': 64252, 'sessions': 18}
+09:44:08 DB {'ambient_samples': 506, 'blink_samples': 64254, 'sessions': 18}
+09:44:08 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.22,"humidity":67.12,"seq":48}
+09:44:09 DB {'ambient_samples': 507, 'blink_samples': 64256, 'sessions': 18}
+09:44:10 DB {'ambient_samples': 507, 'blink_samples': 64258, 'sessions': 18}
+09:44:10 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.21,"humidity":67.07,"seq":49}
+09:44:11 DB {'ambient_samples': 508, 'blink_samples': 64260, 'sessions': 18}
+09:44:12 DB {'ambient_samples': 508, 'blink_samples': 64262, 'sessions': 18}
+09:44:13 DB {'ambient_samples': 508, 'blink_samples': 64264, 'sessions': 18}
+09:44:14 DB {'ambient_samples': 508, 'blink_samples': 64266, 'sessions': 18}
+09:44:15 DB {'ambient_samples': 508, 'blink_samples': 64268, 'sessions': 18}
+09:44:16 DB {'ambient_samples': 508, 'blink_samples': 64271, 'sessions': 18}
+09:44:17 DB {'ambient_samples': 508, 'blink_samples': 64273, 'sessions': 18}
+09:44:18 DB {'ambient_samples': 508, 'blink_samples': 64275, 'sessions': 18}
+09:44:19 DB {'ambient_samples': 508, 'blink_samples': 64277, 'sessions': 18}
+09:44:20 DB {'ambient_samples': 508, 'blink_samples': 64279, 'sessions': 18}
+09:44:21 DB {'ambient_samples': 508, 'blink_samples': 64281, 'sessions': 18}
+09:44:22 DB {'ambient_samples': 508, 'blink_samples': 64283, 'sessions': 18}
+09:44:23 DB {'ambient_samples': 508, 'blink_samples': 64285, 'sessions': 18}
+09:44:24 DB {'ambient_samples': 508, 'blink_samples': 64287, 'sessions': 18}
+09:44:25 DB {'ambient_samples': 508, 'blink_samples': 64289, 'sessions': 18}
+09:44:27 DB {'ambient_samples': 508, 'blink_samples': 64291, 'sessions': 18}
+09:44:28 DB {'ambient_samples': 508, 'blink_samples': 64293, 'sessions': 18}
+09:44:29 DB {'ambient_samples': 508, 'blink_samples': 64295, 'sessions': 18}
+09:44:30 DB {'ambient_samples': 508, 'blink_samples': 64297, 'sessions': 18}
+09:44:31 DB {'ambient_samples': 508, 'blink_samples': 64299, 'sessions': 18}
+09:44:32 DB {'ambient_samples': 508, 'blink_samples': 64301, 'sessions': 18}
+09:44:33 DB {'ambient_samples': 508, 'blink_samples': 64303, 'sessions': 18}
+09:44:34 DB {'ambient_samples': 508, 'blink_samples': 64305, 'sessions': 18}
+09:44:35 DB {'ambient_samples': 508, 'blink_samples': 64307, 'sessions': 18}
+09:44:36 DB {'ambient_samples': 508, 'blink_samples': 64309, 'sessions': 18}
+09:44:37 DB {'ambient_samples': 508, 'blink_samples': 64311, 'sessions': 18}
+09:44:38 DB {'ambient_samples': 508, 'blink_samples': 64313, 'sessions': 18}
+09:44:39 DB {'ambient_samples': 508, 'blink_samples': 64315, 'sessions': 18}
+09:44:40 DB {'ambient_samples': 508, 'blink_samples': 64317, 'sessions': 18}
+09:44:41 DB {'ambient_samples': 508, 'blink_samples': 64319, 'sessions': 18}
+09:44:42 DB {'ambient_samples': 508, 'blink_samples': 64321, 'sessions': 18}
+09:44:43 DB {'ambient_samples': 508, 'blink_samples': 64324, 'sessions': 18}
+09:44:44 DB {'ambient_samples': 508, 'blink_samples': 64326, 'sessions': 18}
+09:44:45 DB {'ambient_samples': 508, 'blink_samples': 64328, 'sessions': 18}
+09:44:46 DB {'ambient_samples': 508, 'blink_samples': 64330, 'sessions': 18}
+09:44:47 DB {'ambient_samples': 508, 'blink_samples': 64332, 'sessions': 18}
+09:44:48 DB {'ambient_samples': 508, 'blink_samples': 64334, 'sessions': 18}
+09:44:49 DB {'ambient_samples': 508, 'blink_samples': 64336, 'sessions': 18}
+09:44:50 DB {'ambient_samples': 508, 'blink_samples': 64338, 'sessions': 18}
+09:44:51 DB {'ambient_samples': 508, 'blink_samples': 64340, 'sessions': 18}
+09:44:52 DB {'ambient_samples': 508, 'blink_samples': 64342, 'sessions': 18}
+09:44:53 DB {'ambient_samples': 508, 'blink_samples': 64344, 'sessions': 18}
+09:44:54 DB {'ambient_samples': 508, 'blink_samples': 64346, 'sessions': 18}
+09:44:55 DB {'ambient_samples': 508, 'blink_samples': 64348, 'sessions': 18}
+09:44:56 DB {'ambient_samples': 508, 'blink_samples': 64350, 'sessions': 18}
+09:44:56 MQTT fatiga/ambient {"lux":16.66667,"temperature":27.21,"humidity":67.49,"seq":50}
+09:44:57 DB {'ambient_samples': 509, 'blink_samples': 64352, 'sessions': 18}
+09:44:58 DB {'ambient_samples': 509, 'blink_samples': 64354, 'sessions': 18}
+09:44:58 MQTT fatiga/ambient {"lux":1070.833,"temperature":27.21,"humidity":67.57,"seq":51}
+09:44:59 DB {'ambient_samples': 510, 'blink_samples': 64356, 'sessions': 18}
+09:45:00 DB {'ambient_samples': 510, 'blink_samples': 64358, 'sessions': 18}
+09:45:00 MQTT fatiga/ambient {"lux":13278.33,"temperature":27.21,"humidity":67.61,"seq":52}
+09:45:01 DB {'ambient_samples': 511, 'blink_samples': 64360, 'sessions': 18}
+09:45:02 DB {'ambient_samples': 511, 'blink_samples': 64362, 'sessions': 18}
+09:45:02 MQTT fatiga/ambient {"lux":29126.67,"temperature":27.22,"humidity":67.64,"seq":53}
+09:45:03 DB {'ambient_samples': 512, 'blink_samples': 64364, 'sessions': 18}
+09:45:04 DB {'ambient_samples': 512, 'blink_samples': 64366, 'sessions': 18}
+09:45:04 MQTT fatiga/ambient {"lux":52256.67,"temperature":27.21,"humidity":67.66,"seq":54}
+09:45:05 DB {'ambient_samples': 513, 'blink_samples': 64368, 'sessions': 18}
+09:45:06 DB {'ambient_samples': 513, 'blink_samples': 64371, 'sessions': 18}
+09:45:06 MQTT fatiga/ambient {"lux":24629.17,"temperature":27.25,"humidity":67.67,"seq":55}
+09:45:07 DB {'ambient_samples': 514, 'blink_samples': 64373, 'sessions': 18}
+09:45:08 MQTT fatiga/ambient {"lux":45617.5,"temperature":27.22,"humidity":67.65,"seq":56}
+09:45:08 DB {'ambient_samples': 515, 'blink_samples': 64375, 'sessions': 18}
+09:45:09 DB {'ambient_samples': 515, 'blink_samples': 64377, 'sessions': 18}
+09:45:10 MQTT fatiga/ambient {"lux":2998.333,"temperature":27.22,"humidity":67.61,"seq":57}
+09:45:10 DB {'ambient_samples': 516, 'blink_samples': 64379, 'sessions': 18}
+09:45:11 DB {'ambient_samples': 516, 'blink_samples': 64381, 'sessions': 18}
+09:45:12 MQTT fatiga/ambient {"lux":41976.67,"temperature":27.22,"humidity":67.51,"seq":58}
+09:45:12 DB {'ambient_samples': 517, 'blink_samples': 64383, 'sessions': 18}
+09:45:13 DB {'ambient_samples': 517, 'blink_samples': 64385, 'sessions': 18}
+09:45:14 MQTT fatiga/ambient {"lux":14991.67,"temperature":27.24,"humidity":67.43,"seq":59}
+09:45:15 DB {'ambient_samples': 518, 'blink_samples': 64387, 'sessions': 18}
+09:45:16 DB {'ambient_samples': 518, 'blink_samples': 64389, 'sessions': 18}
+09:45:16 MQTT fatiga/ambient {"lux":17990,"temperature":27.22,"humidity":67.43,"seq":60}
+09:45:17 DB {'ambient_samples': 519, 'blink_samples': 64391, 'sessions': 18}
+09:45:18 DB {'ambient_samples': 519, 'blink_samples': 64393, 'sessions': 18}
+09:45:18 MQTT fatiga/ambient {"lux":11565,"temperature":27.24,"humidity":67.42,"seq":61}
+09:45:19 DB {'ambient_samples': 520, 'blink_samples': 64395, 'sessions': 18}
+09:45:20 DB {'ambient_samples': 520, 'blink_samples': 64397, 'sessions': 18}
+09:45:20 MQTT fatiga/ambient {"lux":8566.667,"temperature":27.24,"humidity":67.37,"seq":62}
+09:45:21 DB {'ambient_samples': 521, 'blink_samples': 64399, 'sessions': 18}
+09:45:22 DB {'ambient_samples': 521, 'blink_samples': 64401, 'sessions': 18}
+09:45:22 MQTT fatiga/ambient {"lux":29769.17,"temperature":27.21,"humidity":67.33,"seq":63}
+09:45:23 DB {'ambient_samples': 522, 'blink_samples': 64403, 'sessions': 18}
+09:45:24 DB {'ambient_samples': 522, 'blink_samples': 64405, 'sessions': 18}
+09:45:24 MQTT fatiga/ambient {"lux":36622.5,"temperature":27.25,"humidity":67.32,"seq":64}
+09:45:25 DB {'ambient_samples': 523, 'blink_samples': 64407, 'sessions': 18}
+09:45:26 DB {'ambient_samples': 523, 'blink_samples': 64409, 'sessions': 18}
+09:45:26 MQTT fatiga/ambient {"lux":53113.33,"temperature":27.24,"humidity":67.28,"seq":65}
+09:45:27 DB {'ambient_samples': 524, 'blink_samples': 64411, 'sessions': 18}
+09:45:28 DB {'ambient_samples': 524, 'blink_samples': 64413, 'sessions': 18}
+09:45:28 MQTT fatiga/ambient {"lux":7067.5,"temperature":27.22,"humidity":67.22,"seq":66}
+09:45:29 DB {'ambient_samples': 525, 'blink_samples': 64415, 'sessions': 18}
+09:45:30 DB {'ambient_samples': 525, 'blink_samples': 64417, 'sessions': 18}
+09:45:30 MQTT fatiga/ambient {"lux":214.1667,"temperature":27.24,"humidity":67.26,"seq":67}
+09:45:31 DB {'ambient_samples': 526, 'blink_samples': 64419, 'sessions': 18}
+09:45:32 DB {'ambient_samples': 526, 'blink_samples': 64422, 'sessions': 18}
+09:45:32 MQTT fatiga/ambient {"lux":3212.5,"temperature":27.22,"humidity":67.28,"seq":68}
+09:45:33 DB {'ambient_samples': 527, 'blink_samples': 64424, 'sessions': 18}
+09:45:34 DB {'ambient_samples': 527, 'blink_samples': 64426, 'sessions': 18}
+09:45:34 MQTT fatiga/ambient {"lux":14349.17,"temperature":27.25,"humidity":67.24,"seq":69}
+09:45:35 DB {'ambient_samples': 528, 'blink_samples': 64428, 'sessions': 18}
+09:45:36 DB {'ambient_samples': 528, 'blink_samples': 64430, 'sessions': 18}
+09:45:36 MQTT fatiga/ambient {"lux":39620.83,"temperature":27.22,"humidity":67.17,"seq":70}
+09:45:37 DB {'ambient_samples': 529, 'blink_samples': 64432, 'sessions': 18}
+09:45:38 DB {'ambient_samples': 529, 'blink_samples': 64434, 'sessions': 18}
+09:45:38 MQTT fatiga/ambient {"lux":4069.167,"temperature":27.24,"humidity":67.16,"seq":71}
+09:45:39 DB {'ambient_samples': 530, 'blink_samples': 64436, 'sessions': 18}
+09:45:40 DB {'ambient_samples': 530, 'blink_samples': 64438, 'sessions': 18}
+09:45:40 MQTT fatiga/ambient {"lux":28270,"temperature":27.24,"humidity":67.13,"seq":72}
+09:45:41 DB {'ambient_samples': 531, 'blink_samples': 64440, 'sessions': 18}
+09:45:42 DB {'ambient_samples': 531, 'blink_samples': 64442, 'sessions': 18}
+09:45:42 MQTT fatiga/ambient {"lux":9423.333,"temperature":27.24,"humidity":67.12,"seq":73}
+09:45:43 DB {'ambient_samples': 532, 'blink_samples': 64444, 'sessions': 18}
+09:45:44 DB {'ambient_samples': 532, 'blink_samples': 64446, 'sessions': 18}
+09:45:44 MQTT fatiga/ambient {"lux":42405,"temperature":27.21,"humidity":67.13,"seq":74}
+09:45:45 DB {'ambient_samples': 533, 'blink_samples': 64448, 'sessions': 18}
+09:45:46 DB {'ambient_samples': 533, 'blink_samples': 64450, 'sessions': 18}
+09:45:46 MQTT fatiga/ambient {"lux":16705,"temperature":27.24,"humidity":67.13,"seq":75}
+09:45:47 DB {'ambient_samples': 534, 'blink_samples': 64452, 'sessions': 18}
+09:45:48 DB {'ambient_samples': 534, 'blink_samples': 64454, 'sessions': 18}
+09:45:48 MQTT fatiga/ambient {"lux":9423.333,"temperature":27.22,"humidity":67.15,"seq":76}
+09:45:49 DB {'ambient_samples': 535, 'blink_samples': 64456, 'sessions': 18}
+09:45:50 DB {'ambient_samples': 535, 'blink_samples': 64458, 'sessions': 18}
+09:45:50 MQTT fatiga/ambient {"lux":5996.667,"temperature":27.25,"humidity":67.18,"seq":77}
+09:45:51 DB {'ambient_samples': 536, 'blink_samples': 64460, 'sessions': 18}
+09:45:52 DB {'ambient_samples': 536, 'blink_samples': 64462, 'sessions': 18}
+09:45:52 MQTT fatiga/ambient {"lux":53755.83,"temperature":27.24,"humidity":67.18,"seq":78}
+09:45:53 DB {'ambient_samples': 537, 'blink_samples': 64464, 'sessions': 18}
+09:45:54 DB {'ambient_samples': 537, 'blink_samples': 64466, 'sessions': 18}
+09:45:55 MQTT fatiga/ambient {"lux":43261.67,"temperature":27.24,"humidity":67.23,"seq":79}
+09:45:55 DB {'ambient_samples': 538, 'blink_samples': 64469, 'sessions': 18}
+09:45:56 DB {'ambient_samples': 538, 'blink_samples': 64471, 'sessions': 18}
+09:45:57 MQTT fatiga/ambient {"lux":9851.667,"temperature":27.25,"humidity":67.32,"seq":80}
+09:45:57 DB {'ambient_samples': 539, 'blink_samples': 64473, 'sessions': 18}
+09:45:58 DB {'ambient_samples': 539, 'blink_samples': 64475, 'sessions': 18}
+09:45:59 MQTT fatiga/ambient {"lux":53113.33,"temperature":27.24,"humidity":67.31,"seq":81}
+09:45:59 DB {'ambient_samples': 540, 'blink_samples': 64477, 'sessions': 18}
+09:46:00 DB {'ambient_samples': 540, 'blink_samples': 64479, 'sessions': 18}
+09:46:01 MQTT fatiga/ambient {"lux":23986.67,"temperature":27.24,"humidity":67.26,"seq":82}
+09:46:01 DB {'ambient_samples': 541, 'blink_samples': 64481, 'sessions': 18}
+09:46:02 DB {'ambient_samples': 541, 'blink_samples': 64483, 'sessions': 18}
+09:46:03 MQTT fatiga/ambient {"lux":3212.5,"temperature":27.25,"humidity":67.29,"seq":83}
+09:46:04 DB {'ambient_samples': 542, 'blink_samples': 64485, 'sessions': 18}
+09:46:05 DB {'ambient_samples': 542, 'blink_samples': 64487, 'sessions': 18}
+09:46:05 MQTT fatiga/ambient {"lux":16705,"temperature":27.24,"humidity":67.34,"seq":84}
+09:46:06 DB {'ambient_samples': 543, 'blink_samples': 64489, 'sessions': 18}
+09:46:07 MQTT fatiga/ambient {"lux":53327.5,"temperature":27.27,"humidity":67.48,"seq":85}
+09:46:07 DB {'ambient_samples': 544, 'blink_samples': 64491, 'sessions': 18}
+09:46:08 DB {'ambient_samples': 544, 'blink_samples': 64493, 'sessions': 18}
+09:46:09 MQTT fatiga/ambient {"lux":47545,"temperature":27.25,"humidity":67.73,"seq":86}
+09:46:09 DB {'ambient_samples': 545, 'blink_samples': 64495, 'sessions': 18}
+09:46:10 DB {'ambient_samples': 545, 'blink_samples': 64497, 'sessions': 18}
+09:46:11 MQTT fatiga/ambient {"lux":2784.167,"temperature":27.27,"humidity":67.75,"seq":87}
+09:46:11 DB {'ambient_samples': 546, 'blink_samples': 64499, 'sessions': 18}
+09:46:12 DB {'ambient_samples': 546, 'blink_samples': 64501, 'sessions': 18}
+09:46:13 MQTT fatiga/ambient {"lux":35123.33,"temperature":27.27,"humidity":67.59,"seq":88}
+09:46:13 DB {'ambient_samples': 547, 'blink_samples': 64503, 'sessions': 18}
+09:46:14 DB {'ambient_samples': 547, 'blink_samples': 64505, 'sessions': 18}
+09:46:15 MQTT fatiga/ambient {"lux":28912.5,"temperature":27.25,"humidity":67.43,"seq":89}
+09:46:15 DB {'ambient_samples': 548, 'blink_samples': 64507, 'sessions': 18}
+09:46:16 DB {'ambient_samples': 548, 'blink_samples': 64509, 'sessions': 18}
+09:46:17 MQTT fatiga/ambient {"lux":21630.83,"temperature":27.27,"humidity":67.31,"seq":90}
+09:46:17 DB {'ambient_samples': 549, 'blink_samples': 64511, 'sessions': 18}
+09:46:18 DB {'ambient_samples': 549, 'blink_samples': 64513, 'sessions': 18}
+09:46:19 MQTT fatiga/ambient {"lux":28484.17,"temperature":27.25,"humidity":67.28,"seq":91}
+09:46:19 DB {'ambient_samples': 550, 'blink_samples': 64515, 'sessions': 18}
+09:46:20 DB {'ambient_samples': 550, 'blink_samples': 64518, 'sessions': 18}
+09:46:21 MQTT fatiga/ambient {"lux":31910.83,"temperature":27.27,"humidity":67.22,"seq":92}
+09:46:21 DB {'ambient_samples': 551, 'blink_samples': 64520, 'sessions': 18}
+09:46:22 DB {'ambient_samples': 551, 'blink_samples': 64522, 'sessions': 18}
+09:46:23 MQTT fatiga/ambient {"lux":10280,"temperature":27.27,"humidity":67.37,"seq":93}
+09:46:23 DB {'ambient_samples': 552, 'blink_samples': 64524, 'sessions': 18}
+09:46:24 DB {'ambient_samples': 552, 'blink_samples': 64526, 'sessions': 18}
+09:46:25 MQTT fatiga/ambient {"lux":16919.17,"temperature":27.27,"humidity":67.63,"seq":94}
+09:46:25 DB {'ambient_samples': 553, 'blink_samples': 64528, 'sessions': 18}
+09:46:26 DB {'ambient_samples': 553, 'blink_samples': 64530, 'sessions': 18}
+09:46:27 MQTT fatiga/ambient {"lux":26556.67,"temperature":27.28,"humidity":67.74,"seq":95}
+09:46:27 DB {'ambient_samples': 554, 'blink_samples': 64532, 'sessions': 18}
+09:46:28 DB {'ambient_samples': 554, 'blink_samples': 64534, 'sessions': 18}
+09:46:29 MQTT fatiga/ambient {"lux":53113.33,"temperature":27.28,"humidity":67.81,"seq":96}
+09:46:29 DB {'ambient_samples': 555, 'blink_samples': 64536, 'sessions': 18}
+09:46:30 DB {'ambient_samples': 555, 'blink_samples': 64538, 'sessions': 18}
+09:46:31 MQTT fatiga/ambient {"lux":5140,"temperature":27.27,"humidity":67.95,"seq":97}
+09:46:31 DB {'ambient_samples': 556, 'blink_samples': 64540, 'sessions': 18}
+09:46:32 DB {'ambient_samples': 556, 'blink_samples': 64542, 'sessions': 18}
+09:46:33 MQTT fatiga/ambient {"lux":11136.67,"temperature":27.3,"humidity":67.98,"seq":98}
+09:46:33 DB {'ambient_samples': 557, 'blink_samples': 64544, 'sessions': 18}
+09:46:34 DB {'ambient_samples': 557, 'blink_samples': 64546, 'sessions': 18}
+09:46:35 MQTT fatiga/ambient {"lux":53327.5,"temperature":27.31,"humidity":68.01,"seq":99}
+09:46:35 DB {'ambient_samples': 558, 'blink_samples': 64548, 'sessions': 18}
+09:46:36 DB {'ambient_samples': 558, 'blink_samples': 64550, 'sessions': 18}
+09:46:37 MQTT fatiga/ambient {"lux":9637.5,"temperature":27.3,"humidity":68.08,"seq":100}
+09:46:37 DB {'ambient_samples': 559, 'blink_samples': 64552, 'sessions': 18}
+09:46:38 DB {'ambient_samples': 559, 'blink_samples': 64554, 'sessions': 18}
+09:46:39 MQTT fatiga/ambient {"lux":52470.83,"temperature":27.28,"humidity":68.09,"seq":101}
+09:46:39 DB {'ambient_samples': 560, 'blink_samples': 64556, 'sessions': 18}
+09:46:40 DB {'ambient_samples': 560, 'blink_samples': 64558, 'sessions': 18}
+09:46:41 MQTT fatiga/ambient {"lux":43475.83,"temperature":27.28,"humidity":68.08,"seq":102}
+09:46:41 DB {'ambient_samples': 561, 'blink_samples': 64560, 'sessions': 18}
+09:46:43 MQTT fatiga/ambient {"lux":35551.67,"temperature":27.31,"humidity":68.09,"seq":103}
+09:46:43 DB {'ambient_samples': 562, 'blink_samples': 64560, 'sessions': 18}
+09:46:45 MQTT fatiga/ambient {"lux":32553.33,"temperature":27.31,"humidity":68.13,"seq":104}
+09:46:45 DB {'ambient_samples': 563, 'blink_samples': 64560, 'sessions': 18}
+09:46:47 MQTT fatiga/ambient {"lux":50329.17,"temperature":27.32,"humidity":68.17,"seq":105}
+09:46:49 MQTT fatiga/ambient {"lux":44546.67,"temperature":27.32,"humidity":68.18,"seq":106}
+09:46:51 MQTT fatiga/ambient {"lux":15205.83,"temperature":27.31,"humidity":68.1,"seq":107}
+09:46:53 MQTT fatiga/ambient {"lux":28912.5,"temperature":27.32,"humidity":68,"seq":108}
+09:46:55 MQTT fatiga/ambient {"lux":52685,"temperature":27.31,"humidity":67.96,"seq":109}
+09:46:57 MQTT fatiga/ambient {"lux":31268.33,"temperature":27.34,"humidity":67.95,"seq":110}
+09:46:59 MQTT fatiga/ambient {"lux":15634.17,"temperature":27.35,"humidity":67.92,"seq":111}
+09:47:01 MQTT fatiga/ambient {"lux":44118.33,"temperature":27.34,"humidity":67.91,"seq":112}
+09:47:03 MQTT fatiga/ambient {"lux":0,"temperature":27.34,"humidity":67.95,"seq":113}
+09:47:05 MQTT fatiga/ambient {"lux":15634.17,"temperature":27.35,"humidity":68.07,"seq":114}
+09:47:07 MQTT fatiga/ambient {"lux":50115,"temperature":27.34,"humidity":68.04,"seq":115}
+09:47:09 MQTT fatiga/ambient {"lux":3855,"temperature":27.34,"humidity":67.97,"seq":116}
+09:47:11 MQTT fatiga/ambient {"lux":24200.83,"temperature":27.35,"humidity":67.97,"seq":117}
+09:47:13 MQTT fatiga/ambient {"lux":49258.33,"temperature":27.35,"humidity":67.98,"seq":118}
+09:47:15 MQTT fatiga/ambient {"lux":20345.83,"temperature":27.37,"humidity":67.94,"seq":119}
+09:47:17 MQTT fatiga/ambient {"lux":47545,"temperature":27.38,"humidity":67.89,"seq":120}
+09:47:19 MQTT fatiga/ambient {"lux":18632.5,"temperature":27.37,"humidity":67.67,"seq":121}
+09:47:21 MQTT fatiga/ambient {"lux":10708.33,"temperature":27.35,"humidity":67.45,"seq":122}
+09:47:23 MQTT fatiga/ambient {"lux":14563.33,"temperature":27.35,"humidity":67.29,"seq":123}
+09:47:25 MQTT fatiga/ambient {"lux":17347.5,"temperature":27.35,"humidity":67.21,"seq":124}
+09:47:27 MQTT fatiga/ambient {"lux":26556.67,"temperature":27.34,"humidity":67.17,"seq":125}
+09:47:29 MQTT fatiga/ambient {"lux":24200.83,"temperature":27.35,"humidity":67.11,"seq":126}
+09:47:31 MQTT fatiga/ambient {"lux":20560,"temperature":27.34,"humidity":67.08,"seq":127}
+09:47:33 MQTT fatiga/ambient {"lux":41976.67,"temperature":27.34,"humidity":67.06,"seq":128}
+09:47:35 MQTT fatiga/ambient {"lux":46902.5,"temperature":27.37,"humidity":67.07,"seq":129}
+09:47:37 MQTT fatiga/ambient {"lux":9851.667,"temperature":27.34,"humidity":67.15,"seq":130}
+09:47:39 MQTT fatiga/ambient {"lux":9637.5,"temperature":27.35,"humidity":67.17,"seq":131}
+09:47:40 ===== DIAG luz: reset del ESP32 =====
+09:47:46 MQTT fatiga/ambient/status offline
+09:47:46 MQTT fatiga/ambient/status online
+09:47:47 MQTT fatiga/ambient {"lux":38335.83,"temperature":27.34,"humidity":67.5,"seq":0}
+09:47:49 MQTT fatiga/ambient {"lux":33624.17,"temperature":27.35,"humidity":67.58,"seq":1}
+09:47:51 MQTT fatiga/ambient {"lux":32553.33,"temperature":27.31,"humidity":67.59,"seq":2}
+09:47:53 MQTT fatiga/ambient {"lux":7067.5,"temperature":27.34,"humidity":67.57,"seq":3}
+09:47:55 MQTT fatiga/ambient {"lux":856.6667,"temperature":27.34,"humidity":67.59,"seq":4}
+09:47:57 MQTT fatiga/ambient {"lux":45403.33,"temperature":27.35,"humidity":67.61,"seq":5}
+09:47:59 MQTT fatiga/ambient {"lux":32339.17,"temperature":27.35,"humidity":68.07,"seq":6}
+09:48:01 MQTT fatiga/ambient {"lux":50115,"temperature":27.35,"humidity":68.87,"seq":7}
+09:48:03 MQTT fatiga/ambient {"lux":36408.33,"temperature":27.37,"humidity":68.93,"seq":8}
+09:48:05 MQTT fatiga/ambient {"lux":27199.17,"temperature":27.39,"humidity":68.75,"seq":9}
+09:48:07 MQTT fatiga/ambient {"lux":24415,"temperature":27.38,"humidity":68.65,"seq":10}
+09:48:09 MQTT fatiga/ambient {"lux":21416.67,"temperature":27.38,"humidity":68.31,"seq":11}
+09:48:11 MQTT fatiga/ambient {"lux":8352.5,"temperature":27.38,"humidity":68.01,"seq":12}
+09:48:13 MQTT fatiga/ambient {"lux":5996.667,"temperature":27.38,"humidity":67.93,"seq":13}
+09:48:15 MQTT fatiga/ambient {"lux":27841.67,"temperature":27.37,"humidity":67.88,"seq":14}
+09:48:17 MQTT fatiga/ambient {"lux":47759.17,"temperature":27.38,"humidity":68.13,"seq":15}
+09:48:19 MQTT fatiga/ambient {"lux":14135,"temperature":27.38,"humidity":68.31,"seq":16}
+09:48:21 MQTT fatiga/ambient {"lux":8352.5,"temperature":27.39,"humidity":68.34,"seq":17}
+09:48:23 MQTT fatiga/ambient {"lux":18204.17,"temperature":27.42,"humidity":68.32,"seq":18}
+09:48:25 MQTT fatiga/ambient {"lux":19275,"temperature":27.39,"humidity":68.35,"seq":19}
+09:48:27 MQTT fatiga/ambient {"lux":26342.5,"temperature":27.41,"humidity":68.28,"seq":20}
+09:48:29 MQTT fatiga/ambient {"lux":8138.333,"temperature":27.42,"humidity":68.27,"seq":21}
+09:48:31 MQTT fatiga/ambient {"lux":41762.5,"temperature":27.42,"humidity":68.19,"seq":22}
+09:48:33 MQTT fatiga/ambient {"lux":47759.17,"temperature":27.42,"humidity":68.1,"seq":23}
+09:48:35 MQTT fatiga/ambient {"lux":3426.667,"temperature":27.41,"humidity":67.99,"seq":24}
+09:48:37 MQTT fatiga/ambient {"lux":31696.67,"temperature":27.41,"humidity":67.81,"seq":25}
+09:48:39 MQTT fatiga/ambient {"lux":50757.5,"temperature":27.42,"humidity":67.63,"seq":26}
+09:48:41 MQTT fatiga/ambient {"lux":26556.67,"temperature":27.42,"humidity":67.44,"seq":27}
+09:48:43 MQTT fatiga/ambient {"lux":16062.5,"temperature":27.43,"humidity":67.39,"seq":28}
+09:48:45 MQTT fatiga/ambient {"lux":19275,"temperature":27.41,"humidity":67.45,"seq":29}
+09:48:47 MQTT fatiga/ambient {"lux":14563.33,"temperature":27.41,"humidity":67.53,"seq":30}
+09:48:49 MQTT fatiga/ambient {"lux":22487.5,"temperature":27.43,"humidity":67.48,"seq":31}
+09:48:51 MQTT fatiga/ambient {"lux":15634.17,"temperature":27.45,"humidity":67.53,"seq":32}
+09:48:53 MQTT fatiga/ambient {"lux":22487.5,"temperature":27.41,"humidity":67.46,"seq":33}
+09:48:55 MQTT fatiga/ambient {"lux":43690,"temperature":27.41,"humidity":67.43,"seq":34}
+09:48:57 MQTT fatiga/ambient {"lux":21630.83,"temperature":27.39,"humidity":67.35,"seq":35}
+09:48:59 MQTT fatiga/ambient {"lux":10708.33,"temperature":27.41,"humidity":67.38,"seq":36}
+09:49:01 MQTT fatiga/ambient {"lux":5996.667,"temperature":27.42,"humidity":67.33,"seq":37}
+09:49:03 MQTT fatiga/ambient {"lux":36622.5,"temperature":27.41,"humidity":67.31,"seq":38}
+09:49:05 MQTT fatiga/ambient {"lux":13920.83,"temperature":27.42,"humidity":67.33,"seq":39}
+09:49:07 MQTT fatiga/ambient {"lux":36622.5,"temperature":27.42,"humidity":67.34,"seq":40}
+09:49:13 MQTT fatiga/ambient/status offline
+09:49:13 MQTT fatiga/ambient/status online
+09:49:14 MQTT fatiga/ambient {"lux":13706.67,"temperature":27.41,"humidity":67.33,"seq":0}
+09:49:16 MQTT fatiga/ambient {"lux":7281.667,"temperature":27.39,"humidity":67.36,"seq":1}
+09:49:18 MQTT fatiga/ambient {"lux":31696.67,"temperature":27.41,"humidity":67.37,"seq":2}
+09:49:20 MQTT fatiga/ambient {"lux":29769.17,"temperature":27.42,"humidity":67.36,"seq":3}
+09:49:22 MQTT fatiga/ambient {"lux":20774.17,"temperature":27.41,"humidity":67.36,"seq":4}
+09:49:49 MQTT fatiga/ambient/status offline
+09:49:49 MQTT fatiga/ambient/status online
+09:49:50 MQTT fatiga/ambient {"lux":43261.67,"temperature":27.37,"humidity":67.2,"seq":0}
+09:49:52 MQTT fatiga/ambient {"lux":14135,"temperature":27.37,"humidity":67.26,"seq":1}
+09:49:54 MQTT fatiga/ambient {"lux":43475.83,"temperature":27.39,"humidity":67.29,"seq":2}
+09:49:56 MQTT fatiga/ambient {"lux":428.3333,"temperature":27.37,"humidity":67.25,"seq":3}
+09:49:58 MQTT fatiga/ambient {"lux":0,"temperature":27.37,"humidity":67.27,"seq":4}
+09:50:00 MQTT fatiga/ambient {"lux":24415,"temperature":27.34,"humidity":67.24,"seq":5}
+09:50:02 MQTT fatiga/ambient {"lux":52470.83,"temperature":27.34,"humidity":67.23,"seq":6}
+09:50:04 MQTT fatiga/ambient {"lux":26770.83,"temperature":27.35,"humidity":67.26,"seq":7}
+09:50:06 MQTT fatiga/ambient {"lux":13278.33,"temperature":27.34,"humidity":67.34,"seq":8}
+09:50:08 MQTT fatiga/ambient {"lux":53327.5,"temperature":27.35,"humidity":67.32,"seq":9}
+09:50:10 MQTT fatiga/ambient {"lux":20131.67,"temperature":27.35,"humidity":67.35,"seq":10}
+09:50:12 MQTT fatiga/ambient {"lux":10708.33,"temperature":27.35,"humidity":67.38,"seq":11}
+09:50:14 MQTT fatiga/ambient {"lux":5996.667,"temperature":27.37,"humidity":67.33,"seq":12}
+09:50:16 MQTT fatiga/ambient {"lux":36622.5,"temperature":27.34,"humidity":67.31,"seq":13}
+09:50:18 MQTT fatiga/ambient {"lux":45831.67,"temperature":27.32,"humidity":67.27,"seq":14}
+09:50:20 MQTT fatiga/ambient {"lux":24415,"temperature":27.37,"humidity":67.34,"seq":15}
+09:50:22 MQTT fatiga/ambient {"lux":46045.83,"temperature":27.35,"humidity":67.29,"seq":16}
+09:50:24 MQTT fatiga/ambient {"lux":17347.5,"temperature":27.35,"humidity":67.26,"seq":17}
+09:50:26 MQTT fatiga/ambient {"lux":13278.33,"temperature":27.34,"humidity":67.28,"seq":18}
+09:50:28 MQTT fatiga/ambient {"lux":14349.17,"temperature":27.35,"humidity":67.27,"seq":19}
+09:50:30 MQTT fatiga/ambient {"lux":28912.5,"temperature":27.34,"humidity":67.27,"seq":20}
+09:50:32 MQTT fatiga/ambient {"lux":32553.33,"temperature":27.35,"humidity":67.31,"seq":21}
+09:50:34 MQTT fatiga/ambient {"lux":13920.83,"temperature":27.32,"humidity":67.32,"seq":22}
+09:50:36 MQTT fatiga/ambient {"lux":2784.167,"temperature":27.34,"humidity":67.35,"seq":23}
+09:50:38 MQTT fatiga/ambient {"lux":20345.83,"temperature":27.32,"humidity":67.44,"seq":24}
+09:50:40 MQTT fatiga/ambient {"lux":30840,"temperature":27.35,"humidity":67.5,"seq":25}
+09:50:42 MQTT fatiga/ambient {"lux":41334.17,"temperature":27.34,"humidity":67.5,"seq":26}
+09:50:44 MQTT fatiga/ambient {"lux":33624.17,"temperature":27.34,"humidity":67.43,"seq":27}
+09:50:46 MQTT fatiga/ambient {"lux":17990,"temperature":27.34,"humidity":67.36,"seq":28}
+09:50:48 MQTT fatiga/ambient {"lux":31696.67,"temperature":27.34,"humidity":67.34,"seq":29}
+09:50:52 MQTT fatiga/ambient {"lux":53327.5,"temperature":27.34,"humidity":67.28,"seq":30}
+09:50:54 MQTT fatiga/ambient {"lux":14349.17,"temperature":27.32,"humidity":67.25,"seq":31}
+09:50:56 MQTT fatiga/ambient {"lux":17775.83,"temperature":27.32,"humidity":67.22,"seq":32}
+09:50:58 MQTT fatiga/ambient {"lux":214.1667,"temperature":27.31,"humidity":67.17,"seq":33}
+09:51:00 MQTT fatiga/ambient {"lux":2570,"temperature":27.31,"humidity":67.16,"seq":34}
+09:51:04 MQTT fatiga/ambient {"lux":29340.83,"temperature":27.32,"humidity":67.19,"seq":35}
+09:51:06 MQTT fatiga/ambient {"lux":32767.5,"temperature":27.31,"humidity":67.17,"seq":36}
+09:51:08 MQTT fatiga/ambient {"lux":2570,"temperature":27.32,"humidity":67.25,"seq":37}
+09:51:10 MQTT fatiga/ambient {"lux":17775.83,"temperature":27.3,"humidity":67.27,"seq":38}
+09:51:12 MQTT fatiga/ambient {"lux":32553.33,"temperature":27.32,"humidity":67.28,"seq":39}
+09:51:14 MQTT fatiga/ambient {"lux":35123.33,"temperature":27.31,"humidity":67.3,"seq":40}
+09:51:16 MQTT fatiga/ambient {"lux":46474.17,"temperature":27.31,"humidity":67.32,"seq":41}
+09:51:18 MQTT fatiga/ambient {"lux":7495.833,"temperature":27.32,"humidity":67.36,"seq":42}
+09:51:44 MQTT fatiga/ambient/status offline
+09:51:44 MQTT fatiga/ambient/status online
+09:51:45 MQTT fatiga/ambient {"lux":16919.17,"temperature":27.31,"humidity":67.34,"seq":0}
+09:51:47 MQTT fatiga/ambient {"lux":38764.17,"temperature":27.3,"humidity":67.33,"seq":1}
+09:51:49 MQTT fatiga/ambient {"lux":7281.667,"temperature":27.32,"humidity":67.31,"seq":2}
+09:51:51 MQTT fatiga/ambient {"lux":28484.17,"temperature":27.31,"humidity":67.37,"seq":3}
+09:51:53 MQTT fatiga/ambient {"lux":46260,"temperature":27.34,"humidity":67.44,"seq":4}
+09:51:55 MQTT fatiga/ambient {"lux":30625.83,"temperature":27.3,"humidity":67.47,"seq":5}
+09:51:57 MQTT fatiga/ambient {"lux":22701.67,"temperature":27.32,"humidity":67.53,"seq":6}
+09:51:59 MQTT fatiga/ambient {"lux":54398.33,"temperature":27.32,"humidity":67.5,"seq":7}
+09:52:01 MQTT fatiga/ambient {"lux":44118.33,"temperature":27.34,"humidity":67.51,"seq":8}
+09:52:03 MQTT fatiga/ambient {"lux":14991.67,"temperature":27.3,"humidity":67.5,"seq":9}
+09:52:05 MQTT fatiga/ambient {"lux":41334.17,"temperature":27.32,"humidity":67.49,"seq":10}
+09:52:07 MQTT fatiga/ambient {"lux":18418.33,"temperature":27.3,"humidity":67.42,"seq":11}
+09:52:09 MQTT fatiga/ambient {"lux":30411.67,"temperature":27.32,"humidity":67.49,"seq":12}
+09:52:11 MQTT fatiga/ambient {"lux":18418.33,"temperature":27.32,"humidity":67.47,"seq":13}
+09:52:13 MQTT fatiga/ambient {"lux":34052.5,"temperature":27.31,"humidity":67.48,"seq":14}
+09:52:15 MQTT fatiga/ambient {"lux":30197.5,"temperature":27.31,"humidity":67.54,"seq":15}
+09:52:17 MQTT fatiga/ambient {"lux":48187.5,"temperature":27.31,"humidity":67.54,"seq":16}
+09:52:19 MQTT fatiga/ambient {"lux":48187.5,"temperature":27.32,"humidity":67.56,"seq":17}
+09:52:21 MQTT fatiga/ambient {"lux":31482.5,"temperature":27.31,"humidity":67.56,"seq":18}
+09:52:23 MQTT fatiga/ambient {"lux":41120,"temperature":27.31,"humidity":67.55,"seq":19}
+09:52:25 MQTT fatiga/ambient {"lux":25914.17,"temperature":27.27,"humidity":67.52,"seq":20}
+09:52:27 MQTT fatiga/ambient {"lux":44760.83,"temperature":27.32,"humidity":67.52,"seq":21}
+09:52:29 MQTT fatiga/ambient {"lux":47973.33,"temperature":27.31,"humidity":67.54,"seq":22}
+09:52:31 MQTT fatiga/ambient {"lux":48187.5,"temperature":27.31,"humidity":67.59,"seq":23}
+09:52:33 MQTT fatiga/ambient {"lux":7067.5,"temperature":27.31,"humidity":67.58,"seq":24}
+09:52:35 MQTT fatiga/ambient {"lux":32553.33,"temperature":27.3,"humidity":67.58,"seq":25}
+09:52:37 MQTT fatiga/ambient {"lux":43475.83,"temperature":27.3,"humidity":67.64,"seq":26}
+09:52:39 MQTT fatiga/ambient {"lux":10280,"temperature":27.32,"humidity":67.62,"seq":27}
+09:52:41 MQTT fatiga/ambient {"lux":20988.33,"temperature":27.3,"humidity":67.59,"seq":28}
+09:52:43 MQTT fatiga/ambient {"lux":14349.17,"temperature":27.31,"humidity":67.59,"seq":29}
+09:52:45 MQTT fatiga/ambient {"lux":7067.5,"temperature":27.31,"humidity":67.55,"seq":30}
+09:53:06 ===== ESCENARIO 3 (repetición): firmware con validación hi==lo, cable aún flojo =====
+09:53:11 MQTT fatiga/ambient/status offline
+09:53:11 MQTT fatiga/ambient/status online
+09:53:34 ===== ESCENARIO 5: reapertura de la app tras cierre =====
+09:53:40 DB {'ambient_samples': 563, 'blink_samples': 64560, 'sessions': 19}
+09:53:41 DB {'ambient_samples': 563, 'blink_samples': 64563, 'sessions': 19}
+09:53:42 DB {'ambient_samples': 563, 'blink_samples': 64565, 'sessions': 19}
+09:53:43 DB {'ambient_samples': 563, 'blink_samples': 64567, 'sessions': 19}
+09:53:44 DB {'ambient_samples': 563, 'blink_samples': 64569, 'sessions': 19}
+09:53:45 DB {'ambient_samples': 563, 'blink_samples': 64571, 'sessions': 19}
+09:53:46 DB {'ambient_samples': 563, 'blink_samples': 64573, 'sessions': 19}
+09:53:47 DB {'ambient_samples': 563, 'blink_samples': 64575, 'sessions': 19}
+09:53:48 DB {'ambient_samples': 563, 'blink_samples': 64577, 'sessions': 19}
+09:53:49 DB {'ambient_samples': 563, 'blink_samples': 64579, 'sessions': 19}
+09:53:50 DB {'ambient_samples': 563, 'blink_samples': 64581, 'sessions': 19}
+09:53:51 DB {'ambient_samples': 563, 'blink_samples': 64583, 'sessions': 19}
+09:53:52 DB {'ambient_samples': 563, 'blink_samples': 64585, 'sessions': 19}
+09:53:53 DB {'ambient_samples': 563, 'blink_samples': 64587, 'sessions': 19}
+09:53:54 DB {'ambient_samples': 563, 'blink_samples': 64589, 'sessions': 19}
+09:53:55 DB {'ambient_samples': 563, 'blink_samples': 64591, 'sessions': 19}
+09:53:56 DB {'ambient_samples': 563, 'blink_samples': 64593, 'sessions': 19}
+09:53:57 DB {'ambient_samples': 563, 'blink_samples': 64595, 'sessions': 19}
+09:53:58 DB {'ambient_samples': 563, 'blink_samples': 64597, 'sessions': 19}
+09:53:59 DB {'ambient_samples': 563, 'blink_samples': 64600, 'sessions': 19}
+09:54:00 DB {'ambient_samples': 563, 'blink_samples': 64602, 'sessions': 19}
+09:54:01 DB {'ambient_samples': 563, 'blink_samples': 64604, 'sessions': 19}
+09:54:02 DB {'ambient_samples': 563, 'blink_samples': 64606, 'sessions': 19}
+09:54:03 DB {'ambient_samples': 563, 'blink_samples': 64608, 'sessions': 19}
+09:54:04 DB {'ambient_samples': 563, 'blink_samples': 64610, 'sessions': 19}
+09:54:05 DB {'ambient_samples': 563, 'blink_samples': 64612, 'sessions': 19}
+09:54:06 DB {'ambient_samples': 563, 'blink_samples': 64614, 'sessions': 19}
+09:54:07 DB {'ambient_samples': 563, 'blink_samples': 64616, 'sessions': 19}
+09:54:08 DB {'ambient_samples': 563, 'blink_samples': 64618, 'sessions': 19}
+09:54:09 DB {'ambient_samples': 563, 'blink_samples': 64620, 'sessions': 19}
+09:54:10 DB {'ambient_samples': 563, 'blink_samples': 64622, 'sessions': 19}
+09:54:11 DB {'ambient_samples': 563, 'blink_samples': 64624, 'sessions': 19}
+09:54:12 DB {'ambient_samples': 563, 'blink_samples': 64626, 'sessions': 19}
+09:54:13 DB {'ambient_samples': 563, 'blink_samples': 64628, 'sessions': 19}
+09:54:14 DB {'ambient_samples': 563, 'blink_samples': 64630, 'sessions': 19}
+09:54:15 DB {'ambient_samples': 563, 'blink_samples': 64632, 'sessions': 19}
+09:54:17 DB {'ambient_samples': 563, 'blink_samples': 64634, 'sessions': 19}
+09:54:18 DB {'ambient_samples': 563, 'blink_samples': 64636, 'sessions': 19}
+09:54:19 DB {'ambient_samples': 563, 'blink_samples': 64638, 'sessions': 19}
+09:54:20 DB {'ambient_samples': 563, 'blink_samples': 64640, 'sessions': 19}
+09:54:21 DB {'ambient_samples': 563, 'blink_samples': 64642, 'sessions': 19}
+09:54:22 DB {'ambient_samples': 563, 'blink_samples': 64644, 'sessions': 19}
+09:54:23 DB {'ambient_samples': 563, 'blink_samples': 64646, 'sessions': 19}
+09:54:24 DB {'ambient_samples': 563, 'blink_samples': 64649, 'sessions': 19}
+09:54:25 DB {'ambient_samples': 563, 'blink_samples': 64651, 'sessions': 19}
+09:54:26 DB {'ambient_samples': 563, 'blink_samples': 64653, 'sessions': 19}
+09:54:27 DB {'ambient_samples': 563, 'blink_samples': 64655, 'sessions': 19}
+09:54:28 DB {'ambient_samples': 563, 'blink_samples': 64657, 'sessions': 19}
+09:54:29 DB {'ambient_samples': 563, 'blink_samples': 64659, 'sessions': 19}
+09:54:30 DB {'ambient_samples': 563, 'blink_samples': 64661, 'sessions': 19}
+09:54:31 DB {'ambient_samples': 563, 'blink_samples': 64663, 'sessions': 19}
+09:54:32 DB {'ambient_samples': 563, 'blink_samples': 64665, 'sessions': 19}
+09:54:33 DB {'ambient_samples': 563, 'blink_samples': 64667, 'sessions': 19}
+09:54:34 DB {'ambient_samples': 563, 'blink_samples': 64669, 'sessions': 19}
+09:54:35 DB {'ambient_samples': 563, 'blink_samples': 64671, 'sessions': 19}
+09:54:36 DB {'ambient_samples': 563, 'blink_samples': 64673, 'sessions': 19}
+09:54:37 DB {'ambient_samples': 563, 'blink_samples': 64675, 'sessions': 19}
+09:54:38 DB {'ambient_samples': 563, 'blink_samples': 64677, 'sessions': 19}
+09:54:39 DB {'ambient_samples': 563, 'blink_samples': 64679, 'sessions': 19}
+09:54:40 DB {'ambient_samples': 563, 'blink_samples': 64681, 'sessions': 19}
+09:54:41 DB {'ambient_samples': 563, 'blink_samples': 64683, 'sessions': 19}
+09:54:42 DB {'ambient_samples': 563, 'blink_samples': 64685, 'sessions': 19}
+09:54:43 DB {'ambient_samples': 563, 'blink_samples': 64687, 'sessions': 19}
+09:54:44 DB {'ambient_samples': 563, 'blink_samples': 64689, 'sessions': 19}
+09:54:45 DB {'ambient_samples': 563, 'blink_samples': 64691, 'sessions': 19}
+09:54:46 DB {'ambient_samples': 563, 'blink_samples': 64693, 'sessions': 19}
+09:54:47 DB {'ambient_samples': 563, 'blink_samples': 64695, 'sessions': 19}
+09:54:48 DB {'ambient_samples': 563, 'blink_samples': 64698, 'sessions': 19}
+09:54:49 DB {'ambient_samples': 563, 'blink_samples': 64700, 'sessions': 19}
+09:54:50 DB {'ambient_samples': 563, 'blink_samples': 64702, 'sessions': 19}
+09:54:51 DB {'ambient_samples': 563, 'blink_samples': 64704, 'sessions': 19}
+09:54:52 DB {'ambient_samples': 563, 'blink_samples': 64706, 'sessions': 19}
+09:54:53 DB {'ambient_samples': 563, 'blink_samples': 64708, 'sessions': 19}
+09:54:54 DB {'ambient_samples': 563, 'blink_samples': 64710, 'sessions': 19}
+09:54:55 DB {'ambient_samples': 563, 'blink_samples': 64712, 'sessions': 19}
+09:54:56 DB {'ambient_samples': 563, 'blink_samples': 64714, 'sessions': 19}
+09:54:57 DB {'ambient_samples': 563, 'blink_samples': 64716, 'sessions': 19}
+09:54:58 DB {'ambient_samples': 563, 'blink_samples': 64718, 'sessions': 19}
+09:54:59 DB {'ambient_samples': 563, 'blink_samples': 64720, 'sessions': 19}
+09:55:00 DB {'ambient_samples': 563, 'blink_samples': 64722, 'sessions': 19}
+09:55:01 DB {'ambient_samples': 563, 'blink_samples': 64724, 'sessions': 19}
+09:55:02 DB {'ambient_samples': 563, 'blink_samples': 64726, 'sessions': 19}
+09:55:04 DB {'ambient_samples': 563, 'blink_samples': 64728, 'sessions': 19}
+09:55:05 DB {'ambient_samples': 563, 'blink_samples': 64730, 'sessions': 19}
+09:55:06 DB {'ambient_samples': 563, 'blink_samples': 64732, 'sessions': 19}
+09:55:07 DB {'ambient_samples': 563, 'blink_samples': 64734, 'sessions': 19}
+09:55:08 DB {'ambient_samples': 563, 'blink_samples': 64736, 'sessions': 19}
+09:55:09 DB {'ambient_samples': 563, 'blink_samples': 64738, 'sessions': 19}
+09:55:10 DB {'ambient_samples': 563, 'blink_samples': 64740, 'sessions': 19}
+09:55:11 DB {'ambient_samples': 563, 'blink_samples': 64742, 'sessions': 19}
+09:55:12 DB {'ambient_samples': 563, 'blink_samples': 64745, 'sessions': 19}
+09:55:13 DB {'ambient_samples': 563, 'blink_samples': 64747, 'sessions': 19}
+09:55:14 DB {'ambient_samples': 563, 'blink_samples': 64749, 'sessions': 19}
+09:55:15 DB {'ambient_samples': 563, 'blink_samples': 64751, 'sessions': 19}
+09:55:16 DB {'ambient_samples': 563, 'blink_samples': 64753, 'sessions': 19}
+09:55:17 DB {'ambient_samples': 563, 'blink_samples': 64755, 'sessions': 19}
+09:55:18 DB {'ambient_samples': 563, 'blink_samples': 64757, 'sessions': 19}
+09:55:19 DB {'ambient_samples': 563, 'blink_samples': 64759, 'sessions': 19}
+09:55:20 DB {'ambient_samples': 563, 'blink_samples': 64761, 'sessions': 19}
+09:55:21 DB {'ambient_samples': 563, 'blink_samples': 64763, 'sessions': 19}
+09:55:22 DB {'ambient_samples': 563, 'blink_samples': 64765, 'sessions': 19}
+09:55:23 DB {'ambient_samples': 563, 'blink_samples': 64767, 'sessions': 19}
+09:55:24 DB {'ambient_samples': 563, 'blink_samples': 64769, 'sessions': 19}
+09:55:25 DB {'ambient_samples': 563, 'blink_samples': 64771, 'sessions': 19}
+09:55:26 DB {'ambient_samples': 563, 'blink_samples': 64773, 'sessions': 19}
+09:55:27 DB {'ambient_samples': 563, 'blink_samples': 64775, 'sessions': 19}
+09:55:28 DB {'ambient_samples': 563, 'blink_samples': 64777, 'sessions': 19}
+09:55:29 DB {'ambient_samples': 563, 'blink_samples': 64779, 'sessions': 19}
+09:55:30 DB {'ambient_samples': 563, 'blink_samples': 64781, 'sessions': 19}
+09:55:31 DB {'ambient_samples': 563, 'blink_samples': 64783, 'sessions': 19}
+09:55:32 DB {'ambient_samples': 563, 'blink_samples': 64785, 'sessions': 19}
+09:55:33 DB {'ambient_samples': 563, 'blink_samples': 64787, 'sessions': 19}
+09:55:34 DB {'ambient_samples': 563, 'blink_samples': 64789, 'sessions': 19}
+09:55:35 DB {'ambient_samples': 563, 'blink_samples': 64792, 'sessions': 19}
+09:55:36 DB {'ambient_samples': 563, 'blink_samples': 64794, 'sessions': 19}
+09:55:37 DB {'ambient_samples': 563, 'blink_samples': 64796, 'sessions': 19}
+09:55:38 DB {'ambient_samples': 563, 'blink_samples': 64798, 'sessions': 19}
+09:55:39 DB {'ambient_samples': 563, 'blink_samples': 64800, 'sessions': 19}
+09:55:40 DB {'ambient_samples': 563, 'blink_samples': 64802, 'sessions': 19}
+09:55:41 DB {'ambient_samples': 563, 'blink_samples': 64804, 'sessions': 19}
+09:55:42 DB {'ambient_samples': 563, 'blink_samples': 64806, 'sessions': 19}
+09:55:43 DB {'ambient_samples': 563, 'blink_samples': 64808, 'sessions': 19}
+09:55:44 DB {'ambient_samples': 563, 'blink_samples': 64810, 'sessions': 19}
+09:55:45 DB {'ambient_samples': 563, 'blink_samples': 64812, 'sessions': 19}
+09:55:46 DB {'ambient_samples': 563, 'blink_samples': 64814, 'sessions': 19}
+09:55:47 DB {'ambient_samples': 563, 'blink_samples': 64816, 'sessions': 19}
+09:55:48 DB {'ambient_samples': 563, 'blink_samples': 64818, 'sessions': 19}
+09:55:49 DB {'ambient_samples': 563, 'blink_samples': 64820, 'sessions': 19}
+09:55:51 DB {'ambient_samples': 563, 'blink_samples': 64822, 'sessions': 19}
+09:55:52 DB {'ambient_samples': 563, 'blink_samples': 64824, 'sessions': 19}
+09:55:53 DB {'ambient_samples': 563, 'blink_samples': 64826, 'sessions': 19}
+09:55:54 DB {'ambient_samples': 563, 'blink_samples': 64828, 'sessions': 19}
+09:55:55 DB {'ambient_samples': 563, 'blink_samples': 64830, 'sessions': 19}
+09:55:56 DB {'ambient_samples': 563, 'blink_samples': 64832, 'sessions': 19}
+09:55:57 DB {'ambient_samples': 563, 'blink_samples': 64834, 'sessions': 19}
+09:55:58 DB {'ambient_samples': 563, 'blink_samples': 64837, 'sessions': 19}
+09:55:59 DB {'ambient_samples': 563, 'blink_samples': 64839, 'sessions': 19}
+09:56:00 DB {'ambient_samples': 563, 'blink_samples': 64841, 'sessions': 19}
+09:56:01 DB {'ambient_samples': 563, 'blink_samples': 64843, 'sessions': 19}
+09:56:02 DB {'ambient_samples': 563, 'blink_samples': 64845, 'sessions': 19}
+09:56:03 DB {'ambient_samples': 563, 'blink_samples': 64847, 'sessions': 19}
+09:56:04 DB {'ambient_samples': 563, 'blink_samples': 64849, 'sessions': 19}
+09:56:05 DB {'ambient_samples': 563, 'blink_samples': 64851, 'sessions': 19}
+09:56:06 DB {'ambient_samples': 563, 'blink_samples': 64853, 'sessions': 19}
+09:56:07 DB {'ambient_samples': 563, 'blink_samples': 64855, 'sessions': 19}
+09:56:08 DB {'ambient_samples': 563, 'blink_samples': 64857, 'sessions': 19}
+09:56:09 DB {'ambient_samples': 563, 'blink_samples': 64859, 'sessions': 19}
+09:56:10 DB {'ambient_samples': 563, 'blink_samples': 64861, 'sessions': 19}
+09:56:11 DB {'ambient_samples': 563, 'blink_samples': 64863, 'sessions': 19}
+09:56:12 DB {'ambient_samples': 563, 'blink_samples': 64865, 'sessions': 19}
+09:56:13 DB {'ambient_samples': 563, 'blink_samples': 64867, 'sessions': 19}
+09:56:14 DB {'ambient_samples': 563, 'blink_samples': 64869, 'sessions': 19}
+09:56:15 DB {'ambient_samples': 563, 'blink_samples': 64871, 'sessions': 19}
+09:56:16 DB {'ambient_samples': 563, 'blink_samples': 64873, 'sessions': 19}
+09:56:17 DB {'ambient_samples': 563, 'blink_samples': 64875, 'sessions': 19}
+09:56:18 DB {'ambient_samples': 563, 'blink_samples': 64877, 'sessions': 19}
+09:56:19 DB {'ambient_samples': 563, 'blink_samples': 64879, 'sessions': 19}
+09:56:20 DB {'ambient_samples': 563, 'blink_samples': 64881, 'sessions': 19}
+09:56:21 DB {'ambient_samples': 563, 'blink_samples': 64883, 'sessions': 19}
+09:56:22 DB {'ambient_samples': 563, 'blink_samples': 64885, 'sessions': 19}
+09:56:23 DB {'ambient_samples': 563, 'blink_samples': 64888, 'sessions': 19}
+09:56:24 DB {'ambient_samples': 563, 'blink_samples': 64890, 'sessions': 19}
+09:56:25 DB {'ambient_samples': 563, 'blink_samples': 64892, 'sessions': 19}
+09:56:26 DB {'ambient_samples': 563, 'blink_samples': 64894, 'sessions': 19}
+09:56:27 DB {'ambient_samples': 563, 'blink_samples': 64896, 'sessions': 19}
+09:56:28 DB {'ambient_samples': 563, 'blink_samples': 64898, 'sessions': 19}
+09:56:29 DB {'ambient_samples': 563, 'blink_samples': 64900, 'sessions': 19}
+09:56:30 DB {'ambient_samples': 563, 'blink_samples': 64902, 'sessions': 19}
+09:56:31 DB {'ambient_samples': 563, 'blink_samples': 64904, 'sessions': 19}
+09:56:32 DB {'ambient_samples': 563, 'blink_samples': 64906, 'sessions': 19}
+09:56:33 DB {'ambient_samples': 563, 'blink_samples': 64908, 'sessions': 19}
+09:56:34 DB {'ambient_samples': 563, 'blink_samples': 64910, 'sessions': 19}
+09:56:35 DB {'ambient_samples': 563, 'blink_samples': 64912, 'sessions': 19}
+09:56:36 DB {'ambient_samples': 563, 'blink_samples': 64914, 'sessions': 19}
+09:56:38 DB {'ambient_samples': 563, 'blink_samples': 64916, 'sessions': 19}
+09:56:39 DB {'ambient_samples': 563, 'blink_samples': 64918, 'sessions': 19}
+09:56:40 DB {'ambient_samples': 563, 'blink_samples': 64920, 'sessions': 19}
+09:56:41 DB {'ambient_samples': 563, 'blink_samples': 64922, 'sessions': 19}
+09:56:42 DB {'ambient_samples': 563, 'blink_samples': 64924, 'sessions': 19}
+09:56:43 DB {'ambient_samples': 563, 'blink_samples': 64926, 'sessions': 19}
+09:56:44 DB {'ambient_samples': 563, 'blink_samples': 64928, 'sessions': 19}
+09:56:45 DB {'ambient_samples': 563, 'blink_samples': 64930, 'sessions': 19}
+09:56:46 DB {'ambient_samples': 563, 'blink_samples': 64932, 'sessions': 19}
+09:56:47 DB {'ambient_samples': 563, 'blink_samples': 64934, 'sessions': 19}
+09:56:48 DB {'ambient_samples': 563, 'blink_samples': 64936, 'sessions': 19}
+09:56:49 DB {'ambient_samples': 563, 'blink_samples': 64939, 'sessions': 19}
+09:56:50 DB {'ambient_samples': 563, 'blink_samples': 64941, 'sessions': 19}
+09:56:51 DB {'ambient_samples': 563, 'blink_samples': 64943, 'sessions': 19}
+09:56:52 DB {'ambient_samples': 563, 'blink_samples': 64945, 'sessions': 19}
+09:56:53 DB {'ambient_samples': 563, 'blink_samples': 64947, 'sessions': 19}
+09:56:54 DB {'ambient_samples': 563, 'blink_samples': 64949, 'sessions': 19}
+09:56:55 DB {'ambient_samples': 563, 'blink_samples': 64951, 'sessions': 19}
+09:56:56 DB {'ambient_samples': 563, 'blink_samples': 64953, 'sessions': 19}
+09:56:57 DB {'ambient_samples': 563, 'blink_samples': 64955, 'sessions': 19}
+09:56:58 DB {'ambient_samples': 563, 'blink_samples': 64957, 'sessions': 19}
+09:56:59 DB {'ambient_samples': 563, 'blink_samples': 64959, 'sessions': 19}
+09:57:00 DB {'ambient_samples': 563, 'blink_samples': 64961, 'sessions': 19}
+09:57:01 DB {'ambient_samples': 563, 'blink_samples': 64963, 'sessions': 19}
+09:57:02 DB {'ambient_samples': 563, 'blink_samples': 64965, 'sessions': 19}
+09:57:03 DB {'ambient_samples': 563, 'blink_samples': 64967, 'sessions': 19}
+09:57:04 DB {'ambient_samples': 563, 'blink_samples': 64969, 'sessions': 19}
+09:57:05 DB {'ambient_samples': 563, 'blink_samples': 64971, 'sessions': 19}
+09:57:06 DB {'ambient_samples': 563, 'blink_samples': 64973, 'sessions': 19}
+09:57:07 DB {'ambient_samples': 563, 'blink_samples': 64975, 'sessions': 19}
+09:57:08 DB {'ambient_samples': 563, 'blink_samples': 64977, 'sessions': 19}
+09:57:09 DB {'ambient_samples': 563, 'blink_samples': 64979, 'sessions': 19}
+09:57:10 DB {'ambient_samples': 563, 'blink_samples': 64981, 'sessions': 19}
+09:57:11 DB {'ambient_samples': 563, 'blink_samples': 64983, 'sessions': 19}
+09:57:12 DB {'ambient_samples': 563, 'blink_samples': 64985, 'sessions': 19}
+09:57:13 DB {'ambient_samples': 563, 'blink_samples': 64987, 'sessions': 19}
+09:57:14 DB {'ambient_samples': 563, 'blink_samples': 64989, 'sessions': 19}
+09:57:15 DB {'ambient_samples': 563, 'blink_samples': 64991, 'sessions': 19}
+09:57:16 DB {'ambient_samples': 563, 'blink_samples': 64993, 'sessions': 19}
+09:57:17 MQTT fatiga/ambient/status offline
+09:57:17 MQTT fatiga/ambient/status online
+09:57:17 DB {'ambient_samples': 563, 'blink_samples': 64996, 'sessions': 19}
+09:57:18 DB {'ambient_samples': 563, 'blink_samples': 64998, 'sessions': 19}
+09:57:19 DB {'ambient_samples': 563, 'blink_samples': 65000, 'sessions': 19}
+09:57:20 DB {'ambient_samples': 563, 'blink_samples': 65002, 'sessions': 19}
+09:57:21 DB {'ambient_samples': 563, 'blink_samples': 65004, 'sessions': 19}
+09:57:22 DB {'ambient_samples': 563, 'blink_samples': 65006, 'sessions': 19}
+09:57:23 DB {'ambient_samples': 563, 'blink_samples': 65008, 'sessions': 19}
+09:57:24 DB {'ambient_samples': 563, 'blink_samples': 65010, 'sessions': 19}
+09:57:25 DB {'ambient_samples': 563, 'blink_samples': 65012, 'sessions': 19}
+09:57:26 DB {'ambient_samples': 563, 'blink_samples': 65014, 'sessions': 19}
+09:57:27 DB {'ambient_samples': 563, 'blink_samples': 65016, 'sessions': 19}
+09:57:28 DB {'ambient_samples': 563, 'blink_samples': 65018, 'sessions': 19}
+09:57:30 DB {'ambient_samples': 563, 'blink_samples': 65020, 'sessions': 19}
+09:57:31 DB {'ambient_samples': 563, 'blink_samples': 65022, 'sessions': 19}
+09:57:32 DB {'ambient_samples': 563, 'blink_samples': 65024, 'sessions': 19}
+09:57:33 DB {'ambient_samples': 563, 'blink_samples': 65026, 'sessions': 19}
+09:57:34 DB {'ambient_samples': 563, 'blink_samples': 65028, 'sessions': 19}
+09:57:35 DB {'ambient_samples': 563, 'blink_samples': 65030, 'sessions': 19}
+09:57:36 DB {'ambient_samples': 563, 'blink_samples': 65032, 'sessions': 19}
+09:57:37 DB {'ambient_samples': 563, 'blink_samples': 65034, 'sessions': 19}
+09:57:38 DB {'ambient_samples': 563, 'blink_samples': 65036, 'sessions': 19}
+09:57:39 DB {'ambient_samples': 563, 'blink_samples': 65038, 'sessions': 19}
+09:57:40 DB {'ambient_samples': 563, 'blink_samples': 65040, 'sessions': 19}
+09:57:41 DB {'ambient_samples': 563, 'blink_samples': 65042, 'sessions': 19}
+09:57:42 DB {'ambient_samples': 563, 'blink_samples': 65044, 'sessions': 19}
+09:57:43 DB {'ambient_samples': 563, 'blink_samples': 65047, 'sessions': 19}
+09:57:44 DB {'ambient_samples': 563, 'blink_samples': 65049, 'sessions': 19}
+09:57:45 DB {'ambient_samples': 563, 'blink_samples': 65051, 'sessions': 19}
+09:57:46 DB {'ambient_samples': 563, 'blink_samples': 65053, 'sessions': 19}
+09:57:47 DB {'ambient_samples': 563, 'blink_samples': 65055, 'sessions': 19}
+09:57:47 MQTT fatiga/ambient/status offline
+09:57:47 MQTT fatiga/ambient/status online
+09:57:48 DB {'ambient_samples': 563, 'blink_samples': 65057, 'sessions': 19}
+09:57:49 DB {'ambient_samples': 563, 'blink_samples': 65059, 'sessions': 19}
+09:57:50 DB {'ambient_samples': 563, 'blink_samples': 65061, 'sessions': 19}
+09:57:51 DB {'ambient_samples': 563, 'blink_samples': 65063, 'sessions': 19}
+09:57:52 DB {'ambient_samples': 563, 'blink_samples': 65065, 'sessions': 19}
+09:57:53 DB {'ambient_samples': 563, 'blink_samples': 65067, 'sessions': 19}
+09:57:54 DB {'ambient_samples': 563, 'blink_samples': 65069, 'sessions': 19}
+09:57:55 DB {'ambient_samples': 563, 'blink_samples': 65071, 'sessions': 19}
+09:57:56 DB {'ambient_samples': 563, 'blink_samples': 65073, 'sessions': 19}
+09:57:57 DB {'ambient_samples': 563, 'blink_samples': 65075, 'sessions': 19}
+09:57:58 DB {'ambient_samples': 563, 'blink_samples': 65077, 'sessions': 19}
+09:57:59 DB {'ambient_samples': 563, 'blink_samples': 65079, 'sessions': 19}
+09:58:00 DB {'ambient_samples': 563, 'blink_samples': 65081, 'sessions': 19}
+09:58:01 DB {'ambient_samples': 563, 'blink_samples': 65083, 'sessions': 19}
+09:58:02 DB {'ambient_samples': 563, 'blink_samples': 65085, 'sessions': 19}
+09:58:03 DB {'ambient_samples': 563, 'blink_samples': 65087, 'sessions': 19}
+09:58:04 DB {'ambient_samples': 563, 'blink_samples': 65089, 'sessions': 19}
+09:58:05 DB {'ambient_samples': 563, 'blink_samples': 65091, 'sessions': 19}
+09:58:06 DB {'ambient_samples': 563, 'blink_samples': 65093, 'sessions': 19}
+09:58:07 DB {'ambient_samples': 563, 'blink_samples': 65095, 'sessions': 19}
+09:58:08 DB {'ambient_samples': 563, 'blink_samples': 65097, 'sessions': 19}
+09:58:09 MQTT fatiga/ambient/status offline
+09:58:09 MQTT fatiga/ambient/status online
+09:58:09 DB {'ambient_samples': 563, 'blink_samples': 65099, 'sessions': 19}
+09:58:10 DB {'ambient_samples': 563, 'blink_samples': 65101, 'sessions': 19}
+09:58:11 DB {'ambient_samples': 563, 'blink_samples': 65104, 'sessions': 19}
+09:58:12 DB {'ambient_samples': 563, 'blink_samples': 65106, 'sessions': 19}
+09:58:13 DB {'ambient_samples': 563, 'blink_samples': 65108, 'sessions': 19}
+09:58:14 DB {'ambient_samples': 563, 'blink_samples': 65110, 'sessions': 19}
+09:58:15 DB {'ambient_samples': 563, 'blink_samples': 65112, 'sessions': 19}
+09:58:16 DB {'ambient_samples': 563, 'blink_samples': 65114, 'sessions': 19}
+09:58:17 DB {'ambient_samples': 563, 'blink_samples': 65116, 'sessions': 19}
+09:58:18 DB {'ambient_samples': 563, 'blink_samples': 65118, 'sessions': 19}
+09:58:19 DB {'ambient_samples': 563, 'blink_samples': 65120, 'sessions': 19}
+09:58:20 DB {'ambient_samples': 563, 'blink_samples': 65122, 'sessions': 19}
+09:58:21 DB {'ambient_samples': 563, 'blink_samples': 65124, 'sessions': 19}
+09:58:22 DB {'ambient_samples': 563, 'blink_samples': 65126, 'sessions': 19}
+09:58:24 DB {'ambient_samples': 563, 'blink_samples': 65128, 'sessions': 19}
+09:58:25 DB {'ambient_samples': 563, 'blink_samples': 65130, 'sessions': 19}
+09:58:26 DB {'ambient_samples': 563, 'blink_samples': 65132, 'sessions': 19}
+09:58:27 DB {'ambient_samples': 563, 'blink_samples': 65134, 'sessions': 19}
+09:58:28 DB {'ambient_samples': 563, 'blink_samples': 65136, 'sessions': 19}
+09:58:29 DB {'ambient_samples': 563, 'blink_samples': 65138, 'sessions': 19}
+09:58:30 DB {'ambient_samples': 563, 'blink_samples': 65140, 'sessions': 19}
+09:58:31 DB {'ambient_samples': 563, 'blink_samples': 65142, 'sessions': 19}
+09:58:32 DB {'ambient_samples': 563, 'blink_samples': 65144, 'sessions': 19}
+09:58:33 DB {'ambient_samples': 563, 'blink_samples': 65146, 'sessions': 19}
+09:58:34 DB {'ambient_samples': 563, 'blink_samples': 65148, 'sessions': 19}
+09:58:35 DB {'ambient_samples': 563, 'blink_samples': 65150, 'sessions': 19}
+09:58:36 DB {'ambient_samples': 563, 'blink_samples': 65152, 'sessions': 19}
+09:58:37 DB {'ambient_samples': 563, 'blink_samples': 65154, 'sessions': 19}
+09:58:38 DB {'ambient_samples': 563, 'blink_samples': 65156, 'sessions': 19}
+09:58:39 DB {'ambient_samples': 563, 'blink_samples': 65158, 'sessions': 19}
+09:58:40 DB {'ambient_samples': 563, 'blink_samples': 65161, 'sessions': 19}
+09:58:41 DB {'ambient_samples': 563, 'blink_samples': 65163, 'sessions': 19}
+09:58:42 DB {'ambient_samples': 563, 'blink_samples': 65165, 'sessions': 19}
+09:58:43 DB {'ambient_samples': 563, 'blink_samples': 65167, 'sessions': 19}
+09:58:44 DB {'ambient_samples': 563, 'blink_samples': 65169, 'sessions': 19}
+09:58:45 DB {'ambient_samples': 563, 'blink_samples': 65171, 'sessions': 19}
+09:58:46 DB {'ambient_samples': 563, 'blink_samples': 65173, 'sessions': 19}
+09:58:47 DB {'ambient_samples': 563, 'blink_samples': 65175, 'sessions': 19}
+09:58:48 DB {'ambient_samples': 563, 'blink_samples': 65177, 'sessions': 19}
+09:58:49 DB {'ambient_samples': 563, 'blink_samples': 65179, 'sessions': 19}
+09:58:50 DB {'ambient_samples': 563, 'blink_samples': 65181, 'sessions': 19}
+09:58:51 DB {'ambient_samples': 563, 'blink_samples': 65183, 'sessions': 19}
+09:58:52 DB {'ambient_samples': 563, 'blink_samples': 65185, 'sessions': 19}
+09:58:53 DB {'ambient_samples': 563, 'blink_samples': 65187, 'sessions': 19}
+09:58:54 DB {'ambient_samples': 563, 'blink_samples': 65189, 'sessions': 19}
+09:58:54 MQTT fatiga/ambient/status offline
+09:58:55 DB {'ambient_samples': 563, 'blink_samples': 65191, 'sessions': 19}
+09:58:56 DB {'ambient_samples': 563, 'blink_samples': 65193, 'sessions': 19}
+09:58:57 MQTT fatiga/ambient/status online
+09:58:57 DB {'ambient_samples': 563, 'blink_samples': 65195, 'sessions': 19}
+09:58:58 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.93,"seq":0}
+09:58:58 DB {'ambient_samples': 564, 'blink_samples': 65197, 'sessions': 19}
+09:58:59 DB {'ambient_samples': 564, 'blink_samples': 65199, 'sessions': 19}
+09:59:00 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.98,"seq":1}
+09:59:00 DB {'ambient_samples': 565, 'blink_samples': 65201, 'sessions': 19}
+09:59:01 DB {'ambient_samples': 565, 'blink_samples': 65203, 'sessions': 19}
+09:59:02 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.97,"seq":2}
+09:59:02 DB {'ambient_samples': 566, 'blink_samples': 65205, 'sessions': 19}
+09:59:03 DB {'ambient_samples': 566, 'blink_samples': 65207, 'sessions': 19}
+09:59:04 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.38,"humidity":68.02,"seq":3}
+09:59:04 DB {'ambient_samples': 567, 'blink_samples': 65209, 'sessions': 19}
+09:59:05 DB {'ambient_samples': 567, 'blink_samples': 65211, 'sessions': 19}
+09:59:06 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.38,"humidity":67.99,"seq":4}
+09:59:06 DB {'ambient_samples': 568, 'blink_samples': 65214, 'sessions': 19}
+09:59:07 DB {'ambient_samples': 568, 'blink_samples': 65216, 'sessions': 19}
+09:59:08 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.42,"humidity":68.01,"seq":5}
+09:59:08 DB {'ambient_samples': 569, 'blink_samples': 65218, 'sessions': 19}
+09:59:09 DB {'ambient_samples': 569, 'blink_samples': 65220, 'sessions': 19}
+09:59:10 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.96,"seq":6}
+09:59:10 DB {'ambient_samples': 570, 'blink_samples': 65222, 'sessions': 19}
+09:59:11 DB {'ambient_samples': 570, 'blink_samples': 65224, 'sessions': 19}
+09:59:12 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.42,"humidity":67.92,"seq":7}
+09:59:12 DB {'ambient_samples': 571, 'blink_samples': 65226, 'sessions': 19}
+09:59:13 DB {'ambient_samples': 571, 'blink_samples': 65228, 'sessions': 19}
+09:59:14 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.83,"seq":8}
+09:59:14 DB {'ambient_samples': 572, 'blink_samples': 65230, 'sessions': 19}
+09:59:15 DB {'ambient_samples': 572, 'blink_samples': 65232, 'sessions': 19}
+09:59:16 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.41,"humidity":67.71,"seq":9}
+09:59:16 DB {'ambient_samples': 573, 'blink_samples': 65234, 'sessions': 19}
+09:59:17 DB {'ambient_samples': 573, 'blink_samples': 65236, 'sessions': 19}
+09:59:18 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.39,"humidity":67.5,"seq":10}
+09:59:19 DB {'ambient_samples': 574, 'blink_samples': 65238, 'sessions': 19}
+09:59:20 DB {'ambient_samples': 574, 'blink_samples': 65240, 'sessions': 19}
+09:59:20 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.41,"humidity":67.46,"seq":11}
+09:59:21 DB {'ambient_samples': 575, 'blink_samples': 65242, 'sessions': 19}
+09:59:22 DB {'ambient_samples': 575, 'blink_samples': 65244, 'sessions': 19}
+09:59:22 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.38,"humidity":67.55,"seq":12}
+09:59:23 DB {'ambient_samples': 576, 'blink_samples': 65246, 'sessions': 19}
+09:59:24 DB {'ambient_samples': 576, 'blink_samples': 65248, 'sessions': 19}
+09:59:24 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.41,"humidity":67.68,"seq":13}
+09:59:25 DB {'ambient_samples': 577, 'blink_samples': 65250, 'sessions': 19}
+09:59:26 DB {'ambient_samples': 577, 'blink_samples': 65252, 'sessions': 19}
+09:59:26 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.41,"humidity":67.86,"seq":14}
+09:59:27 DB {'ambient_samples': 578, 'blink_samples': 65254, 'sessions': 19}
+09:59:28 DB {'ambient_samples': 578, 'blink_samples': 65256, 'sessions': 19}
+09:59:28 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.97,"seq":15}
+09:59:29 DB {'ambient_samples': 579, 'blink_samples': 65258, 'sessions': 19}
+09:59:30 DB {'ambient_samples': 579, 'blink_samples': 65260, 'sessions': 19}
+09:59:30 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.41,"humidity":67.97,"seq":16}
+09:59:31 DB {'ambient_samples': 580, 'blink_samples': 65262, 'sessions': 19}
+09:59:32 DB {'ambient_samples': 580, 'blink_samples': 65264, 'sessions': 19}
+09:59:32 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.45,"humidity":67.88,"seq":17}
+09:59:33 DB {'ambient_samples': 581, 'blink_samples': 65266, 'sessions': 19}
+09:59:34 DB {'ambient_samples': 581, 'blink_samples': 65268, 'sessions': 19}
+09:59:34 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.65,"seq":18}
+09:59:35 DB {'ambient_samples': 582, 'blink_samples': 65270, 'sessions': 19}
+09:59:36 DB {'ambient_samples': 582, 'blink_samples': 65273, 'sessions': 19}
+09:59:36 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.42,"humidity":67.53,"seq":19}
+09:59:37 DB {'ambient_samples': 583, 'blink_samples': 65275, 'sessions': 19}
+09:59:38 DB {'ambient_samples': 583, 'blink_samples': 65277, 'sessions': 19}
+09:59:39 DB {'ambient_samples': 583, 'blink_samples': 65279, 'sessions': 19}
+09:59:40 DB {'ambient_samples': 583, 'blink_samples': 65281, 'sessions': 19}
+09:59:41 DB {'ambient_samples': 583, 'blink_samples': 65283, 'sessions': 19}
+09:59:42 DB {'ambient_samples': 583, 'blink_samples': 65285, 'sessions': 19}
+09:59:43 DB {'ambient_samples': 583, 'blink_samples': 65287, 'sessions': 19}
+09:59:44 DB {'ambient_samples': 583, 'blink_samples': 65289, 'sessions': 19}
+09:59:45 DB {'ambient_samples': 583, 'blink_samples': 65291, 'sessions': 19}
+09:59:46 DB {'ambient_samples': 583, 'blink_samples': 65293, 'sessions': 19}
+09:59:47 DB {'ambient_samples': 583, 'blink_samples': 65295, 'sessions': 19}
+09:59:48 DB {'ambient_samples': 583, 'blink_samples': 65297, 'sessions': 19}
+09:59:49 DB {'ambient_samples': 583, 'blink_samples': 65299, 'sessions': 19}
+09:59:50 DB {'ambient_samples': 583, 'blink_samples': 65301, 'sessions': 19}
+09:59:51 DB {'ambient_samples': 583, 'blink_samples': 65303, 'sessions': 19}
+09:59:52 DB {'ambient_samples': 583, 'blink_samples': 65305, 'sessions': 19}
+09:59:53 DB {'ambient_samples': 583, 'blink_samples': 65307, 'sessions': 19}
+09:59:54 DB {'ambient_samples': 583, 'blink_samples': 65309, 'sessions': 19}
+09:59:55 DB {'ambient_samples': 583, 'blink_samples': 65311, 'sessions': 19}
+09:59:56 DB {'ambient_samples': 583, 'blink_samples': 65313, 'sessions': 19}
+09:59:57 DB {'ambient_samples': 583, 'blink_samples': 65315, 'sessions': 19}
+09:59:58 DB {'ambient_samples': 583, 'blink_samples': 65317, 'sessions': 19}
+09:59:59 DB {'ambient_samples': 583, 'blink_samples': 65319, 'sessions': 19}
+10:00:00 DB {'ambient_samples': 583, 'blink_samples': 65321, 'sessions': 19}
+10:00:01 DB {'ambient_samples': 583, 'blink_samples': 65323, 'sessions': 19}
+10:00:01 MQTT fatiga/ambient/status offline
+10:00:01 MQTT fatiga/ambient/status online
+10:00:02 DB {'ambient_samples': 583, 'blink_samples': 65325, 'sessions': 19}
+10:00:02 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":68.11,"seq":0}
+10:00:03 DB {'ambient_samples': 584, 'blink_samples': 65327, 'sessions': 19}
+10:00:04 DB {'ambient_samples': 584, 'blink_samples': 65329, 'sessions': 19}
+10:00:04 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.45,"humidity":67.84,"seq":1}
+10:00:05 DB {'ambient_samples': 585, 'blink_samples': 65332, 'sessions': 19}
+10:00:06 DB {'ambient_samples': 585, 'blink_samples': 65334, 'sessions': 19}
+10:00:06 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.45,"humidity":67.73,"seq":2}
+10:00:07 DB {'ambient_samples': 586, 'blink_samples': 65336, 'sessions': 19}
+10:00:08 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.65,"seq":3}
+10:00:08 DB {'ambient_samples': 587, 'blink_samples': 65338, 'sessions': 19}
+10:00:09 DB {'ambient_samples': 587, 'blink_samples': 65340, 'sessions': 19}
+10:00:10 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.55,"seq":4}
+10:00:10 DB {'ambient_samples': 588, 'blink_samples': 65342, 'sessions': 19}
+10:00:11 DB {'ambient_samples': 588, 'blink_samples': 65344, 'sessions': 19}
+10:00:12 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.44,"seq":5}
+10:00:12 DB {'ambient_samples': 589, 'blink_samples': 65346, 'sessions': 19}
+10:00:13 DB {'ambient_samples': 589, 'blink_samples': 65348, 'sessions': 19}
+10:00:14 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.45,"seq":6}
+10:00:15 DB {'ambient_samples': 590, 'blink_samples': 65350, 'sessions': 19}
+10:00:16 DB {'ambient_samples': 590, 'blink_samples': 65352, 'sessions': 19}
+10:00:16 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.39,"seq":7}
+10:00:17 DB {'ambient_samples': 591, 'blink_samples': 65354, 'sessions': 19}
+10:00:17 ===== ESCENARIO 3 (final): firmware 10 kHz + hi==lo; desconectar SDA ~30 s =====
+10:00:18 DB {'ambient_samples': 591, 'blink_samples': 65356, 'sessions': 19}
+10:00:18 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.34,"seq":8}
+10:00:19 DB {'ambient_samples': 592, 'blink_samples': 65358, 'sessions': 19}
+10:00:20 DB {'ambient_samples': 592, 'blink_samples': 65360, 'sessions': 19}
+10:00:20 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.45,"humidity":67.34,"seq":9}
+10:00:21 DB {'ambient_samples': 593, 'blink_samples': 65362, 'sessions': 19}
+10:00:22 DB {'ambient_samples': 593, 'blink_samples': 65364, 'sessions': 19}
+10:00:22 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.34,"seq":10}
+10:00:23 DB {'ambient_samples': 594, 'blink_samples': 65366, 'sessions': 19}
+10:00:24 DB {'ambient_samples': 594, 'blink_samples': 65368, 'sessions': 19}
+10:00:24 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.43,"seq":11}
+10:00:25 DB {'ambient_samples': 595, 'blink_samples': 65370, 'sessions': 19}
+10:00:26 DB {'ambient_samples': 595, 'blink_samples': 65372, 'sessions': 19}
+10:00:26 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.43,"humidity":67.44,"seq":12}
+10:00:27 DB {'ambient_samples': 596, 'blink_samples': 65374, 'sessions': 19}
+10:00:28 DB {'ambient_samples': 596, 'blink_samples': 65376, 'sessions': 19}
+10:00:28 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.48,"humidity":67.62,"seq":13}
+10:00:29 DB {'ambient_samples': 597, 'blink_samples': 65378, 'sessions': 19}
+10:00:30 DB {'ambient_samples': 597, 'blink_samples': 65380, 'sessions': 19}
+10:00:30 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.46,"humidity":67.89,"seq":14}
+10:00:31 DB {'ambient_samples': 598, 'blink_samples': 65382, 'sessions': 19}
+10:00:32 DB {'ambient_samples': 598, 'blink_samples': 65384, 'sessions': 19}
+10:00:32 MQTT fatiga/ambient {"lux":15,"temperature":27.48,"humidity":67.85,"seq":15}
+10:00:33 DB {'ambient_samples': 599, 'blink_samples': 65386, 'sessions': 19}
+10:00:34 DB {'ambient_samples': 599, 'blink_samples': 65389, 'sessions': 19}
+10:00:34 MQTT fatiga/ambient {"lux":266.6667,"temperature":27.48,"humidity":67.81,"seq":16}
+10:00:35 DB {'ambient_samples': 600, 'blink_samples': 65391, 'sessions': 19}
+10:00:36 DB {'ambient_samples': 600, 'blink_samples': 65393, 'sessions': 19}
+10:00:37 MQTT fatiga/ambient {"lux":266.6667,"temperature":27.48,"humidity":67.75,"seq":17}
+10:00:37 DB {'ambient_samples': 601, 'blink_samples': 65395, 'sessions': 19}
+10:00:38 DB {'ambient_samples': 601, 'blink_samples': 65397, 'sessions': 19}
+10:00:39 MQTT fatiga/ambient {"lux":265,"temperature":27.49,"humidity":67.62,"seq":18}
+10:00:39 DB {'ambient_samples': 602, 'blink_samples': 65399, 'sessions': 19}
+10:00:40 DB {'ambient_samples': 602, 'blink_samples': 65401, 'sessions': 19}
+10:00:41 MQTT fatiga/ambient {"lux":466.6667,"temperature":27.48,"humidity":67.55,"seq":19}
+10:00:41 DB {'ambient_samples': 603, 'blink_samples': 65403, 'sessions': 19}
+10:00:42 DB {'ambient_samples': 603, 'blink_samples': 65405, 'sessions': 19}
+10:00:43 MQTT fatiga/ambient {"lux":206.6667,"temperature":27.51,"humidity":67.58,"seq":20}
+10:00:43 DB {'ambient_samples': 604, 'blink_samples': 65407, 'sessions': 19}
+10:00:44 DB {'ambient_samples': 604, 'blink_samples': 65409, 'sessions': 19}
+10:00:45 MQTT fatiga/ambient {"lux":1653.333,"temperature":27.49,"humidity":67.56,"seq":21}
+10:00:45 DB {'ambient_samples': 605, 'blink_samples': 65411, 'sessions': 19}
+10:00:46 DB {'ambient_samples': 605, 'blink_samples': 65413, 'sessions': 19}
+10:00:47 MQTT fatiga/ambient {"lux":641.6667,"temperature":27.48,"humidity":67.67,"seq":22}
+10:00:47 DB {'ambient_samples': 606, 'blink_samples': 65415, 'sessions': 19}
+10:00:48 DB {'ambient_samples': 606, 'blink_samples': 65417, 'sessions': 19}
+10:00:49 MQTT fatiga/ambient {"lux":449.1667,"temperature":27.51,"humidity":68.07,"seq":23}
+10:00:49 DB {'ambient_samples': 607, 'blink_samples': 65419, 'sessions': 19}
+10:00:50 DB {'ambient_samples': 607, 'blink_samples': 65421, 'sessions': 19}
+10:00:51 MQTT fatiga/ambient {"lux":441.6667,"temperature":27.52,"humidity":68.35,"seq":24}
+10:00:51 DB {'ambient_samples': 608, 'blink_samples': 65423, 'sessions': 19}
+10:00:52 DB {'ambient_samples': 608, 'blink_samples': 65425, 'sessions': 19}
+10:00:53 MQTT fatiga/ambient {"lux":436.6667,"temperature":27.51,"humidity":68.18,"seq":25}
+10:00:53 DB {'ambient_samples': 609, 'blink_samples': 65427, 'sessions': 19}
+10:00:54 DB {'ambient_samples': 609, 'blink_samples': 65429, 'sessions': 19}
+10:00:55 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.51,"humidity":67.98,"seq":26}
+10:00:55 DB {'ambient_samples': 610, 'blink_samples': 65431, 'sessions': 19}
+10:00:56 DB {'ambient_samples': 610, 'blink_samples': 65433, 'sessions': 19}
+10:00:57 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.49,"humidity":68.16,"seq":27}
+10:00:57 DB {'ambient_samples': 611, 'blink_samples': 65435, 'sessions': 19}
+10:00:58 DB {'ambient_samples': 611, 'blink_samples': 65437, 'sessions': 19}
+10:00:59 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":68.42,"seq":28}
+10:00:59 DB {'ambient_samples': 612, 'blink_samples': 65439, 'sessions': 19}
+10:01:00 DB {'ambient_samples': 612, 'blink_samples': 65441, 'sessions': 19}
+10:01:01 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":68.17,"seq":29}
+10:01:01 DB {'ambient_samples': 613, 'blink_samples': 65444, 'sessions': 19}
+10:01:02 DB {'ambient_samples': 613, 'blink_samples': 65446, 'sessions': 19}
+10:01:03 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":67.89,"seq":30}
+10:01:03 DB {'ambient_samples': 614, 'blink_samples': 65448, 'sessions': 19}
+10:01:04 DB {'ambient_samples': 614, 'blink_samples': 65450, 'sessions': 19}
+10:01:05 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":67.72,"seq":31}
+10:01:05 DB {'ambient_samples': 615, 'blink_samples': 65452, 'sessions': 19}
+10:01:06 DB {'ambient_samples': 615, 'blink_samples': 65454, 'sessions': 19}
+10:01:07 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.62,"seq":32}
+10:01:07 DB {'ambient_samples': 616, 'blink_samples': 65456, 'sessions': 19}
+10:01:08 DB {'ambient_samples': 616, 'blink_samples': 65458, 'sessions': 19}
+10:01:09 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.53,"seq":33}
+10:01:09 DB {'ambient_samples': 617, 'blink_samples': 65460, 'sessions': 19}
+10:01:10 DB {'ambient_samples': 617, 'blink_samples': 65462, 'sessions': 19}
+10:01:11 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":67.47,"seq":34}
+10:01:12 DB {'ambient_samples': 618, 'blink_samples': 65464, 'sessions': 19}
+10:01:13 DB {'ambient_samples': 618, 'blink_samples': 65466, 'sessions': 19}
+10:01:13 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.52,"humidity":67.51,"seq":35}
+10:01:14 DB {'ambient_samples': 619, 'blink_samples': 65468, 'sessions': 19}
+10:01:15 DB {'ambient_samples': 619, 'blink_samples': 65470, 'sessions': 19}
+10:01:15 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.55,"seq":36}
+10:01:16 DB {'ambient_samples': 620, 'blink_samples': 65472, 'sessions': 19}
+10:01:17 DB {'ambient_samples': 620, 'blink_samples': 65474, 'sessions': 19}
+10:01:17 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.6,"seq":37}
+10:01:18 DB {'ambient_samples': 621, 'blink_samples': 65476, 'sessions': 19}
+10:01:19 DB {'ambient_samples': 621, 'blink_samples': 65478, 'sessions': 19}
+10:01:19 MQTT fatiga/ambient {"lux":11.66667,"temperature":27.55,"humidity":67.71,"seq":38}
+10:01:20 DB {'ambient_samples': 622, 'blink_samples': 65480, 'sessions': 19}
+10:01:21 DB {'ambient_samples': 622, 'blink_samples': 65482, 'sessions': 19}
+10:01:21 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.8,"seq":39}
+10:01:22 DB {'ambient_samples': 623, 'blink_samples': 65484, 'sessions': 19}
+10:01:23 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":68.01,"seq":40}
+10:01:23 DB {'ambient_samples': 624, 'blink_samples': 65486, 'sessions': 19}
+10:01:24 DB {'ambient_samples': 624, 'blink_samples': 65488, 'sessions': 19}
+10:01:25 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.1,"seq":41}
+10:01:25 DB {'ambient_samples': 625, 'blink_samples': 65490, 'sessions': 19}
+10:01:26 DB {'ambient_samples': 625, 'blink_samples': 65492, 'sessions': 19}
+10:01:27 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":68.08,"seq":42}
+10:01:27 DB {'ambient_samples': 626, 'blink_samples': 65494, 'sessions': 19}
+10:01:28 DB {'ambient_samples': 626, 'blink_samples': 65496, 'sessions': 19}
+10:01:29 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.07,"seq":43}
+10:01:29 DB {'ambient_samples': 627, 'blink_samples': 65499, 'sessions': 19}
+10:01:30 DB {'ambient_samples': 627, 'blink_samples': 65501, 'sessions': 19}
+10:01:31 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.02,"seq":44}
+10:01:31 DB {'ambient_samples': 628, 'blink_samples': 65503, 'sessions': 19}
+10:01:32 DB {'ambient_samples': 628, 'blink_samples': 65505, 'sessions': 19}
+10:01:33 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.87,"seq":45}
+10:01:33 DB {'ambient_samples': 629, 'blink_samples': 65507, 'sessions': 19}
+10:01:34 DB {'ambient_samples': 629, 'blink_samples': 65509, 'sessions': 19}
+10:01:35 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.71,"seq":46}
+10:01:35 DB {'ambient_samples': 630, 'blink_samples': 65511, 'sessions': 19}
+10:01:36 DB {'ambient_samples': 630, 'blink_samples': 65513, 'sessions': 19}
+10:01:37 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.59,"seq":47}
+10:01:37 DB {'ambient_samples': 631, 'blink_samples': 65515, 'sessions': 19}
+10:01:38 DB {'ambient_samples': 631, 'blink_samples': 65517, 'sessions': 19}
+10:01:39 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.48,"seq":48}
+10:01:39 DB {'ambient_samples': 632, 'blink_samples': 65519, 'sessions': 19}
+10:01:40 DB {'ambient_samples': 632, 'blink_samples': 65521, 'sessions': 19}
+10:01:41 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.45,"seq":49}
+10:01:41 DB {'ambient_samples': 633, 'blink_samples': 65523, 'sessions': 19}
+10:01:42 DB {'ambient_samples': 633, 'blink_samples': 65525, 'sessions': 19}
+10:01:43 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.44,"seq":50}
+10:01:43 DB {'ambient_samples': 634, 'blink_samples': 65527, 'sessions': 19}
+10:01:44 DB {'ambient_samples': 634, 'blink_samples': 65529, 'sessions': 19}
+10:01:45 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.67,"seq":51}
+10:01:45 DB {'ambient_samples': 635, 'blink_samples': 65531, 'sessions': 19}
+10:01:46 DB {'ambient_samples': 635, 'blink_samples': 65533, 'sessions': 19}
+10:01:47 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.81,"seq":52}
+10:01:47 DB {'ambient_samples': 636, 'blink_samples': 65535, 'sessions': 19}
+10:01:48 DB {'ambient_samples': 636, 'blink_samples': 65537, 'sessions': 19}
+10:01:49 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.93,"seq":53}
+10:01:49 DB {'ambient_samples': 637, 'blink_samples': 65539, 'sessions': 19}
+10:01:50 DB {'ambient_samples': 637, 'blink_samples': 65541, 'sessions': 19}
+10:01:51 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.03,"seq":54}
+10:01:51 DB {'ambient_samples': 638, 'blink_samples': 65543, 'sessions': 19}
+10:01:52 DB {'ambient_samples': 638, 'blink_samples': 65545, 'sessions': 19}
+10:01:53 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":67.91,"seq":55}
+10:01:53 DB {'ambient_samples': 639, 'blink_samples': 65547, 'sessions': 19}
+10:01:54 DB {'ambient_samples': 639, 'blink_samples': 65549, 'sessions': 19}
+10:01:55 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":67.82,"seq":56}
+10:01:55 DB {'ambient_samples': 640, 'blink_samples': 65551, 'sessions': 19}
+10:01:56 DB {'ambient_samples': 640, 'blink_samples': 65553, 'sessions': 19}
+10:01:57 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.9,"seq":57}
+10:01:57 DB {'ambient_samples': 641, 'blink_samples': 65556, 'sessions': 19}
+10:01:58 DB {'ambient_samples': 641, 'blink_samples': 65558, 'sessions': 19}
+10:01:59 MQTT fatiga/ambient {"lux":9.166667,"temperature":27.58,"humidity":68.02,"seq":58}
+10:01:59 DB {'ambient_samples': 642, 'blink_samples': 65560, 'sessions': 19}
+10:02:00 DB {'ambient_samples': 642, 'blink_samples': 65562, 'sessions': 19}
+10:02:01 MQTT fatiga/ambient {"lux":9.166667,"temperature":27.56,"humidity":68.09,"seq":59}
+10:02:01 DB {'ambient_samples': 643, 'blink_samples': 65564, 'sessions': 19}
+10:02:02 DB {'ambient_samples': 643, 'blink_samples': 65566, 'sessions': 19}
+10:02:03 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":68.15,"seq":60}
+10:02:03 DB {'ambient_samples': 644, 'blink_samples': 65568, 'sessions': 19}
+10:02:05 DB {'ambient_samples': 644, 'blink_samples': 65570, 'sessions': 19}
+10:02:05 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.2,"seq":61}
+10:02:06 DB {'ambient_samples': 645, 'blink_samples': 65572, 'sessions': 19}
+10:02:07 DB {'ambient_samples': 645, 'blink_samples': 65574, 'sessions': 19}
+10:02:07 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.22,"seq":62}
+10:02:08 DB {'ambient_samples': 646, 'blink_samples': 65576, 'sessions': 19}
+10:02:09 DB {'ambient_samples': 646, 'blink_samples': 65578, 'sessions': 19}
+10:02:09 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.25,"seq":63}
+10:02:10 DB {'ambient_samples': 647, 'blink_samples': 65580, 'sessions': 19}
+10:02:11 DB {'ambient_samples': 647, 'blink_samples': 65582, 'sessions': 19}
+10:02:11 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.23,"seq":64}
+10:02:12 DB {'ambient_samples': 648, 'blink_samples': 65584, 'sessions': 19}
+10:02:13 DB {'ambient_samples': 648, 'blink_samples': 65586, 'sessions': 19}
+10:02:13 MQTT fatiga/ambient {"lux":9.166667,"temperature":27.56,"humidity":68.29,"seq":65}
+10:02:14 DB {'ambient_samples': 649, 'blink_samples': 65588, 'sessions': 19}
+10:02:15 DB {'ambient_samples': 649, 'blink_samples': 65590, 'sessions': 19}
+10:02:15 MQTT fatiga/ambient {"lux":9.166667,"temperature":27.61,"humidity":68.29,"seq":66}
+10:02:16 DB {'ambient_samples': 650, 'blink_samples': 65592, 'sessions': 19}
+10:02:17 DB {'ambient_samples': 650, 'blink_samples': 65594, 'sessions': 19}
+10:02:17 MQTT fatiga/ambient {"lux":9.166667,"temperature":27.58,"humidity":68.29,"seq":67}
+10:02:18 DB {'ambient_samples': 651, 'blink_samples': 65596, 'sessions': 19}
+10:02:19 DB {'ambient_samples': 651, 'blink_samples': 65598, 'sessions': 19}
+10:02:19 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":68.26,"seq":68}
+10:02:20 DB {'ambient_samples': 652, 'blink_samples': 65600, 'sessions': 19}
+10:02:21 DB {'ambient_samples': 652, 'blink_samples': 65602, 'sessions': 19}
+10:02:21 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.22,"seq":69}
+10:02:22 DB {'ambient_samples': 653, 'blink_samples': 65604, 'sessions': 19}
+10:02:23 DB {'ambient_samples': 653, 'blink_samples': 65606, 'sessions': 19}
+10:02:23 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.13,"seq":70}
+10:02:24 DB {'ambient_samples': 654, 'blink_samples': 65608, 'sessions': 19}
+10:02:25 DB {'ambient_samples': 654, 'blink_samples': 65611, 'sessions': 19}
+10:02:25 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.01,"seq":71}
+10:02:26 DB {'ambient_samples': 655, 'blink_samples': 65613, 'sessions': 19}
+10:02:27 DB {'ambient_samples': 655, 'blink_samples': 65615, 'sessions': 19}
+10:02:27 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":67.86,"seq":72}
+10:02:28 DB {'ambient_samples': 656, 'blink_samples': 65617, 'sessions': 19}
+10:02:29 DB {'ambient_samples': 656, 'blink_samples': 65619, 'sessions': 19}
+10:02:29 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":67.96,"seq":73}
+10:02:30 DB {'ambient_samples': 657, 'blink_samples': 65621, 'sessions': 19}
+10:02:31 DB {'ambient_samples': 657, 'blink_samples': 65623, 'sessions': 19}
+10:02:31 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.04,"seq":74}
+10:02:32 DB {'ambient_samples': 658, 'blink_samples': 65625, 'sessions': 19}
+10:02:33 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.17,"seq":75}
+10:02:33 DB {'ambient_samples': 659, 'blink_samples': 65627, 'sessions': 19}
+10:02:34 DB {'ambient_samples': 659, 'blink_samples': 65629, 'sessions': 19}
+10:02:35 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.26,"seq":76}
+10:02:35 DB {'ambient_samples': 660, 'blink_samples': 65631, 'sessions': 19}
+10:02:36 DB {'ambient_samples': 660, 'blink_samples': 65633, 'sessions': 19}
+10:02:37 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.27,"seq":77}
+10:02:37 DB {'ambient_samples': 661, 'blink_samples': 65635, 'sessions': 19}
+10:02:38 DB {'ambient_samples': 661, 'blink_samples': 65637, 'sessions': 19}
+10:02:39 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.22,"seq":78}
+10:02:39 DB {'ambient_samples': 662, 'blink_samples': 65639, 'sessions': 19}
+10:02:40 DB {'ambient_samples': 662, 'blink_samples': 65641, 'sessions': 19}
+10:02:41 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.17,"seq":79}
+10:02:41 DB {'ambient_samples': 663, 'blink_samples': 65643, 'sessions': 19}
+10:02:42 DB {'ambient_samples': 663, 'blink_samples': 65645, 'sessions': 19}
+10:02:43 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.14,"seq":80}
+10:02:43 DB {'ambient_samples': 664, 'blink_samples': 65647, 'sessions': 19}
+10:02:44 DB {'ambient_samples': 664, 'blink_samples': 65649, 'sessions': 19}
+10:02:45 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.12,"seq":81}
+10:02:45 DB {'ambient_samples': 665, 'blink_samples': 65651, 'sessions': 19}
+10:02:46 DB {'ambient_samples': 665, 'blink_samples': 65653, 'sessions': 19}
+10:02:47 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.14,"seq":82}
+10:02:47 DB {'ambient_samples': 666, 'blink_samples': 65655, 'sessions': 19}
+10:02:48 DB {'ambient_samples': 666, 'blink_samples': 65657, 'sessions': 19}
+10:02:49 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.1,"seq":83}
+10:02:49 DB {'ambient_samples': 667, 'blink_samples': 65659, 'sessions': 19}
+10:02:50 DB {'ambient_samples': 667, 'blink_samples': 65661, 'sessions': 19}
+10:02:51 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.07,"seq":84}
+10:02:51 DB {'ambient_samples': 668, 'blink_samples': 65663, 'sessions': 19}
+10:02:52 DB {'ambient_samples': 668, 'blink_samples': 65665, 'sessions': 19}
+10:02:53 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.07,"seq":85}
+10:02:53 DB {'ambient_samples': 669, 'blink_samples': 65667, 'sessions': 19}
+10:02:54 DB {'ambient_samples': 669, 'blink_samples': 65669, 'sessions': 19}
+10:02:55 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":67.99,"seq":86}
+10:02:55 DB {'ambient_samples': 670, 'blink_samples': 65671, 'sessions': 19}
+10:02:56 DB {'ambient_samples': 670, 'blink_samples': 65674, 'sessions': 19}
+10:02:57 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.05,"seq":87}
+10:02:57 DB {'ambient_samples': 671, 'blink_samples': 65676, 'sessions': 19}
+10:02:58 DB {'ambient_samples': 671, 'blink_samples': 65678, 'sessions': 19}
+10:02:59 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.03,"seq":88}
+10:02:59 DB {'ambient_samples': 672, 'blink_samples': 65680, 'sessions': 19}
+10:03:01 DB {'ambient_samples': 672, 'blink_samples': 65682, 'sessions': 19}
+10:03:01 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.05,"seq":89}
+10:03:02 DB {'ambient_samples': 673, 'blink_samples': 65684, 'sessions': 19}
+10:03:03 DB {'ambient_samples': 673, 'blink_samples': 65686, 'sessions': 19}
+10:03:03 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68,"seq":90}
+10:03:04 DB {'ambient_samples': 674, 'blink_samples': 65688, 'sessions': 19}
+10:03:05 DB {'ambient_samples': 674, 'blink_samples': 65690, 'sessions': 19}
+10:03:05 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":67.98,"seq":91}
+10:03:06 DB {'ambient_samples': 675, 'blink_samples': 65692, 'sessions': 19}
+10:03:07 DB {'ambient_samples': 675, 'blink_samples': 65694, 'sessions': 19}
+10:03:07 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":67.91,"seq":92}
+10:03:08 DB {'ambient_samples': 676, 'blink_samples': 65696, 'sessions': 19}
+10:03:09 DB {'ambient_samples': 676, 'blink_samples': 65698, 'sessions': 19}
+10:03:09 MQTT fatiga/ambient {"lux":10,"temperature":27.52,"humidity":67.92,"seq":93}
+10:03:10 DB {'ambient_samples': 677, 'blink_samples': 65700, 'sessions': 19}
+10:03:11 DB {'ambient_samples': 677, 'blink_samples': 65702, 'sessions': 19}
+10:03:11 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":67.98,"seq":94}
+10:03:12 DB {'ambient_samples': 678, 'blink_samples': 65704, 'sessions': 19}
+10:03:13 DB {'ambient_samples': 678, 'blink_samples': 65706, 'sessions': 19}
+10:03:13 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.06,"seq":95}
+10:03:14 DB {'ambient_samples': 679, 'blink_samples': 65708, 'sessions': 19}
+10:03:15 DB {'ambient_samples': 679, 'blink_samples': 65710, 'sessions': 19}
+10:03:15 MQTT fatiga/ambient {"lux":10,"temperature":27.53,"humidity":68.12,"seq":96}
+10:03:16 DB {'ambient_samples': 680, 'blink_samples': 65712, 'sessions': 19}
+10:03:17 DB {'ambient_samples': 680, 'blink_samples': 65714, 'sessions': 19}
+10:03:17 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.17,"seq":97}
+10:03:18 DB {'ambient_samples': 681, 'blink_samples': 65716, 'sessions': 19}
+10:03:19 DB {'ambient_samples': 681, 'blink_samples': 65718, 'sessions': 19}
+10:03:19 MQTT fatiga/ambient {"lux":10,"temperature":27.53,"humidity":68.2,"seq":98}
+10:03:20 DB {'ambient_samples': 682, 'blink_samples': 65720, 'sessions': 19}
+10:03:21 DB {'ambient_samples': 682, 'blink_samples': 65722, 'sessions': 19}
+10:03:21 MQTT fatiga/ambient {"lux":10,"temperature":27.52,"humidity":68.19,"seq":99}
+10:03:22 DB {'ambient_samples': 683, 'blink_samples': 65724, 'sessions': 19}
+10:03:23 DB {'ambient_samples': 683, 'blink_samples': 65727, 'sessions': 19}
+10:03:23 MQTT fatiga/ambient {"lux":10,"temperature":27.52,"humidity":68.16,"seq":100}
+10:03:24 DB {'ambient_samples': 684, 'blink_samples': 65729, 'sessions': 19}
+10:03:25 DB {'ambient_samples': 684, 'blink_samples': 65731, 'sessions': 19}
+10:03:25 MQTT fatiga/ambient {"lux":10,"temperature":27.53,"humidity":68.24,"seq":101}
+10:03:26 DB {'ambient_samples': 685, 'blink_samples': 65733, 'sessions': 19}
+10:03:27 DB {'ambient_samples': 685, 'blink_samples': 65735, 'sessions': 19}
+10:03:27 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.29,"seq":102}
+10:03:28 DB {'ambient_samples': 686, 'blink_samples': 65737, 'sessions': 19}
+10:03:29 DB {'ambient_samples': 686, 'blink_samples': 65739, 'sessions': 19}
+10:03:29 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.44,"seq":103}
+10:03:30 DB {'ambient_samples': 687, 'blink_samples': 65741, 'sessions': 19}
+10:03:31 DB {'ambient_samples': 687, 'blink_samples': 65743, 'sessions': 19}
+10:03:31 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.61,"seq":104}
+10:03:32 DB {'ambient_samples': 688, 'blink_samples': 65745, 'sessions': 19}
+10:03:33 DB {'ambient_samples': 688, 'blink_samples': 65747, 'sessions': 19}
+10:03:33 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.99,"seq":105}
+10:03:34 DB {'ambient_samples': 689, 'blink_samples': 65749, 'sessions': 19}
+10:03:35 DB {'ambient_samples': 689, 'blink_samples': 65751, 'sessions': 19}
+10:03:35 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.84,"seq":106}
+10:03:36 DB {'ambient_samples': 690, 'blink_samples': 65753, 'sessions': 19}
+10:03:37 DB {'ambient_samples': 690, 'blink_samples': 65755, 'sessions': 19}
+10:03:37 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.57,"seq":107}
+10:03:38 DB {'ambient_samples': 691, 'blink_samples': 65757, 'sessions': 19}
+10:03:39 DB {'ambient_samples': 691, 'blink_samples': 65759, 'sessions': 19}
+10:03:39 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.42,"seq":108}
+10:03:40 DB {'ambient_samples': 692, 'blink_samples': 65761, 'sessions': 19}
+10:03:41 DB {'ambient_samples': 692, 'blink_samples': 65763, 'sessions': 19}
+10:03:41 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.23,"seq":109}
+10:03:42 DB {'ambient_samples': 693, 'blink_samples': 65765, 'sessions': 19}
+10:03:43 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.08,"seq":110}
+10:03:43 DB {'ambient_samples': 694, 'blink_samples': 65767, 'sessions': 19}
+10:03:44 DB {'ambient_samples': 694, 'blink_samples': 65769, 'sessions': 19}
+10:03:45 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":67.95,"seq":111}
+10:03:45 DB {'ambient_samples': 695, 'blink_samples': 65771, 'sessions': 19}
+10:03:46 DB {'ambient_samples': 695, 'blink_samples': 65773, 'sessions': 19}
+10:03:47 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":67.88,"seq":112}
+10:03:47 DB {'ambient_samples': 696, 'blink_samples': 65775, 'sessions': 19}
+10:03:48 DB {'ambient_samples': 696, 'blink_samples': 65777, 'sessions': 19}
+10:03:49 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.02,"seq":113}
+10:03:49 DB {'ambient_samples': 697, 'blink_samples': 65779, 'sessions': 19}
+10:03:50 DB {'ambient_samples': 697, 'blink_samples': 65782, 'sessions': 19}
+10:03:51 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68.13,"seq":114}
+10:03:51 DB {'ambient_samples': 698, 'blink_samples': 65784, 'sessions': 19}
+10:03:52 DB {'ambient_samples': 698, 'blink_samples': 65786, 'sessions': 19}
+10:03:53 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":68.27,"seq":115}
+10:03:53 DB {'ambient_samples': 699, 'blink_samples': 65788, 'sessions': 19}
+10:03:55 DB {'ambient_samples': 699, 'blink_samples': 65790, 'sessions': 19}
+10:03:55 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.36,"seq":116}
+10:03:56 DB {'ambient_samples': 700, 'blink_samples': 65792, 'sessions': 19}
+10:03:57 DB {'ambient_samples': 700, 'blink_samples': 65794, 'sessions': 19}
+10:03:57 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.29,"seq":117}
+10:03:58 DB {'ambient_samples': 701, 'blink_samples': 65796, 'sessions': 19}
+10:03:59 DB {'ambient_samples': 701, 'blink_samples': 65798, 'sessions': 19}
+10:03:59 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":68.14,"seq":118}
+10:04:00 DB {'ambient_samples': 702, 'blink_samples': 65800, 'sessions': 19}
+10:04:01 DB {'ambient_samples': 702, 'blink_samples': 65802, 'sessions': 19}
+10:04:01 MQTT fatiga/ambient {"lux":10,"temperature":27.55,"humidity":68,"seq":119}
+10:04:02 DB {'ambient_samples': 703, 'blink_samples': 65804, 'sessions': 19}
+10:04:03 DB {'ambient_samples': 703, 'blink_samples': 65806, 'sessions': 19}
+10:04:03 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.01,"seq":120}
+10:04:04 DB {'ambient_samples': 704, 'blink_samples': 65808, 'sessions': 19}
+10:04:05 DB {'ambient_samples': 704, 'blink_samples': 65810, 'sessions': 19}
+10:04:05 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":68.06,"seq":121}
+10:04:06 DB {'ambient_samples': 705, 'blink_samples': 65812, 'sessions': 19}
+10:04:07 DB {'ambient_samples': 705, 'blink_samples': 65814, 'sessions': 19}
+10:04:07 MQTT fatiga/ambient {"lux":10,"temperature":27.59,"humidity":68.08,"seq":122}
+10:04:08 DB {'ambient_samples': 706, 'blink_samples': 65816, 'sessions': 19}
+10:04:09 DB {'ambient_samples': 706, 'blink_samples': 65818, 'sessions': 19}
+10:04:09 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":68.03,"seq":123}
+10:04:10 DB {'ambient_samples': 707, 'blink_samples': 65820, 'sessions': 19}
+10:04:11 DB {'ambient_samples': 707, 'blink_samples': 65822, 'sessions': 19}
+10:04:11 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":67.96,"seq":124}
+10:04:12 DB {'ambient_samples': 708, 'blink_samples': 65824, 'sessions': 19}
+10:04:13 DB {'ambient_samples': 708, 'blink_samples': 65826, 'sessions': 19}
+10:04:13 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.9,"seq":125}
+10:04:14 DB {'ambient_samples': 709, 'blink_samples': 65828, 'sessions': 19}
+10:04:15 DB {'ambient_samples': 709, 'blink_samples': 65830, 'sessions': 19}
+10:04:15 MQTT fatiga/ambient {"lux":10,"temperature":27.58,"humidity":67.89,"seq":126}
+10:04:16 DB {'ambient_samples': 710, 'blink_samples': 65832, 'sessions': 19}
+10:04:17 DB {'ambient_samples': 710, 'blink_samples': 65834, 'sessions': 19}
+10:04:17 MQTT fatiga/ambient {"lux":10,"temperature":27.56,"humidity":67.87,"seq":127}
+10:04:18 DB {'ambient_samples': 711, 'blink_samples': 65837, 'sessions': 19}
+10:04:19 DB {'ambient_samples': 711, 'blink_samples': 65839, 'sessions': 19}
+10:04:19 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.88,"seq":128}
+10:04:20 DB {'ambient_samples': 712, 'blink_samples': 65841, 'sessions': 19}
+10:04:21 DB {'ambient_samples': 712, 'blink_samples': 65843, 'sessions': 19}
+10:04:21 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.89,"seq":129}
+10:04:22 DB {'ambient_samples': 713, 'blink_samples': 65845, 'sessions': 19}
+10:04:23 DB {'ambient_samples': 713, 'blink_samples': 65847, 'sessions': 19}
+10:04:23 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.87,"seq":130}
+10:04:24 DB {'ambient_samples': 714, 'blink_samples': 65849, 'sessions': 19}
+10:04:25 DB {'ambient_samples': 714, 'blink_samples': 65851, 'sessions': 19}
+10:04:25 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":67.94,"seq":131}
+10:04:26 DB {'ambient_samples': 715, 'blink_samples': 65853, 'sessions': 19}
+10:04:27 DB {'ambient_samples': 715, 'blink_samples': 65855, 'sessions': 19}
+10:04:27 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":68.05,"seq":132}
+10:04:28 DB {'ambient_samples': 716, 'blink_samples': 65857, 'sessions': 19}
+10:04:29 DB {'ambient_samples': 716, 'blink_samples': 65859, 'sessions': 19}
+10:04:29 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":68.15,"seq":133}
+10:04:30 DB {'ambient_samples': 717, 'blink_samples': 65861, 'sessions': 19}
+10:04:31 DB {'ambient_samples': 717, 'blink_samples': 65863, 'sessions': 19}
+10:04:32 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":68.13,"seq":134}
+10:04:32 DB {'ambient_samples': 718, 'blink_samples': 65865, 'sessions': 19}
+10:04:33 DB {'ambient_samples': 718, 'blink_samples': 65867, 'sessions': 19}
+10:04:33 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":68.09,"seq":135}
+10:04:34 DB {'ambient_samples': 719, 'blink_samples': 65869, 'sessions': 19}
+10:04:35 DB {'ambient_samples': 719, 'blink_samples': 65871, 'sessions': 19}
+10:04:36 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":68.07,"seq":136}
+10:04:36 DB {'ambient_samples': 720, 'blink_samples': 65873, 'sessions': 19}
+10:04:37 DB {'ambient_samples': 720, 'blink_samples': 65875, 'sessions': 19}
+10:04:38 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":68.03,"seq":137}
+10:04:38 DB {'ambient_samples': 721, 'blink_samples': 65877, 'sessions': 19}
+10:04:39 DB {'ambient_samples': 721, 'blink_samples': 65879, 'sessions': 19}
+10:04:40 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":67.98,"seq":138}
+10:04:40 DB {'ambient_samples': 722, 'blink_samples': 65881, 'sessions': 19}
+10:04:41 DB {'ambient_samples': 722, 'blink_samples': 65883, 'sessions': 19}
+10:04:42 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":67.94,"seq":139}
+10:04:42 DB {'ambient_samples': 723, 'blink_samples': 65885, 'sessions': 19}
+10:04:43 DB {'ambient_samples': 723, 'blink_samples': 65887, 'sessions': 19}
+10:04:44 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.88,"seq":140}
+10:04:44 DB {'ambient_samples': 724, 'blink_samples': 65889, 'sessions': 19}
+10:04:45 DB {'ambient_samples': 724, 'blink_samples': 65892, 'sessions': 19}
+10:04:46 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.88,"seq":141}
+10:04:46 DB {'ambient_samples': 725, 'blink_samples': 65894, 'sessions': 19}
+10:04:47 DB {'ambient_samples': 725, 'blink_samples': 65896, 'sessions': 19}
+10:04:48 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":67.83,"seq":142}
+10:04:49 DB {'ambient_samples': 726, 'blink_samples': 65898, 'sessions': 19}
+10:04:50 DB {'ambient_samples': 726, 'blink_samples': 65900, 'sessions': 19}
+10:04:50 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.84,"seq":143}
+10:04:51 DB {'ambient_samples': 727, 'blink_samples': 65902, 'sessions': 19}
+10:04:52 DB {'ambient_samples': 727, 'blink_samples': 65904, 'sessions': 19}
+10:04:52 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.88,"seq":144}
+10:04:53 DB {'ambient_samples': 728, 'blink_samples': 65906, 'sessions': 19}
+10:04:54 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":67.93,"seq":145}
+10:04:54 DB {'ambient_samples': 729, 'blink_samples': 65908, 'sessions': 19}
+10:04:55 DB {'ambient_samples': 729, 'blink_samples': 65910, 'sessions': 19}
+10:04:56 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":67.97,"seq":146}
+10:04:56 DB {'ambient_samples': 730, 'blink_samples': 65912, 'sessions': 19}
+10:04:57 DB {'ambient_samples': 730, 'blink_samples': 65914, 'sessions': 19}
+10:04:58 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":68.02,"seq":147}
+10:04:58 DB {'ambient_samples': 731, 'blink_samples': 65916, 'sessions': 19}
+10:04:59 DB {'ambient_samples': 731, 'blink_samples': 65918, 'sessions': 19}
+10:05:00 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":68.06,"seq":148}
+10:05:00 DB {'ambient_samples': 732, 'blink_samples': 65920, 'sessions': 19}
+10:05:01 DB {'ambient_samples': 732, 'blink_samples': 65922, 'sessions': 19}
+10:05:02 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.99,"seq":149}
+10:05:02 DB {'ambient_samples': 733, 'blink_samples': 65924, 'sessions': 19}
+10:05:03 DB {'ambient_samples': 733, 'blink_samples': 65926, 'sessions': 19}
+10:05:04 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.92,"seq":150}
+10:05:04 DB {'ambient_samples': 734, 'blink_samples': 65928, 'sessions': 19}
+10:05:05 DB {'ambient_samples': 734, 'blink_samples': 65930, 'sessions': 19}
+10:05:06 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.63,"humidity":67.87,"seq":151}
+10:05:06 DB {'ambient_samples': 735, 'blink_samples': 65932, 'sessions': 19}
+10:05:07 DB {'ambient_samples': 735, 'blink_samples': 65934, 'sessions': 19}
+10:05:08 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.8,"seq":152}
+10:05:08 DB {'ambient_samples': 736, 'blink_samples': 65936, 'sessions': 19}
+10:05:09 DB {'ambient_samples': 736, 'blink_samples': 65938, 'sessions': 19}
+10:05:10 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.73,"seq":153}
+10:05:10 DB {'ambient_samples': 737, 'blink_samples': 65940, 'sessions': 19}
+10:05:11 DB {'ambient_samples': 737, 'blink_samples': 65942, 'sessions': 19}
+10:05:12 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.75,"seq":154}
+10:05:12 DB {'ambient_samples': 738, 'blink_samples': 65945, 'sessions': 19}
+10:05:13 DB {'ambient_samples': 738, 'blink_samples': 65947, 'sessions': 19}
+10:05:14 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.62,"humidity":67.71,"seq":155}
+10:05:14 DB {'ambient_samples': 739, 'blink_samples': 65949, 'sessions': 19}
+10:05:15 DB {'ambient_samples': 739, 'blink_samples': 65951, 'sessions': 19}
+10:05:16 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":67.68,"seq":156}
+10:05:16 DB {'ambient_samples': 740, 'blink_samples': 65953, 'sessions': 19}
+10:05:17 DB {'ambient_samples': 740, 'blink_samples': 65955, 'sessions': 19}
+10:05:18 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.67,"seq":157}
+10:05:18 DB {'ambient_samples': 741, 'blink_samples': 65957, 'sessions': 19}
+10:05:19 DB {'ambient_samples': 741, 'blink_samples': 65959, 'sessions': 19}
+10:05:20 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":67.7,"seq":158}
+10:05:20 DB {'ambient_samples': 742, 'blink_samples': 65961, 'sessions': 19}
+10:05:21 DB {'ambient_samples': 742, 'blink_samples': 65963, 'sessions': 19}
+10:05:22 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.73,"seq":159}
+10:05:22 DB {'ambient_samples': 743, 'blink_samples': 65965, 'sessions': 19}
+10:05:23 DB {'ambient_samples': 743, 'blink_samples': 65967, 'sessions': 19}
+10:05:24 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.76,"seq":160}
+10:05:24 DB {'ambient_samples': 744, 'blink_samples': 65969, 'sessions': 19}
+10:05:25 DB {'ambient_samples': 744, 'blink_samples': 65971, 'sessions': 19}
+10:05:26 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.79,"seq":161}
+10:05:26 DB {'ambient_samples': 745, 'blink_samples': 65973, 'sessions': 19}
+10:05:27 DB {'ambient_samples': 745, 'blink_samples': 65975, 'sessions': 19}
+10:05:28 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.85,"seq":162}
+10:05:28 DB {'ambient_samples': 746, 'blink_samples': 65977, 'sessions': 19}
+10:05:29 DB {'ambient_samples': 746, 'blink_samples': 65979, 'sessions': 19}
+10:05:30 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.84,"seq":163}
+10:05:30 DB {'ambient_samples': 747, 'blink_samples': 65981, 'sessions': 19}
+10:05:31 DB {'ambient_samples': 747, 'blink_samples': 65983, 'sessions': 19}
+10:05:32 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.81,"seq":164}
+10:05:32 DB {'ambient_samples': 748, 'blink_samples': 65985, 'sessions': 19}
+10:05:33 DB {'ambient_samples': 748, 'blink_samples': 65987, 'sessions': 19}
+10:05:34 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.82,"seq":165}
+10:05:34 DB {'ambient_samples': 749, 'blink_samples': 65989, 'sessions': 19}
+10:05:35 DB {'ambient_samples': 749, 'blink_samples': 65991, 'sessions': 19}
+10:05:36 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.82,"seq":166}
+10:05:36 DB {'ambient_samples': 750, 'blink_samples': 65993, 'sessions': 19}
+10:05:37 DB {'ambient_samples': 750, 'blink_samples': 65995, 'sessions': 19}
+10:05:38 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.87,"seq":167}
+10:05:38 DB {'ambient_samples': 751, 'blink_samples': 65997, 'sessions': 19}
+10:05:39 DB {'ambient_samples': 751, 'blink_samples': 65999, 'sessions': 19}
+10:05:40 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.87,"seq":168}
+10:05:40 DB {'ambient_samples': 752, 'blink_samples': 66002, 'sessions': 19}
+10:05:41 DB {'ambient_samples': 752, 'blink_samples': 66004, 'sessions': 19}
+10:05:42 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":68.03,"seq":169}
+10:05:43 DB {'ambient_samples': 753, 'blink_samples': 66006, 'sessions': 19}
+10:05:44 DB {'ambient_samples': 753, 'blink_samples': 66008, 'sessions': 19}
+10:05:44 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.09,"seq":170}
+10:05:45 DB {'ambient_samples': 754, 'blink_samples': 66010, 'sessions': 19}
+10:05:46 DB {'ambient_samples': 754, 'blink_samples': 66012, 'sessions': 19}
+10:05:46 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.61,"humidity":68.03,"seq":171}
+10:05:47 DB {'ambient_samples': 755, 'blink_samples': 66014, 'sessions': 19}
+10:05:48 DB {'ambient_samples': 755, 'blink_samples': 66016, 'sessions': 19}
+10:05:48 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.95,"seq":172}
+10:05:49 DB {'ambient_samples': 756, 'blink_samples': 66018, 'sessions': 19}
+10:05:50 DB {'ambient_samples': 756, 'blink_samples': 66019, 'sessions': 19}
+10:05:50 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.9,"seq":173}
+10:05:51 DB {'ambient_samples': 757, 'blink_samples': 66019, 'sessions': 19}
+10:05:52 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.9,"seq":174}
+10:05:54 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.87,"seq":175}
+10:05:56 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.84,"seq":176}
+10:05:58 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.91,"seq":177}
+10:06:00 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.96,"seq":178}
+10:06:02 DB {'ambient_samples': 757, 'blink_samples': 66021, 'sessions': 20}
+10:06:02 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.59,"humidity":67.99,"seq":179}
+10:06:03 DB {'ambient_samples': 758, 'blink_samples': 66023, 'sessions': 20}
+10:06:04 DB {'ambient_samples': 758, 'blink_samples': 66025, 'sessions': 20}
+10:06:04 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.96,"seq":180}
+10:06:05 DB {'ambient_samples': 759, 'blink_samples': 66027, 'sessions': 20}
+10:06:06 DB {'ambient_samples': 759, 'blink_samples': 66029, 'sessions': 20}
+10:06:06 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.98,"seq":181}
+10:06:07 DB {'ambient_samples': 760, 'blink_samples': 66031, 'sessions': 20}
+10:06:08 DB {'ambient_samples': 760, 'blink_samples': 66033, 'sessions': 20}
+10:06:08 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":68,"seq":182}
+10:06:09 ===== ESCENARIO 3 (final, app corregida): desconectar GPIO 8 (SDA) ~30 s =====
+10:06:09 DB {'ambient_samples': 761, 'blink_samples': 66036, 'sessions': 20}
+10:06:10 DB {'ambient_samples': 761, 'blink_samples': 66038, 'sessions': 20}
+10:06:10 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.99,"seq":183}
+10:06:11 DB {'ambient_samples': 762, 'blink_samples': 66040, 'sessions': 20}
+10:06:12 DB {'ambient_samples': 762, 'blink_samples': 66042, 'sessions': 20}
+10:06:12 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.94,"seq":184}
+10:06:13 DB {'ambient_samples': 763, 'blink_samples': 66044, 'sessions': 20}
+10:06:14 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.97,"seq":185}
+10:06:14 DB {'ambient_samples': 764, 'blink_samples': 66046, 'sessions': 20}
+10:06:15 DB {'ambient_samples': 764, 'blink_samples': 66048, 'sessions': 20}
+10:06:16 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.93,"seq":186}
+10:06:16 DB {'ambient_samples': 765, 'blink_samples': 66050, 'sessions': 20}
+10:06:17 DB {'ambient_samples': 765, 'blink_samples': 66052, 'sessions': 20}
+10:06:18 DB {'ambient_samples': 765, 'blink_samples': 66054, 'sessions': 20}
+10:06:19 DB {'ambient_samples': 765, 'blink_samples': 66056, 'sessions': 20}
+10:06:20 DB {'ambient_samples': 765, 'blink_samples': 66058, 'sessions': 20}
+10:06:21 DB {'ambient_samples': 765, 'blink_samples': 66060, 'sessions': 20}
+10:06:22 DB {'ambient_samples': 765, 'blink_samples': 66062, 'sessions': 20}
+10:06:23 DB {'ambient_samples': 765, 'blink_samples': 66064, 'sessions': 20}
+10:06:24 DB {'ambient_samples': 765, 'blink_samples': 66066, 'sessions': 20}
+10:06:25 DB {'ambient_samples': 765, 'blink_samples': 66068, 'sessions': 20}
+10:06:26 DB {'ambient_samples': 765, 'blink_samples': 66070, 'sessions': 20}
+10:06:27 DB {'ambient_samples': 765, 'blink_samples': 66072, 'sessions': 20}
+10:06:28 DB {'ambient_samples': 765, 'blink_samples': 66074, 'sessions': 20}
+10:06:29 DB {'ambient_samples': 765, 'blink_samples': 66076, 'sessions': 20}
+10:06:30 DB {'ambient_samples': 765, 'blink_samples': 66078, 'sessions': 20}
+10:06:31 DB {'ambient_samples': 765, 'blink_samples': 66080, 'sessions': 20}
+10:06:32 DB {'ambient_samples': 765, 'blink_samples': 66082, 'sessions': 20}
+10:06:33 DB {'ambient_samples': 765, 'blink_samples': 66084, 'sessions': 20}
+10:06:34 DB {'ambient_samples': 765, 'blink_samples': 66086, 'sessions': 20}
+10:06:35 DB {'ambient_samples': 765, 'blink_samples': 66088, 'sessions': 20}
+10:06:36 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.17,"seq":187}
+10:06:36 DB {'ambient_samples': 766, 'blink_samples': 66090, 'sessions': 20}
+10:06:37 DB {'ambient_samples': 766, 'blink_samples': 66092, 'sessions': 20}
+10:06:38 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":68.16,"seq":188}
+10:06:38 DB {'ambient_samples': 767, 'blink_samples': 66095, 'sessions': 20}
+10:06:39 DB {'ambient_samples': 767, 'blink_samples': 66097, 'sessions': 20}
+10:06:40 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.07,"seq":189}
+10:06:40 DB {'ambient_samples': 768, 'blink_samples': 66099, 'sessions': 20}
+10:06:41 DB {'ambient_samples': 768, 'blink_samples': 66101, 'sessions': 20}
+10:06:42 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":68.02,"seq":190}
+10:06:42 DB {'ambient_samples': 769, 'blink_samples': 66103, 'sessions': 20}
+10:06:43 DB {'ambient_samples': 769, 'blink_samples': 66105, 'sessions': 20}
+10:06:44 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.98,"seq":191}
+10:06:44 DB {'ambient_samples': 770, 'blink_samples': 66107, 'sessions': 20}
+10:06:45 DB {'ambient_samples': 770, 'blink_samples': 66109, 'sessions': 20}
+10:06:46 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":68,"seq":192}
+10:06:47 DB {'ambient_samples': 771, 'blink_samples': 66111, 'sessions': 20}
+10:06:48 DB {'ambient_samples': 771, 'blink_samples': 66113, 'sessions': 20}
+10:06:48 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":67.97,"seq":193}
+10:06:49 DB {'ambient_samples': 772, 'blink_samples': 66115, 'sessions': 20}
+10:06:50 DB {'ambient_samples': 772, 'blink_samples': 66117, 'sessions': 20}
+10:06:50 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.96,"seq":194}
+10:06:51 DB {'ambient_samples': 773, 'blink_samples': 66119, 'sessions': 20}
+10:06:52 DB {'ambient_samples': 773, 'blink_samples': 66121, 'sessions': 20}
+10:06:52 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.93,"seq":195}
+10:06:53 DB {'ambient_samples': 774, 'blink_samples': 66123, 'sessions': 20}
+10:06:54 DB {'ambient_samples': 774, 'blink_samples': 66125, 'sessions': 20}
+10:06:54 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.53,"humidity":67.89,"seq":196}
+10:06:55 DB {'ambient_samples': 775, 'blink_samples': 66127, 'sessions': 20}
+10:06:56 DB {'ambient_samples': 775, 'blink_samples': 66129, 'sessions': 20}
+10:06:56 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":67.91,"seq":197}
+10:06:57 DB {'ambient_samples': 776, 'blink_samples': 66131, 'sessions': 20}
+10:06:58 DB {'ambient_samples': 776, 'blink_samples': 66133, 'sessions': 20}
+10:06:58 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.93,"seq":198}
+10:06:59 DB {'ambient_samples': 777, 'blink_samples': 66135, 'sessions': 20}
+10:07:00 DB {'ambient_samples': 777, 'blink_samples': 66137, 'sessions': 20}
+10:07:00 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":67.97,"seq":199}
+10:07:01 DB {'ambient_samples': 778, 'blink_samples': 66139, 'sessions': 20}
+10:07:02 DB {'ambient_samples': 778, 'blink_samples': 66141, 'sessions': 20}
+10:07:02 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":68.02,"seq":200}
+10:07:03 DB {'ambient_samples': 779, 'blink_samples': 66143, 'sessions': 20}
+10:07:04 DB {'ambient_samples': 779, 'blink_samples': 66145, 'sessions': 20}
+10:07:04 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.58,"humidity":68.02,"seq":201}
+10:07:05 DB {'ambient_samples': 780, 'blink_samples': 66148, 'sessions': 20}
+10:07:06 DB {'ambient_samples': 780, 'blink_samples': 66150, 'sessions': 20}
+10:07:06 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.56,"humidity":68.06,"seq":202}
+10:07:07 DB {'ambient_samples': 781, 'blink_samples': 66152, 'sessions': 20}
+10:07:08 DB {'ambient_samples': 781, 'blink_samples': 66154, 'sessions': 20}
+10:07:08 MQTT fatiga/ambient {"lux":10.83333,"temperature":27.55,"humidity":68.04,"seq":203}

@@ -204,10 +204,13 @@ def render_icon(name, px, color, stroke=1.8):
 def icon_image(name, px, color, stroke=1.8):
     size = sp(px)
     key = (name, size, color, stroke)
-    if key not in ICON_CACHE:
+    img = ICON_CACHE.get(key)
+    if img is None:
         img = render_icon(name, size, color, stroke)
-        ICON_CACHE[key] = ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
-    return ICON_CACHE[key]
+        ICON_CACHE[key] = img
+    # Se crea el CTkImage por llamada para evitar referencias a PhotoImage
+    # de una raiz Tk anterior cuando hay varios tests/ventanas en el proceso.
+    return ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
 
 
 def label(parent, text, px, color, bold=False, bg=CARD, anchor="w", wrap=0, justify="left"):
