@@ -3,6 +3,7 @@
 Qué va aquí:
 - Camara en vivo con valores ambientales debajo, estado de los ojos, métricas de sesión y alerta prioritaria.
 - Pausar/reanudar el monitoreo y activar/apagar la camara.
+- Elegir la camara entre las conectadas (SCRUM-61).
 
 Se actualiza con refresh(topic). El reloj y la simulación de parpadeo los
 controla MainWindow mediante AppState.
@@ -32,6 +33,7 @@ from fatiga_visual.ui.theme import (
     icon_image,
     label,
 )
+from fatiga_visual.ui.widgets.camera_selector import CameraSelector
 from fatiga_visual.ui.widgets.camera_widget import CameraWidget
 from fatiga_visual.vision.camera import CameraStream
 
@@ -44,6 +46,8 @@ class MainView(ctk.CTkFrame):
         self.on_recommendations = on_recommendations
         self.camera_on = False
         self._camera_busy = False
+        self._notice_job = None
+        self._frozen_notice = False
 
         # Con la tipografía ampliada el contenido mide más que la ventana fija.
         # El scroll conserva el tamaño legible y evita que se corten subtítulos.
@@ -130,6 +134,21 @@ class MainView(ctk.CTkFrame):
             state=self.state,
         )
         self.feed.on_lost = self._on_camera_lost
+
+        # El selector usa el mismo stream que el feed y el pipeline: cambiar
+        # de cámara no reinicia la app ni el análisis.
+        self.camera_selector = CameraSelector(
+            top,
+            self.feed.stream,
+            settings=getattr(self.state, "settings", None),
+            on_switched=self._on_camera_switched,
+            on_error=self._on_camera_switch_failed,
+            on_frozen=self._on_camera_frozen,
+            on_recovered=self._hide_camera_notice,
+        )
+        self.camera_selector.pack(side="right", padx=(0, 8))
+
+        self.camera_notice = label(card, "", 11, SALMON, True, wrap=820)
         self.feed.pack(padx=17, pady=(15, 0))
 
         self.ambient_strip = AmbientStrip(card, settings=getattr(self.state, "settings", None))
@@ -271,6 +290,47 @@ class MainView(ctk.CTkFrame):
         self.feed.set_state("error")
         self.state.set_camera(False)
 
+    def _on_camera_switched(self, index):
+        if self._frozen_notice:
+            # Cambio automático: se cuenta qué pasó en vez de borrar el aviso.
+            self._show_camera_notice(
+                f"La camara anterior dejo de enviar imagen. Se cambio a la camara {index}.",
+                color=GREEN_TEXT,
+            )
+        else:
+            self._hide_camera_notice()
+        # Elegir una cámara tras perder la anterior es pedir verla: se abre.
+        if not self.camera_on and not self._camera_busy and self.feed.state_name == "error":
+            self._start_camera()
+
+    def _on_camera_switch_failed(self, message):
+        self._show_camera_notice(f"{message}. Se mantiene la camara anterior.")
+
+    def _on_camera_frozen(self, message):
+        # Se queda visible hasta que se cambie de cámara o vuelva la imagen.
+        self._show_camera_notice(f"{message}", sticky=True)
+        self._frozen_notice = True
+
+    def _show_camera_notice(self, text, color=SALMON, sticky=False):
+        self._frozen_notice = False
+        self.camera_notice.configure(text=text, fg=color)
+        self.camera_notice.pack(anchor="w", padx=17, pady=(10, 0), before=self.feed)
+        if self._notice_job is not None:
+            self.after_cancel(self._notice_job)
+            self._notice_job = None
+        if not sticky:
+            self._notice_job = self.after(6000, self._hide_camera_notice)
+
+    def _hide_camera_notice(self):
+        self._frozen_notice = False
+        if self._notice_job is not None:
+            try:
+                self.after_cancel(self._notice_job)
+            except Exception:
+                pass
+            self._notice_job = None
+        self.camera_notice.pack_forget()
+
     def _toggle_monitoring(self):
         self.state.toggle_running()
 
@@ -305,6 +365,9 @@ class MainView(ctk.CTkFrame):
 
     def destroy(self):
         try:
+            if self._notice_job is not None:
+                self.after_cancel(self._notice_job)
+                self._notice_job = None
             feed = getattr(self, "feed", None)
             if feed is not None:
                 feed.stop()

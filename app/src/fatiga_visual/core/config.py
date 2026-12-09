@@ -111,6 +111,7 @@ DEFAULTS = {
         "cpu_duty_target": 0.25,
         "auto_start_camera": True,  # la fuente real abre la cámara sin intervención manual
         "simulated": {
+            "scenario": "normal",
             "blink_rate": 18.0,
             "ambient_seconds": 5.0,
             "jitter": 2.0,
@@ -120,6 +121,7 @@ DEFAULTS = {
         },
     },
     "storage": {"enabled": True, "path": "", "retention_days": 90},
+    "preferences": {"path": ""},
 }
 
 

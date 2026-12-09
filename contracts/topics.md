@@ -19,6 +19,8 @@ coincide aquí, no se implementa.
 | `fatiga/ambient/status` | ESP32 -> app | 1 | `true` | al conectar / LWT | Estado del nodo |
 | `fatiga/blink` | app -> ESP32 | 0 | `false` | reservado | Futuras órdenes a la app |
 | `fatiga/test` | herramientas | 0 | `false` | a demanda | Latencia y diagnóstico |
+| `fatiga/test/ping` | herramientas -> ESP32 | 0 | `false` | a demanda | Eco de latencia (`mqtt_latency_test.py --echo`) |
+| `fatiga/test/pong` | ESP32 -> herramientas | 0 | `false` | por cada ping | Mismo payload que el ping |
 
 Reglas:
 

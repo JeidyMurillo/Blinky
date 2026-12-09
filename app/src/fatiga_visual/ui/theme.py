@@ -186,6 +186,16 @@ def render_icon(name, px, color, stroke=1.8):
         line([(5, 12), (19, 12)], w=width + 1)
     elif name == "chevron_right":
         line([(9.5, 5.5), (15.5, 12), (9.5, 18.5)])
+    elif name == "chevron_down":
+        line([(6, 9.5), (12, 15.5), (18, 9.5)])
+    elif name == "refresh":
+        # Arco de ~300° con punta de flecha arriba a la derecha.
+        points = [
+            (12 + 7.5 * math.cos(math.radians(a)), 12 + 7.5 * math.sin(math.radians(a)))
+            for a in range(-60, 241, 10)
+        ]
+        line(points)
+        line([(15.2, 3.6), (15.75, 5.5), (20.3, 4.6)])
 
     img = img.resize((max(8, int(px)), max(8, int(px))), Image.LANCZOS)
     return img
@@ -194,10 +204,13 @@ def render_icon(name, px, color, stroke=1.8):
 def icon_image(name, px, color, stroke=1.8):
     size = sp(px)
     key = (name, size, color, stroke)
-    if key not in ICON_CACHE:
+    img = ICON_CACHE.get(key)
+    if img is None:
         img = render_icon(name, size, color, stroke)
-        ICON_CACHE[key] = ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
-    return ICON_CACHE[key]
+        ICON_CACHE[key] = img
+    # Se crea el CTkImage por llamada para evitar referencias a PhotoImage
+    # de una raiz Tk anterior cuando hay varios tests/ventanas en el proceso.
+    return ctk.CTkImage(light_image=img, dark_image=img, size=(size, size))
 
 
 def label(parent, text, px, color, bold=False, bg=CARD, anchor="w", wrap=0, justify="left"):

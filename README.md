@@ -54,6 +54,7 @@ fatiga-visual/
     perf_vision.py              ← NUEVO: mide CPU/RAM del pipeline de visión
     perf_app.py                 ← NUEVO: mide CPU/RAM de la aplicación completa
     perf_common.py              ← NUEVO: muestreo de CPU/RAM sin dependencias
+    soak_test.py                sesión prolongada: privacidad + CPU/RAM + fugas (SCRUM-49)
     nodo_simulado.py            ← NUEVO: publica MQTT falso
     mqtt_latency_test.py        latencia corregida (paho 2.x)
     blink_eval.py               evaluación de EAR y comparación de umbrales
@@ -91,6 +92,13 @@ Resolución, FPS, consumo medido (CPU/RAM) y cómo reproducir las mediciones:
 python tools\perf_vision.py --profile baseline --seconds 20 --replay
 python tools\perf_vision.py --profile tuned --seconds 20 --replay
 python tools\perf_app.py --seconds 15
+```
+
+Privacidad, CPU y memoria en una sesión de 60 min con el sistema completo
+(SCRUM-49): [`docs/Pruebas_Privacidad_Rendimiento_SCRUM-49.md`](docs/Pruebas_Privacidad_Rendimiento_SCRUM-49.md).
+
+```powershell
+python tools\soak_test.py --minutes 60 --interval 5 --sim-node
 ```
 
 ## Datos y flujo
@@ -138,6 +146,22 @@ runtime:
   compartida con la UI y arranca el grafo completo sobre el `EventBus`. Si
   MediaPipe o el modelo no están disponibles, cae automáticamente en
   simulación y avisa por consola.
+
+### Demo simulada con un solo comando (SCRUM-40)
+
+No hace falta hardware ni editar `settings.yaml`: el pipeline simulado
+(visión/exposición/ambiente) arranca la app completa, el dashboard, el motor de
+decisiones y SQLite con un escenario coherente:
+
+```powershell
+cd app\src
+python -m fatiga_visual.main --simulated --scenario low-light
+```
+
+Escenarios disponibles: `normal`, `low-light` (luz y parpadeo bajos), `hot`
+(temperatura y humedad altas) y `unstable`. Sin `--scenario` se usa
+`runtime.simulated.scenario` del YAML (por defecto `normal`). En modo simulado
+no se conecta MQTT: las lecturas ambientales las genera el propio pipeline.
 
 No hace falta activar la cámara desde la interfaz: con
 `runtime.auto_start_camera: true` (valor por defecto) el pipeline la abre al

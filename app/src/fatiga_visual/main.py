@@ -14,8 +14,11 @@ Fuentes de datos (`runtime.source` en settings.yaml):
 Ejecutar:
     cd app/src
     python -m fatiga_visual.main
+    python -m fatiga_visual.main --simulated
+    python -m fatiga_visual.main --simulated --scenario low-light
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -27,6 +30,7 @@ from fatiga_visual.core.config import load_settings
 from fatiga_visual.core.events import EventBus
 from fatiga_visual.runtime import RealPipeline, SimulatedPipeline
 from fatiga_visual.runtime.iot import start_mqtt as _start_mqtt
+from fatiga_visual.runtime.simulated import SCENARIOS
 from fatiga_visual.runtime.storage_wiring import start_storage as _start_storage
 from fatiga_visual.ui.main_window import MainWindow
 from fatiga_visual.ui.state import AppState
@@ -35,12 +39,12 @@ from fatiga_visual.vision.camera import CameraStream
 SOURCES = ("ui", "simulated", "real")
 
 
-def _source(settings):
-    value = str(settings.get("runtime.source", "real")).lower()
+def _source(settings, forced_source=None):
+    value = str(forced_source or settings.get("runtime.source", "real")).lower()
     return value if value in SOURCES else "real"
 
 
-def _start_runtime(settings, bus, state, ambient_state, camera, mqtt_client):
+def _start_runtime(settings, bus, state, ambient_state, camera, mqtt_client, scenario=None):
     """Solo para las fuentes sin hardware; el pipeline real vive en runtime/."""
     simulate_ambient = mqtt_client is None
     runtime = SimulatedPipeline(
@@ -49,6 +53,7 @@ def _start_runtime(settings, bus, state, ambient_state, camera, mqtt_client):
         ambient_state=ambient_state,
         is_running=lambda: state.running,
         simulate_ambient=simulate_ambient,
+        scenario=scenario,
     )
     runtime.start()
     return runtime
@@ -65,7 +70,7 @@ def _run_real(settings):
         pipeline.stop()
 
 
-def _run_without_hardware(settings, source):
+def _run_without_hardware(settings, source, scenario=None):
     bus = EventBus()
     camera = None
     state = AppState(
@@ -81,13 +86,21 @@ def _run_without_hardware(settings, source):
     bus.subscribe("ambient.reading", ambient_state.update)
 
     repository, _ = _start_storage(settings, bus)
-    mqtt_client = _start_mqtt(settings, bus)
+    mqtt_client = None if source == "simulated" else _start_mqtt(settings, bus)
     if mqtt_client is not None:
         mqtt_client.start()
     runtime = (
         None
         if source == "ui"
-        else _start_runtime(settings, bus, state, ambient_state, camera, mqtt_client)
+        else _start_runtime(
+            settings,
+            bus,
+            state,
+            ambient_state,
+            camera,
+            mqtt_client,
+            scenario=scenario,
+        )
     )
 
     try:
@@ -102,13 +115,41 @@ def _run_without_hardware(settings, source):
             repository.stop()
 
 
-def main():
+def _parse_args(argv=None):
+    parser = argparse.ArgumentParser(description="Ejecuta la app Blinky.")
+    parser.add_argument(
+        "--source",
+        choices=SOURCES,
+        help="Fuente de datos: ui, simulated o real.",
+    )
+    parser.add_argument(
+        "--simulated",
+        action="store_true",
+        help="Atajo para ejecutar el pipeline simulado sin hardware.",
+    )
+    parser.add_argument(
+        "--scenario",
+        choices=tuple(SCENARIOS),
+        help="Escenario simulado: " + ", ".join(SCENARIOS) + ".",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = _parse_args(argv)
     settings = load_settings()
-    source = _source(settings)
+    forced_source = "simulated" if args.simulated else args.source
+    source = _source(settings, forced_source=forced_source)
+    if args.scenario and source != "simulated":
+        print(
+            f"Aviso: --scenario {args.scenario} solo aplica a la fuente 'simulated'; "
+            f"se ignora con la fuente '{source}'. Use --simulated para activarlo.",
+            file=sys.stderr,
+        )
     if source == "real":
         _run_real(settings)
     else:
-        _run_without_hardware(settings, source)
+        _run_without_hardware(settings, source, scenario=args.scenario)
 
 
 if __name__ == "__main__":

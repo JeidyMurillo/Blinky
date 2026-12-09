@@ -118,7 +118,7 @@ El Sprint 1 incluye los componentes electrónicos ($268.927).
 | 2 | 23-nov-2026 | $935.870 | $2.186.318 | $1.255.435 | $2.186.318 | $1.255.435 | $2.186.318 |
 | 3 | 30-nov-2026 | $1.186.957 | $3.373.275 | $661.957 | $2.848.275 | $1.186.957 | $3.373.275 |
 | 4 | 07-dic-2026 | $547.826 | $3.921.101 | $935.870 | $3.784.145 | $547.826 | $3.921.101 |
-| 5 (proyectada) | 10-dic-2026 | $547.826 | $4.468.927 | $684.782 | $4.468.927 | $547.826 | $4.468.927 |
+| 5 | 10-dic-2026 | $547.826 | $4.468.927 | $684.782 | $4.468.927 | $547.826 | $4.468.927 |
 
 El PV de todo el proyecto se conoce desde el inicio. EV y AC se llenan al cerrar cada sprint. La semana 5 es una proyección: supone que SCRUM-50 a 54 se aceptan el 10-dic.
 

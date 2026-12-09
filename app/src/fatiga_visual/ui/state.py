@@ -202,6 +202,7 @@ class AppState:
     def tick(self):
         if not self.running:
             return False
+        self._refresh_ambient_stale()
         if not self.simulate:
             return False
         self.session_seconds += 1
@@ -418,6 +419,7 @@ class AppState:
     def update_ambient(self, reading):
         if reading is None:
             return
+        # Guarda la lectura tal cual llega; el tick marca "Sin señal" si se vence.
         self.ambient = reading
         self.emit("ambient")
 
@@ -430,4 +432,29 @@ class AppState:
         self.ambient = self.ambient.__class__(
             **{**self.ambient.__dict__, "connected": connected}
         )
+        self.emit("ambient")
+
+    def _ambient_stale_after_seconds(self):
+        return float(self.settings.get("ambient.stale_after_seconds", 15))
+
+    def _with_ambient_connection(self, reading):
+        stale_after = self._ambient_stale_after_seconds()
+        timestamp = getattr(reading, "timestamp", None)
+        if timestamp is None:
+            connected = False
+        else:
+            elapsed = (datetime.now() - timestamp).total_seconds()
+            connected = stale_after > 0 and elapsed <= stale_after
+        if getattr(reading, "connected", connected) == connected:
+            return reading
+        return reading.__class__(**{**reading.__dict__, "connected": connected})
+
+    def _refresh_ambient_stale(self):
+        reading = getattr(self, "ambient", None)
+        if reading is None:
+            return
+        refreshed = self._with_ambient_connection(reading)
+        if refreshed.connected == getattr(reading, "connected", None):
+            return
+        self.ambient = refreshed
         self.emit("ambient")
