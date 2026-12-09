@@ -139,7 +139,7 @@ El Scrum Master facilita las ceremonias sin decidir el contenido, y el Developme
 | E2 | Monitoreo del tiempo de exposición a pantalla | Objetivos 1 y 3 |
 | E3 | Nodo IoT ambiental (luz, temperatura y humedad) | Objetivo 2 |
 | E4 | Motor de decisión y recomendaciones | Objetivo 3 |
-| E5 | Dashboard e interfaz de usuario | Objetivo 3 |
+| E5 | Dashboard e interfaz de usuario | Objetivo 4 |
 | E6 | Privacidad, rendimiento y validación | Todos los objetivos |
 
 Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRUM-3`, E2 → `SCRUM-4`, E3 → `SCRUM-2`, E4 → `SCRUM-5`, E5 → `SCRUM-6` y E6 → `SCRUM-8` y `SCRUM-9` (pruebas, despliegue y cierre). La épica `SCRUM-1` agrupa la gestión del proyecto.
@@ -410,7 +410,7 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 - **Prioridad (MoSCoW):** Should
 - **Fase / Hito:** Fase 3
 - **Objetivo relacionado:** Objetivo 3
-- **Nota técnica (para el equipo):** Rangos de luxes adecuados para trabajo en pantalla por definir en las pruebas.
+- **Nota técnica (para el equipo):** Rango de luxes adecuado para trabajo en pantalla: 300–1000 lux (`lux_min` / `lux_max` en [Umbrales del motor](Umbrales_del_motor.md)).
 
 #### HU-17 — Recibir un consejo si el aire está seco o incómodo
 
@@ -475,7 +475,7 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 - **Tipo de requisito:** Explícito
 - **Prioridad (MoSCoW):** Must
 - **Fase / Hito:** Fase 4
-- **Objetivo relacionado:** Objetivo 3
+- **Objetivo relacionado:** Objetivo 4
 - **Nota técnica (para el equipo):** Interfaz gráfica local que corre en el PC.
 
 #### HU-21 — Recibir el aviso «Descansa tus ojos»
@@ -484,14 +484,14 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 
 **Criterios de aceptación:**
 
-- **Dado que** el sistema determina que necesito una pausa, **cuando** se genera el aviso, **entonces** aparece un mensaje visible con la recomendación específica (20-20-20, descanso o ajuste del ambiente).
+- **Dado que** el sistema determina que necesito una pausa, **cuando** se genera el aviso, **entonces** aparece un mensaje visible con la recomendación específica (20-20-20, descanso o ajuste del ambiente) en menos de 1 segundo.
 - **Dado que** aparece el aviso, **cuando** lo cierro o lo pospongo, **entonces** desaparece y me vuelve a avisar en el tiempo que elegí.
 - **Caso de error:** **Dado que** estoy escribiendo o usando otra ventana, **cuando** aparece el aviso, **entonces** no me bloquea la pantalla ni borra lo que estoy haciendo.
 
 - **Tipo de requisito:** Explícito
 - **Prioridad (MoSCoW):** Must
 - **Fase / Hito:** Fase 4
-- **Objetivo relacionado:** Objetivo 3
+- **Objetivo relacionado:** Objetivo 4
 
 #### HU-22 — Consultar el resumen de mi jornada
 
@@ -506,7 +506,7 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 - **Tipo de requisito:** Latente
 - **Prioridad (MoSCoW):** Could
 - **Fase / Hito:** Fase 4
-- **Objetivo relacionado:** Objetivo 3
+- **Objetivo relacionado:** Objetivo 4
 - **Nota técnica (para el equipo):** Solo se guardan datos numéricos de forma local, nunca video.
 
 ### 4.6 E6. Privacidad, rendimiento y validación
@@ -549,9 +549,9 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 
 **Criterios de aceptación:**
 
-- **Dado que** participo en una sesión de prueba, **cuando** el sistema cuenta mis parpadeos mientras otra persona los cuenta a mano, **entonces** se registra la diferencia y se calcula la precisión.
+- **Dado que** participo en una sesión de prueba, **cuando** el sistema cuenta mis parpadeos mientras otra persona los cuenta a mano, **entonces** se registra la diferencia y se calcula la exactitud.
 - **Dado que** terminan las pruebas con varios usuarios, **cuando** se consolidan los resultados, **entonces** quedan en el informe final, incluyendo mi opinión sobre la utilidad de los avisos.
-- **Caso de error:** **Dado que** la precisión queda por debajo del 85 %, **cuando** se analizan los resultados, **entonces** se identifican las causas (luz, lentes, posición) y se ajusta o recalibra el sistema antes de la entrega.
+- **Caso de error:** **Dado que** la exactitud queda por debajo del 85 %, **cuando** se analizan los resultados, **entonces** se identifican las causas (luz, lentes, posición) y se ajusta o recalibra el sistema antes de la entrega.
 
 - **Tipo de requisito:** Explícito
 - **Prioridad (MoSCoW):** Must
@@ -564,7 +564,7 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 |---|---|---|---|---|---|
 | HU-01 | Activar la cámara de mi computador | E1 | Must | Sin cámara no hay detección; es la base de todo el sistema. | Fase 1 |
 | HU-02 | Reconocer cuándo estoy frente a la pantalla | E1 | Must | Evita contar parpadeos cuando no hay nadie o no se ven los ojos. | Fase 1 |
-| HU-03 | Contar mis parpadeos con exactitud | E1 | Must | Es el objetivo central del proyecto (precisión ≥ 85 %). | Fase 1 |
+| HU-03 | Contar mis parpadeos con exactitud | E1 | Must | Es el objetivo central del proyecto (exactitud ≥ 85 %). | Fase 1 |
 | HU-04 | Ver mi frecuencia de parpadeo | E1 | Must | Es la métrica principal que usa el motor para detectar fatiga. | Fase 1 |
 | HU-05 | Ajustar el sistema a mi forma de parpadear | E1 | Should | Mejora mucho la precisión y es un requisito latente, pero el sistema funciona con un umbral por defecto. | Fase 1 |
 | HU-06 | Detectar parpadeos incompletos | E1 | Could | Enriquece el análisis, pero no es necesaria para cumplir los objetivos. | Backlog |
@@ -581,7 +581,7 @@ Cada épica corresponde a una épica del tablero Jira del proyecto: E1 → `SCRU
 | HU-17 | Recibir un consejo si el aire está seco o incómodo | E4 | Should | Aprovecha los nuevos sensores; valiosa, pero secundaria frente a parpadeo y tiempo. | Fase 3 |
 | HU-18 | Ajustar los avisos a mi gusto | E4 | Should | Requisito latente clave para que el usuario no abandone el sistema; hay valores por defecto. | Fase 3 |
 | HU-19 | Silenciar los avisos cuando no puedo interrumpirme | E4 | Should | Requisito latente que evita interrupciones; la versión inicial puede ser manual. | Fase 3 |
-| HU-20 | Ver mis métricas en un panel | E5 | Must | Es la forma en que el usuario ve y usa todo lo demás (Objetivo 3). | Fase 4 |
+| HU-20 | Ver mis métricas en un panel | E5 | Must | Es la forma en que el usuario ve y usa todo lo demás (Objetivo 4). | Fase 4 |
 | HU-21 | Recibir el aviso «Descansa tus ojos» | E5 | Must | Es la entrega de la alerta preventiva; sin ella el sistema no genera valor. | Fase 4 |
 | HU-22 | Consultar el resumen de mi jornada | E5 | Could | Ayuda a validar mejoras, pero no es esencial para la primera versión. | Fase 4 |
 | HU-23 | Proteger mi privacidad | E6 | Must | Restricción explícita del cliente y del Acta (privacidad). | Fase 1 |
@@ -617,4 +617,4 @@ La numeración coincide con la matriz de riesgos del Acta de Constitución. La c
 | **4.** Baja precisión inicial del motor de decisión basado en reglas fijas | Media / Medio | HU-13, HU-15, HU-18 | Gerente del Proyecto |
 | **5.** Fallas físicas en el cableado, en el sensor BH1750 o SHT31 | Baja / Medio | HU-09, HU-10, HU-12 | Desarrollador IoT |
 
-**Nota sobre los umbrales:** los valores de umbral (parpadeos por minuto, tiempo de exposición, rango de luxes, temperatura y humedad) se definirán y ajustarán durante las pruebas con usuarios, de acuerdo con las reglas del motor de decisión y la regla 20-20-20.
+**Nota sobre los umbrales:** los valores de umbral (parpadeos por minuto, tiempo de exposición, rango de luxes, temperatura y humedad) quedaron definidos, con su fuente, en [Umbrales del motor](Umbrales_del_motor.md) y en `app/config/settings.yaml`; se ajustan con las pruebas con usuarios, de acuerdo con las reglas del motor de decisión y la regla 20-20-20.
