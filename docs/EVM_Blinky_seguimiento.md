@@ -261,7 +261,7 @@ Tareas que causaron el atraso de la semana 3:
 |---|---|
 | ¿Cuál es el SPI? | **0,97 🟢** ($3.784.145 / $3.921.101) |
 | ¿Cuál es el CPI? ¿Estoy gastando bien? | **0,97 🟢** ($3.784.145 / $3.921.101). Hay $136.956 de trabajo iniciado sin aceptar al corte. |
-| ¿Qué causó el atraso o el sobrecosto? | Cuatro de las seis pruebas cerraron a tiempo, el 07-dic: SCRUM-46 y SCRUM-47 (casos del motor y del dashboard, en revisión al 06-dic), SCRUM-49 (privacidad, CPU y memoria) y SCRUM-44 (exactitud de parpadeo). SCRUM-45 (latencia MQTT con el ESP32 real) se integró el 08-dic, después de corregir la lectura I2C de los sensores, y SCRUM-48 (recuperación ante fallos con el nodo real) el 09-dic. Con la regla 0/100 valen $0 al corte. Como en la semana 3, el CPI baja por los mismos $136.956: no es un sobrecosto real. Además se hicieron SCRUM-61 (selector de cámara, 07-dic) y SCRUM-62 (mensajes ambientales con dirección, 08-dic), que están fuera de la línea base. |
+| ¿Qué causó el atraso o el sobrecosto? | Cuatro de las seis pruebas cerraron a tiempo: SCRUM-49 (privacidad, CPU y memoria) el 06-dic, y SCRUM-44 (exactitud de parpadeo), SCRUM-46 y SCRUM-47 (casos del motor y del dashboard) el 07-dic. SCRUM-45 (latencia MQTT con el ESP32 real) se integró el 08-dic, después de corregir la lectura I2C de los sensores, y SCRUM-48 (recuperación ante fallos con el nodo real) el 09-dic. Con la regla 0/100 valen $0 al corte. Como en la semana 3, el CPI baja por los mismos $136.956: no es un sobrecosto real. Además se hicieron SCRUM-61 (selector de cámara, 07-dic) y SCRUM-62 (mensajes ambientales con dirección, 08-dic), que están fuera de la línea base. |
 | ¿Cuál es el EAC? ¿Es aceptable? | **$4.630.667** (VAC = −$161.740; TCPI = 1,25 🔴). Supera el presupuesto total aprobado ($4.518.927), pero solo por la aproximación del AC: las dos pruebas atrasadas ya cuentan en AC y todavía no en EV. Al aceptarlas (08 y 09-dic) el EAC vuelve al BAC, así que no hace falta negociar. |
 | ¿Qué acción voy a tomar? | Aceptar SCRUM-45 y SCRUM-48 el 08 y 09-dic y no abrir más trabajo fuera de la línea base antes de la demo. Registrar SCRUM-61 y SCRUM-62 como cambio de alcance aprobado (sin cambiar el BAC) o como mejora fuera del proyecto. |
 
@@ -297,7 +297,7 @@ Tareas que causaron el atraso de la semana 3:
 
 ## Anexo B: Tareas de Jira
 
-Estado al 09-dic-2026. Valor = SP × $22.826. Las fechas de SCRUM-45 y 48 son las fechas en que su evidencia se integró a `main` (GitHub). Las de SCRUM-44, 46, 47 y 49 se fijan en el cierre del sprint (07-dic) porque al 06-dic ninguna estaba *Finalizada* en Jira ([Seguimiento](Seguimiento_Retrospectivas.md), sección 6.1); las de SCRUM-50 a 54 son proyectadas (*10-dic, proy.*). Hay que confirmarlas con Jira.
+Estado al 09-dic-2026. Valor = SP × $22.826. Las fechas de SCRUM-45 y 48 son las fechas en que su evidencia se integró a `main` (GitHub). Las de SCRUM-44, 46, 47 y 49 son las fechas de resolución en Jira: SCRUM-49 el 06-dic (17:38), SCRUM-44 el 07-dic (01:18) y SCRUM-46 y 47 el 07-dic (21:47). Las de SCRUM-50 a 54 son proyectadas (*10-dic, proy.*).
 
 | Clave | Resumen | Entregable | Sprint | SP | Valor (COP) | Estado | Resuelta |
 |---|---|:---:|:---:|---:|---:|---|---|
@@ -335,12 +335,12 @@ Estado al 09-dic-2026. Valor = SP × $22.826. Las fechas de SCRUM-45 y 48 son la
 | SCRUM-41 | Almacenamiento SQLite en storage/ | E7 | 3 | 5 | $114.130 | Finalizada | 30-nov |
 | SCRUM-42 | main.py: arranque, configuración y modos de ejecución | E7 | 3 | 5 | $114.130 | Finalizada | 26-nov |
 | SCRUM-43 | Privacidad: procesar video solo en memoria | E7 | 3 | 3 | $68.478 | Finalizada | 27-nov |
-| SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic |
 | SCRUM-45 | Validar latencia MQTT P95 < 2 s | E8 | 4 | 3 | $68.478 | Finalizada | 08-dic |
-| SCRUM-46 | 20 casos de prueba del motor de decisión | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
-| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-46 | 20 casos de prueba del motor de decisión | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic |
+| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic |
 | SCRUM-48 | Pruebas de recuperación ante fallos | E8 | 4 | 3 | $68.478 | Finalizada | 09-dic |
-| SCRUM-49 | Pruebas de privacidad, CPU y memoria | E8 | 4 | 3 | $68.478 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-49 | Pruebas de privacidad, CPU y memoria | E8 | 4 | 3 | $68.478 | Finalizada | 06-dic |
 | SCRUM-50 | Despliegue del sistema en el equipo objetivo | E9 | 5 | 5 | $114.130 | Finalizada (proy.) | 10-dic (proy.) |
 | SCRUM-51 | Manual de instalación y de usuario | E9 | 5 | 5 | $114.130 | Finalizada (proy.) | 10-dic (proy.) |
 | SCRUM-52 | Informe final del proyecto | E9 | 5 | 8 | $182.609 | Finalizada (proy.) | 10-dic (proy.) |

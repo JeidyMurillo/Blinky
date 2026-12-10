@@ -309,8 +309,8 @@ Revisión con la evidencia del repositorio y del [EVM](EVM_Blinky_seguimiento.md
 | R07 | Costo real subestimado | 8 🟡 | **Activo.** El AC del EVM sigue siendo una aproximación sin horas registradas. | [EVM](EVM_Blinky_seguimiento.md), Anexo A |
 | R08 | SCRUM-61/62 sin cambio formal | 9 🟡 | **Materializado.** Se integraron en los PR #23 (07-dic) y #27 (08-dic) sin cambio de alcance registrado. | Historial de `git` |
 | R09 | Alertas consideradas poco útiles | 9 🟡 | Abierto. No hay registro de la pregunta «¿desactivaría este aviso?» en las sesiones con usuarios. | — |
-| R10 | Coherencia del motor < 95 % | 10 🟡 | **Cerrado.** 20 de 20 casos pasan (100 %). | `app/tests/test_decision_cases.py` |
-| R11 | Alerta > 1 s en el equipo de la demo | 10 🟡 | Controlado. Los 20 casos del dashboard pasan con límite de 1 s; falta medirlo en el equipo de la demo. | `app/tests/test_dashboard_cases.py` |
+| R10 | Coherencia del motor < 95 % | 10 🟡 | **Cerrado.** 20 de 20 casos pasan (100 %). | [SCRUM-46](Casos_Motor_Decision_SCRUM-46.md) |
+| R11 | Alerta > 1 s en el equipo de la demo | 10 🟡 | **Cerrado.** Medido en el PC de la demo el 09-dic: 100 de 100 mediciones bajo 1 s, P95 = 13,37 ms. | [SCRUM-47](Casos_Dashboard_SCRUM-47.md) |
 | R12 | Daño de un sensor sin repuesto | 8 🟡 | **Materializado y resuelto.** El BH1750 entregaba lecturas al azar por un bus I2C marginal; se corrigió en el firmware sin comprar repuesto. | PR #25, [SCRUM-48](Pruebas_Recuperacion_SCRUM-48.md) |
 | R13 | Dependencias incompatibles | 4 🟢 | Abierto. `app/requirements.txt` sigue con versiones `>=`. | Repositorio |
 | R14 | No se consiguen usuarios de prueba | 12 🟡 | **Cerrado.** Se hicieron las sesiones con 3 usuarios el 07-dic. | [Validación SCRUM-44](Validacion_Exactitud_Parpadeo_SCRUM-44.md) |
