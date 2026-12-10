@@ -1,0 +1,25 @@
+test_c10_low_light_triggers (tests.test_decision_cases.DecisionEngineCases.test_c10_low_light_triggers) ... ok
+test_c11_high_light_triggers (tests.test_decision_cases.DecisionEngineCases.test_c11_high_light_triggers) ... ok
+test_c12_high_temperature_triggers (tests.test_decision_cases.DecisionEngineCases.test_c12_high_temperature_triggers) ... ok
+test_c13_low_humidity_triggers (tests.test_decision_cases.DecisionEngineCases.test_c13_low_humidity_triggers) ... ok
+test_c14_ambient_disconnected_ignored (tests.test_decision_cases.DecisionEngineCases.test_c14_ambient_disconnected_ignored) ... ok
+test_c15_ambient_none_ignored (tests.test_decision_cases.DecisionEngineCases.test_c15_ambient_none_ignored) ... ok
+test_c16_combined_blink_low_and_low_light (tests.test_decision_cases.DecisionEngineCases.test_c16_combined_blink_low_and_low_light) ... ok
+test_c17_combined_not_triggered_when_one_condition_missing (tests.test_decision_cases.DecisionEngineCases.test_c17_combined_not_triggered_when_one_condition_missing) ... ok
+test_c18_prolonged_eye_closure_perclos_high_enough_observation (tests.test_decision_cases.DecisionEngineCases.test_c18_prolonged_eye_closure_perclos_high_enough_observation) ... ok
+test_c19_perclos_high_but_insufficient_observation_ignored (tests.test_decision_cases.DecisionEngineCases.test_c19_perclos_high_but_insufficient_observation_ignored) ... ok
+test_c1_low_blink_sustained_triggers_after_window (tests.test_decision_cases.DecisionEngineCases.test_c1_low_blink_sustained_triggers_after_window) ... ok
+test_c20_engine_emits_and_resolves_in_insertion_order (tests.test_decision_cases.DecisionEngineCases.test_c20_engine_emits_and_resolves_in_insertion_order) ... ok
+test_c2_normal_blink_rate_no_alert (tests.test_decision_cases.DecisionEngineCases.test_c2_normal_blink_rate_no_alert) ... ok
+test_c3_low_blink_during_warmup_ignored (tests.test_decision_cases.DecisionEngineCases.test_c3_low_blink_during_warmup_ignored) ... ok
+test_c4_low_blink_low_confidence_ignored (tests.test_decision_cases.DecisionEngineCases.test_c4_low_blink_low_confidence_ignored) ... ok
+test_c5_low_blink_recovers_resets_window (tests.test_decision_cases.DecisionEngineCases.test_c5_low_blink_recovers_resets_window) ... ok
+test_c6_low_blink_large_gap_resets_window (tests.test_decision_cases.DecisionEngineCases.test_c6_low_blink_large_gap_resets_window) ... ok
+test_c7_break_rule_triggers_at_20_minutes (tests.test_decision_cases.DecisionEngineCases.test_c7_break_rule_triggers_at_20_minutes) ... ok
+test_c8_break_rule_does_not_repeat_without_break (tests.test_decision_cases.DecisionEngineCases.test_c8_break_rule_does_not_repeat_without_break) ... ok
+test_c9_break_rule_rearms_after_valid_break (tests.test_decision_cases.DecisionEngineCases.test_c9_break_rule_rearms_after_valid_break) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK

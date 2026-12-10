@@ -365,18 +365,18 @@ No hay dailies en Slack entre el 10 y el 17-nov; el seguimiento se hizo en las r
 | Clave | Tarea | Responsable | SP | Estado | Resuelta | Evidencia |
 |---|---|---|---:|---|---|---|
 | SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | Karol Burbano | 5 | ✅ Finalizada | 07-dic | [Validación SCRUM-44](Validacion_Exactitud_Parpadeo_SCRUM-44.md): 85,1 % con 3 usuarios y 6 sesiones (PR #24; CSV en PR #29) |
-| SCRUM-45 | Validar latencia MQTT P95 < 2 s | Sebastián Castro | 3 | ⚠️ Finalizada tarde | 08-dic | P95 = 159,6 ms con el ESP32 real, 300 pings, 0 perdidos (PR #26) |
-| SCRUM-46 | 20 casos de prueba del motor de decisión | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | `app/tests/test_decision_cases.py`: 20/20 casos (PR #21) |
-| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | `app/tests/test_dashboard_cases.py`: 20 casos con límite de 1 s (PR #21) |
+| SCRUM-45 | Validar latencia MQTT P95 < 2 s | Sebastián Castro | 3 | ⚠️ Finalizada tarde | 08-dic | P95 = 159,6 ms con el ESP32 real, 300 pings, 0 perdidos (PR #26). Prueba continua de 10 min (09-dic): 600/600, P95 = 84,75 ms ([evidencia](evidencias/scrum45_mqtt_10min.txt)) |
+| SCRUM-46 | 20 casos de prueba del motor de decisión | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | [Casos del motor SCRUM-46](Casos_Motor_Decision_SCRUM-46.md): 20/20 casos (PR #21) |
+| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | [Casos del dashboard SCRUM-47](Casos_Dashboard_SCRUM-47.md): 100/100 mediciones bajo 1 s en Windows, P95 = 13,37 ms (PR #21) |
 | SCRUM-48 | Pruebas de recuperación ante fallos | Sofía Quenorán | 3 | ⚠️ Finalizada tarde | 09-dic | [Pruebas de recuperación](Pruebas_Recuperacion_SCRUM-48.md) con el nodo real (PR #28) |
-| SCRUM-49 | Pruebas de privacidad, CPU y memoria | Jeidy Murillo | 3 | ✅ Finalizada | 07-dic | [Privacidad y rendimiento](Pruebas_Privacidad_Rendimiento.md): 60 min, 0 imágenes guardadas (PR #22) |
+| SCRUM-49 | Pruebas de privacidad, CPU y memoria | Jeidy Murillo | 3 | ✅ Finalizada | 06-dic | [Privacidad y rendimiento](Pruebas_Privacidad_Rendimiento.md): 60 min, 0 imágenes guardadas (PR #22) |
 
-Las fechas de SCRUM-44, 46, 47 y 49 se registran al cierre del sprint (07-dic); las de SCRUM-45 y 48 son las de su integración a `main`.
+Las fechas de SCRUM-44, 46, 47 y 49 son las de resolución en Jira; las de SCRUM-45 y 48 son las de su integración a `main`.
 
 **Fuera de la línea base:** SCRUM-61 (selector de cámara, PR #23, 07-dic) y SCRUM-62 (mensajes ambientales con dirección, PR #27, 08-dic) se implementaron sin un cambio formal de alcance.
 
 - **Completado al corte:** 18 de 24 SP (SPI 0,97 🟢; CPI 0,97 🟢). Los 6 SP restantes (SCRUM-45 y 48) se cerraron el 08 y el 09-dic.
-- **Criterios de éxito del Acta:** exactitud ≥ 85 % (cumplido, 85,1 %); coherencia del motor ≥ 95 % (20/20); alertas < 1 s (20 casos automáticos); latencia P95 < 2 s (159,6 ms en 300 pings, falta la prueba continua de 10 minutos que pide el Acta).
+- **Criterios de éxito del Acta:** exactitud ≥ 85 % (cumplido, 85,1 %); coherencia del motor ≥ 95 % (20/20); alertas < 1 s (100 % de 100 mediciones en el PC de la demo, P95 = 13,37 ms); latencia P95 < 2 s (84,75 ms en la prueba continua de 10 minutos, 600/600 mensajes, realizada el 09-dic). Los cuatro criterios técnicos se cumplen.
 
 **Retrospectiva de cierre** (a partir de la evidencia del repositorio y del EVM):
 
@@ -473,7 +473,7 @@ La revisión completa al 09-dic está en la [sección 10 de Gestión de Riesgos]
 | 11 | Publicar tabla de disponibilidad 06–10 dic | Retro S4 / R04 | Karol Burbano | 🔴 No iniciada |
 | 12 | Asignar SCRUM-50, 53 y 54 | Retro S4 / R06 | Karol Burbano | 🔴 No iniciada |
 | 13 | Registrar el cambio de alcance de SCRUM-61 y 62 | Cierre S4 / R08 | Karol Burbano | 🔴 No iniciada |
-| 14 | Repetir la prueba de latencia MQTT durante 10 minutos continuos | Cierre S4 | Sebastián Castro | 🔴 No iniciada |
+| 14 | Repetir la prueba de latencia MQTT durante 10 minutos continuos | Cierre S4 | Sebastián Castro | ✅ Realizada el 09-dic (P95 = 84,75 ms, 600/600) |
 
 ---
 

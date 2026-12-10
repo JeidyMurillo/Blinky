@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-09T21:55:42",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.15.2",
+  "runs": 5,
+  "measurements": 100,
+  "under_1s": 100,
+  "under_1s_pct": 100.0,
+  "p95_ms": 13.37,
+  "max_ms": 18.1,
+  "failures": 0,
+  "per_case": {
+    "test_d1_ambient_panel_connected_values": {
+      "n": 5,
+      "mean_ms": 0.1,
+      "max_ms": 0.11
+    },
+    "test_d2_ambient_panel_no_data_placeholders": {
+      "n": 5,
+      "mean_ms": 0.09,
+      "max_ms": 0.1
+    },
+    "test_d3_ambient_panel_disconnected_shows_no_data": {
+      "n": 5,
+      "mean_ms": 0.07,
+      "max_ms": 0.08
+    },
+    "test_d4_ambient_strip_optimal_values": {
+      "n": 5,
+      "mean_ms": 0.12,
+      "max_ms": 0.12
+    },
+    "test_d5_ambient_strip_out_of_range": {
+      "n": 5,
+      "mean_ms": 0.16,
+      "max_ms": 0.3
+    },
+    "test_d6_ambient_strip_offline_keeps_last_values": {
+      "n": 5,
+      "mean_ms": 0.15,
+      "max_ms": 0.25
+    },
+    "test_d7_state_updates_on_ambient_reading_event": {
+      "n": 5,
+      "mean_ms": 0.02,
+      "max_ms": 0.02
+    },
+    "test_d8_state_offline_status_preserves_last_ambient": {
+      "n": 5,
+      "mean_ms": 0.01,
+      "max_ms": 0.02
+    },
+    "test_d9_state_updates_blink_metrics": {
+      "n": 5,
+      "mean_ms": 0.01,
+      "max_ms": 0.02
+    },
+    "test_d10_blink_panel_shows_metrics": {
+      "n": 5,
+      "mean_ms": 3.3,
+      "max_ms": 8.76
+    },
+    "test_d11_state_vision_status_no_face": {
+      "n": 5,
+      "mean_ms": 0.02,
+      "max_ms": 0.03
+    },
+    "test_d12_blink_panel_shows_no_face_state": {
+      "n": 5,
+      "mean_ms": 1.86,
+      "max_ms": 2.98
+    },
+    "test_d13_state_receives_recommendation": {
+      "n": 5,
+      "mean_ms": 0.02,
+      "max_ms": 0.02
+    },
+    "test_d14_alerts_panel_shows_active_recommendation": {
+      "n": 5,
+      "mean_ms": 13.46,
+      "max_ms": 18.1
+    },
+    "test_d15_state_resolves_recommendation": {
+      "n": 5,
+      "mean_ms": 0.02,
+      "max_ms": 0.05
+    },
+    "test_d16_alerts_panel_empty_state": {
+      "n": 5,
+      "mean_ms": 13.34,
+      "max_ms": 16.06
+    },
+    "test_d17_presence_event_updates_state": {
+      "n": 5,
+      "mean_ms": 0.03,
+      "max_ms": 0.05
+    },
+    "test_d18_break_event_recorded_in_history": {
+      "n": 5,
+      "mean_ms": 0.01,
+      "max_ms": 0.02
+    },
+    "test_d19_exposure_metrics_updates_state": {
+      "n": 5,
+      "mean_ms": 0.01,
+      "max_ms": 0.01
+    },
+    "test_d20_full_cycle_updates_all_panels_under_one_second": {
+      "n": 5,
+      "mean_ms": 13.51,
+      "max_ms": 14.56
+    }
+  }
+}
