@@ -2,7 +2,7 @@
 
 > **Proyecto:** Sistema inteligente para la prevención de fatiga visual (Blinky).
 > **Tarea de Jira:** [SCRUM-13](https://correounivalle-team-yvm970zw.atlassian.net/browse/SCRUM-13): Registrar seguimiento semanal y retrospectivas por sprint.
-> **Fecha de corte:** 06-dic-2026 (Sprint 4 en curso, cierra el 07-dic; demo en vivo el **10-dic-2026**).
+> **Fecha de corte:** 09-dic-2026 (Sprint 4 cerrado el 07-dic; Sprint 5 en curso; demo en vivo el **10-dic-2026**). Las secciones 6.1 a 6.3 conservan el corte parcial del 06-dic; el cierre del Sprint 4 está en la sección 6.4.
 > **Fuentes:** tablero SCRUM de Jira (62 issues), canal `#general` de Slack (dailies del equipo), [seguimiento EVM](EVM_Blinky_seguimiento.md), [gestión de riesgos](Gestión_Riesgos.md) e historial de `git`.
 > **Equipo:** Karol Burbano (gerente del proyecto), Sebastián Castro, Verónica Mujica, Sofía Quenorán y Jeidy Murillo.
 
@@ -15,8 +15,8 @@
 3. [Sprint 1: Contratos, nodo IoT y broker](#3-sprint-1-contratos-nodo-iot-y-broker-10-17-nov)
 4. [Sprint 2: Módulos de entrada y motor de reglas](#4-sprint-2-módulos-de-entrada-y-motor-de-reglas-18-23-nov)
 5. [Sprint 3: Runtime, storage y UI](#5-sprint-3-runtime-storage-y-ui-24-30-nov)
-6. [Sprint 4: Integración y pruebas](#6-sprint-4-integración-y-pruebas-01-07-dic-en-curso)
-7. [Sprint 5: Despliegue y cierre](#7-sprint-5-despliegue-y-cierre-08-10-dic-pendiente)
+6. [Sprint 4: Integración y pruebas](#6-sprint-4-integración-y-pruebas-01-07-dic)
+7. [Sprint 5: Despliegue y cierre](#7-sprint-5-despliegue-y-cierre-08-10-dic-en-curso)
 8. [Revisión de la matriz de riesgos](#8-revisión-de-la-matriz-de-riesgos)
 9. [Acciones de mejora acumuladas](#9-acciones-de-mejora-acumuladas)
 10. [Anexo: registro completo de Slack](#anexo-registro-completo-de-slack)
@@ -57,11 +57,11 @@ Así, Slack deja el registro de **qué** bloqueaba a cada integrante, y la **sol
 | 1 | 10–17 nov | 43 | 29 | 14 (18-nov) | 0,74 🔴 | 1,00 🟢 | 0 | Cerrado |
 | 2 | 18–23 nov | 41 | 41 (+14 del S1) | 0 | 1,00 🟢 | 1,00 🟢 | 5 | Cerrado |
 | 3 | 24–30 nov | 52 | 29 | 23 (01-dic) | 0,84 🔴 | 0,84 🔴 | 11 | Cerrado |
-| 4 | 01–07 dic | 24 | 0 (al 06-dic) | — | 1,00 🟢* | 0,86 🟡* | 4 | En curso |
-| 5 | 08–10 dic | 24 | — | — | — | — | — | Pendiente |
+| 4 | 01–07 dic | 24 | 18 | 6 (08 y 09-dic) | 0,97 🟢 | 0,97 🟢 | 4 | Cerrado |
+| 5 | 08–10 dic | 24 | — | — | — | — | — | En curso |
 | | | **184** | | | | | | |
 
-\* Corte parcial del EVM al 03-dic.
+SPI y CPI al cierre de cada sprint, según el [EVM](EVM_Blinky_seguimiento.md).
 
 ```mermaid
 xychart-beta
@@ -69,7 +69,7 @@ xychart-beta
     x-axis ["Sprint 1", "Sprint 2", "Sprint 3", "Sprint 4", "Sprint 5"]
     y-axis "SP" 0 --> 60
     bar [43, 41, 52, 24, 24]
-    line [29, 55, 29, 0, 0]
+    line [29, 55, 29, 18, 0]
 ```
 
 Barras: SP planeados. Línea: SP cerrados dentro del sprint (el Sprint 2 incluye los 14 SP de gestión que venían del Sprint 1).
@@ -302,7 +302,7 @@ No hay dailies en Slack entre el 10 y el 17-nov; el seguimiento se hizo en las r
 
 ---
 
-## 6. Sprint 4: Integración y pruebas (01–07 dic, en curso)
+## 6. Sprint 4: Integración y pruebas (01–07 dic)
 
 **Objetivo:** validar los criterios de éxito del Acta.
 
@@ -360,9 +360,36 @@ No hay dailies en Slack entre el 10 y el 17-nov; el seguimiento se hizo en las r
 | Las fallas encontradas al probar la app se registraron en Jira (SCRUM-61, 62). | Las dailies bajaron a 4 respuestas en 6 días. | Publicar la tabla de disponibilidad 06–10 dic en Slack (R04, responsable: Karol). |
 | La matriz de riesgos y el EVM se actualizaron el 03-dic. | SCRUM-61 y 62 pueden quitar tiempo a las pruebas. | Decidir por escrito si entran como cambio de alcance o pasan a trabajo futuro (R08). |
 
+### 6.4 Cierre del sprint (07-dic)
+
+| Clave | Tarea | Responsable | SP | Estado | Resuelta | Evidencia |
+|---|---|---|---:|---|---|---|
+| SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | Karol Burbano | 5 | ✅ Finalizada | 07-dic | [Validación SCRUM-44](Validacion_Exactitud_Parpadeo_SCRUM-44.md): 85,1 % con 3 usuarios y 6 sesiones (PR #24; CSV en PR #29) |
+| SCRUM-45 | Validar latencia MQTT P95 < 2 s | Sebastián Castro | 3 | ⚠️ Finalizada tarde | 08-dic | P95 = 159,6 ms con el ESP32 real, 300 pings, 0 perdidos (PR #26) |
+| SCRUM-46 | 20 casos de prueba del motor de decisión | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | `app/tests/test_decision_cases.py`: 20/20 casos (PR #21) |
+| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | Verónica Mujica | 5 | ✅ Finalizada | 07-dic | `app/tests/test_dashboard_cases.py`: 20 casos con límite de 1 s (PR #21) |
+| SCRUM-48 | Pruebas de recuperación ante fallos | Sofía Quenorán | 3 | ⚠️ Finalizada tarde | 09-dic | [Pruebas de recuperación](Pruebas_Recuperacion_SCRUM-48.md) con el nodo real (PR #28) |
+| SCRUM-49 | Pruebas de privacidad, CPU y memoria | Jeidy Murillo | 3 | ✅ Finalizada | 07-dic | [Privacidad y rendimiento](Pruebas_Privacidad_Rendimiento.md): 60 min, 0 imágenes guardadas (PR #22) |
+
+Las fechas de SCRUM-44, 46, 47 y 49 se registran al cierre del sprint (07-dic); las de SCRUM-45 y 48 son las de su integración a `main`.
+
+**Fuera de la línea base:** SCRUM-61 (selector de cámara, PR #23, 07-dic) y SCRUM-62 (mensajes ambientales con dirección, PR #27, 08-dic) se implementaron sin un cambio formal de alcance.
+
+- **Completado al corte:** 18 de 24 SP (SPI 0,97 🟢; CPI 0,97 🟢). Los 6 SP restantes (SCRUM-45 y 48) se cerraron el 08 y el 09-dic.
+- **Criterios de éxito del Acta:** exactitud ≥ 85 % (cumplido, 85,1 %); coherencia del motor ≥ 95 % (20/20); alertas < 1 s (20 casos automáticos); latencia P95 < 2 s (159,6 ms en 300 pings, falta la prueba continua de 10 minutos que pide el Acta).
+
+**Retrospectiva de cierre** (a partir de la evidencia del repositorio y del EVM):
+
+| ¿Qué salió bien? | ¿Qué no salió bien? | ¿Qué haremos distinto? |
+|---|---|---|
+| Se cumplió el criterio de exactitud con 3 usuarios y los datos quedaron versionados. | La exactitud quedó al límite (85,1 %) y dos sesiones quedaron en 75 % o menos. | Ajustar `calibration_ratio` y `calibration_floor` para usuarios con EAR bajo (trabajo futuro). |
+| Las pruebas con el nodo real encontraron y corrigieron 6 fallos (lectura I2C, datos inventados, UI congelada). | SCRUM-45 y 48 dependían del nodo real y cerraron 1 y 2 días tarde, después de corregir el I2C. | Probar con el hardware real desde el primer sprint de integración, no solo con el nodo simulado. |
+| SCRUM-61 y 62 mejoraron la app a partir de las pruebas de los usuarios. | Se implementaron sin cambio formal de alcance (R08). | Registrar el cambio de alcance antes de abrir el PR. |
+| La suite automática creció a 290 pruebas y se integró por PR. | La tabla de disponibilidad (R04) y las horas en Jira (R07) siguen sin hacerse. | Registrar horas reales en el Sprint 5 para el AC final del EVM. |
+
 ---
 
-## 7. Sprint 5: Despliegue y cierre (08–10 dic, pendiente)
+## 7. Sprint 5: Despliegue y cierre (08–10 dic, en curso)
 
 **Objetivo:** despliegue, documentación y demo en vivo el 10-dic.
 
@@ -394,6 +421,9 @@ Revisión al cierre de cada sprint, con base en la [matriz de riesgos](Gestión_
 | 2 | R05 | Daily de Karol, 23-nov: dudas sobre la conexión del ESP32 | Pruebas con sensores reales bloqueadas | Turnar el nodo; usar `tools/nodo_simulado.py` para desarrollo |
 | 3 | R04 Baja disponibilidad del equipo | Días sin daily (25, 28, 29-nov); ausencia anunciada de Sebastián el 28-nov | 23 SP cerrados un día tarde | Verificar disponibilidad y reasignación en Jira |
 | 3 | R06 Cierre fuera de plazo | SCRUM-24, 37, 39 y 40 cerradas el 01-dic | SPI y CPI 0,84 | Partir tareas > 5 SP y revisar la aceptación cada día |
+| 4 | R12 Falla de un sensor | Lecturas de lux al azar por un bus I2C marginal (SCRUM-48) | SCRUM-45 y 48 cerraron tarde | Bus I2C a 10 kHz y descarte de tramas inválidas (PR #25), sin comprar repuesto |
+| 4 | R08 Cambio de alcance sin aprobar | SCRUM-61 y 62 integradas (PR #23 y #27) | Trabajo fuera de la línea base | Registrar el cambio de alcance |
+| 4 | R02 Exactitud al límite | Global 85,1 % (< 88 % del disparador) y 3 sesiones < 85 % | Criterio cumplido sin margen | Documentado; ajuste de calibración como trabajo futuro |
 
 
 ### 8.2 Estado de los riesgos al 06-dic
@@ -420,6 +450,10 @@ Revisión al cierre de cada sprint, con base en la [matriz de riesgos](Gestión_
 
 **Riesgos nuevos identificados en esta revisión:** ninguno fuera del registro.
 
+### 8.3 Estado de los riesgos al cierre del Sprint 4
+
+La revisión completa al 09-dic está en la [sección 10 de Gestión de Riesgos](Gestión_Riesgos.md#10-revisión-al-cierre-del-sprint-4-09-dic). Resumen: se cierran R02, R10, R14 y R17; se materializaron R08 y R12; siguen activos R04 y R07, y R01 y R03 requieren el ensayo del 09-dic.
+
 ---
 
 ## 9. Acciones de mejora acumuladas
@@ -438,6 +472,8 @@ Revisión al cierre de cada sprint, con base en la [matriz de riesgos](Gestión_
 | 10 | Registrar horas reales en Jira | EVM S4 / R07 | Jeidy Murillo | 🔴 No iniciada |
 | 11 | Publicar tabla de disponibilidad 06–10 dic | Retro S4 / R04 | Karol Burbano | 🔴 No iniciada |
 | 12 | Asignar SCRUM-50, 53 y 54 | Retro S4 / R06 | Karol Burbano | 🔴 No iniciada |
+| 13 | Registrar el cambio de alcance de SCRUM-61 y 62 | Cierre S4 / R08 | Karol Burbano | 🔴 No iniciada |
+| 14 | Repetir la prueba de latencia MQTT durante 10 minutos continuos | Cierre S4 | Sebastián Castro | 🔴 No iniciada |
 
 ---
 

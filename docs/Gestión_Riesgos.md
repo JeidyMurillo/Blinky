@@ -1,7 +1,7 @@
 # Gestión del riesgo: Proyecto Blinky
 
 > **Proyecto:** Sistema inteligente para la prevención de fatiga visual (Blinky).
-> **Fecha de corte:** 03-dic-2026 (Sprint 4 en curso; demostración en vivo el **10-dic-2026**).
+> **Fecha de corte:** 03-dic-2026 (Sprint 4 en curso; demostración en vivo el **10-dic-2026**). Las secciones 1 a 9 son el registro del 03-dic; la revisión al cierre del Sprint 4 está en la [sección 10](#10-revisión-al-cierre-del-sprint-4-09-dic).
 > **Insumos:** [EDT](edt.md), supuestos del [Acta de Constitución](Acta_de_Constitución_de_Proyecto.md), [seguimiento EVM](EVM_Blinky_seguimiento.md), informes de prueba del repositorio y tablero SCRUM de Jira.
 > **Equipo:** Karol Burbano (gerente del proyecto), Sebastián Castro, Verónica Mujica, Sofía Quenorán y Jeidy Murillo.
 
@@ -16,6 +16,7 @@
 7. [Reserva de contingencia](#7-reserva-de-contingencia)
 8. [Plan de respuesta](#8-plan-de-respuesta)
 9. [Seguimiento](#9-seguimiento)
+10. [Revisión al cierre del Sprint 4 (09-dic)](#10-revisión-al-cierre-del-sprint-4-09-dic)
 
 ---
 
@@ -113,7 +114,7 @@ Cada riesgo está escrito con la estructura **debido a** (causa verificable) →
 | R13 | Externo | EDT 1.10.1 · 1.10.2 | que `app/requirements.txt` declara las dependencias con `>=` (sin versión fija) y MediaPipe exige instalación manual en Windows | al instalar en el PC final se descargue una versión incompatible de MediaPipe, OpenCV o NumPy | que la app no arranque en el entorno final y ~4 h para fijar versiones y reinstalar. |
 | R14 | Personas | EDT 1.9.3 · Supuesto 5 | que las pruebas con usuarios dependen de voluntarios (incluido el cliente, guardia de seguridad con turnos) y SCRUM-44 pide al menos 3 usuarios | no se consigan los usuarios antes del 07-dic | un informe 1.9.3 incompleto, una exactitud sin evidencia suficiente y ~10 h para reprogramar sesiones. |
 | R15 | Técnico | EDT 1.5.1 · Supuesto 4 | que el nodo se conecta donde haya un puerto USB libre, no necesariamente junto al puesto, y el BH1750 puede recibir la luz de la pantalla | las lecturas de luz, temperatura o humedad no representen el puesto del usuario | recomendaciones ambientales equivocadas en la demo y ~2 h para reubicar y recalibrar. |
-| R16 | Proceso | EDT 1.8.1 · 1.10.2.2 | que cinco personas integran por pull requests a `main` (20 merges a la fecha) y el repositorio no tiene CI que ejecute las 177 pruebas automáticas | una integración rompa una funcionalidad que ya estaba lista | una regresión descubierta tarde y ~4 h para encontrarla y corregirla antes de la demo. |
+| R16 | Proceso | EDT 1.8.1 · 1.10.2.2 | que cinco personas integran por pull requests a `main` (20 merges a la fecha) y el repositorio no tiene CI que ejecute las pruebas automáticas (177 al 03-dic) | una integración rompa una funcionalidad que ya estaba lista | una regresión descubierta tarde y ~4 h para encontrarla y corregirla antes de la demo. |
 | R17 | Requisitos | EDT 1.8.2 | que herramientas de depuración como `tools/perf_vision.py --camera` y el overlay de la UI manejan cuadros de video completos | una herramienta o un cambio guarde imágenes del usuario en disco | violar la exclusión de alcance "almacenamiento de video", invalidar el informe de privacidad (1.8.2.1) y ~6 h de corrección y nueva verificación. |
 
 ### Ideas descartadas (no son riesgos)
@@ -279,7 +280,7 @@ La reserva de contingencia se calcula como la **suma de los costos esperados de 
 | ID | Estrategia | Responsable | Disparador observable |
 |---|---|---|---|
 | R13 | Aceptar | Jeidy Murillo | `pip install -r app/requirements.txt` falla, o la app no arranca en el PC final. Respuesta: fijar las versiones probadas (`pip freeze`) en el requirements. |
-| R16 | Aceptar | Jeidy Murillo | Las 177 pruebas automáticas no pasan después de un merge a `main`. Respuesta: revertir el merge y corregir en la rama. |
+| R16 | Aceptar | Jeidy Murillo | La suite de pruebas automáticas (`python -m unittest discover -s tests`) no pasa después de un merge a `main`. Respuesta: revertir el merge y corregir en la rama. |
 | R15 | Aceptar | Sebastián Castro | El BH1750 marca más de 300 lux con la luz del salón apagada (recibe la luz de la pantalla). Respuesta: reubicar el nodo junto al puesto. |
 | R17 | Aceptar | Jeidy Murillo | Aparecen archivos `.png`, `.jpg` o `.mp4` nuevos en el repositorio o en `tools/data/` después de una prueba. Respuesta: borrarlos, corregir la herramienta y repetir la verificación de privacidad (SCRUM-49). |
 
@@ -290,3 +291,31 @@ La reserva de contingencia se calcula como la **suma de los costos esperados de 
 - **Cuándo se revisa:** en la reunión diaria del equipo, cada responsable confirma si su disparador se activó. Al cierre de cada sprint se actualizan P, I y la severidad.
 - **Cuando se dispara un riesgo:** se ejecuta su plan de contingencia, se registra en Jira como tarea vinculada a la épica "Gestión del proyecto" (SCRUM-1) y se descuenta lo gastado de la reserva de contingencia.
 - **Riesgos del Acta original:** los 5 riesgos de la matriz del Acta siguen cubiertos. Falsos positivos o negativos → R01 y R02. Caída del broker → R03. Latencia en la integración → R11. Baja precisión del motor → R10. Fallas físicas de los sensores → R12. Este registro agrega 11 riesgos que el Acta no tenía, sobre todo de personas, requisitos y proceso.
+
+---
+
+## 10. Revisión al cierre del Sprint 4 (09-dic)
+
+Revisión con la evidencia del repositorio y del [EVM](EVM_Blinky_seguimiento.md) al 09-dic. Las severidades son las del 03-dic; la columna *Estado* dice qué pasó desde entonces.
+
+| ID | Riesgo | Severidad (03-dic) | Estado al 09-dic | Evidencia |
+|---|---|:---:|---|---|
+| R01 | Cámara de la demo con pocos fps | 20 🔴 | **Abierto, vigilar.** La cámara del equipo de pruebas falló durante SCRUM-48 y la medición de fps en los 5 portátiles no está documentada. | [SCRUM-48](Pruebas_Recuperacion_SCRUM-48.md), escenario 4 |
+| R02 | Exactitud con usuarios < 85 % | 15 🔴 | **Cerrado, al límite.** El disparador (global < 88 %) se activó: global 85,1 % y 3 sesiones < 85 %. El criterio de éxito 1 se cumple. | [Validación SCRUM-44](Validacion_Exactitud_Parpadeo_SCRUM-44.md) |
+| R03 | ESP32 sin conexión en la red de la demo | 16 🔴 | Abierto. Depende del ensayo en el salón del 09-dic. | — |
+| R04 | Baja disponibilidad en cierre de semestre | 16 🔴 | **Activo.** SCRUM-45 y 48 cerraron 1 y 2 días tarde; no hay tabla de disponibilidad publicada. | [EVM](EVM_Blinky_seguimiento.md), semana 4 |
+| R05 | Firmware en una sola persona | 8 🟡 | Abierto. No hay guía de reconfiguración del firmware en `firmware/esp32/`. | Repositorio |
+| R06 | Sprint 5 no cierra antes del 10-dic | 12 🟡 | Abierto. Se revisa al cierre del Sprint 5. | — |
+| R07 | Costo real subestimado | 8 🟡 | **Activo.** El AC del EVM sigue siendo una aproximación sin horas registradas. | [EVM](EVM_Blinky_seguimiento.md), Anexo A |
+| R08 | SCRUM-61/62 sin cambio formal | 9 🟡 | **Materializado.** Se integraron en los PR #23 (07-dic) y #27 (08-dic) sin cambio de alcance registrado. | Historial de `git` |
+| R09 | Alertas consideradas poco útiles | 9 🟡 | Abierto. No hay registro de la pregunta «¿desactivaría este aviso?» en las sesiones con usuarios. | — |
+| R10 | Coherencia del motor < 95 % | 10 🟡 | **Cerrado.** 20 de 20 casos pasan (100 %). | `app/tests/test_decision_cases.py` |
+| R11 | Alerta > 1 s en el equipo de la demo | 10 🟡 | Controlado. Los 20 casos del dashboard pasan con límite de 1 s; falta medirlo en el equipo de la demo. | `app/tests/test_dashboard_cases.py` |
+| R12 | Daño de un sensor sin repuesto | 8 🟡 | **Materializado y resuelto.** El BH1750 entregaba lecturas al azar por un bus I2C marginal; se corrigió en el firmware sin comprar repuesto. | PR #25, [SCRUM-48](Pruebas_Recuperacion_SCRUM-48.md) |
+| R13 | Dependencias incompatibles | 4 🟢 | Abierto. `app/requirements.txt` sigue con versiones `>=`. | Repositorio |
+| R14 | No se consiguen usuarios de prueba | 12 🟡 | **Cerrado.** Se hicieron las sesiones con 3 usuarios el 07-dic. | [Validación SCRUM-44](Validacion_Exactitud_Parpadeo_SCRUM-44.md) |
+| R15 | Lecturas ambientales no representativas | 2 🟢 | Abierto. | — |
+| R16 | Regresión al integrar en `main` | 4 🟢 | Controlado. La suite tiene 290 pruebas y los PR se integran con las pruebas en verde. | `app/tests/` |
+| R17 | Una herramienta guarda imágenes | 5 🟢 | **Cerrado.** 60 min con 0 imágenes o videos guardados. | [SCRUM-49](Pruebas_Privacidad_Rendimiento.md) |
+
+**Resumen:** 4 riesgos cerrados (R02, R10, R14, R17), 2 materializados (R08, R12), 2 activos (R04, R07) y 9 abiertos o controlados. No se usó la reserva de contingencia: la falla del sensor se resolvió sin comprar repuesto.

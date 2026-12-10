@@ -1,6 +1,7 @@
 # Seguimiento EVM semanal: Proyecto Blinky
 
-> **Fuente de datos:** tablero SCRUM de Jira (Sprints 1 a 5), exportado el **03-dic-2026**, y la sección Presupuesto del Acta de Constitución.
+> **Fuente de datos:** tablero SCRUM de Jira (Sprints 1 a 5), exportado el **03-dic-2026**, y la sección Presupuesto del Acta de Constitución. **Actualizado el 09-dic-2026** con las fechas en que la evidencia de cada tarea del Sprint 4 se integró a `main` (pull requests de GitHub).
+> **Semana 5 proyectada:** supone que el Sprint 5 (SCRUM-50 a 54) se termina y se acepta el **10-dic-2026**, como dice el sprint. Se confirma o se corrige al cierre.
 > **Unidad de medida:** pesos colombianos (COP) para PV, EV y AC.
 > **Período de reporte:** 1 semana = 1 sprint, con corte al cierre de cada sprint.
 
@@ -20,14 +21,14 @@
 
 ## Resumen ejecutivo
 
-| | Semana 1 | Semana 2 | Semana 3 | Semana 4 (parcial 03-dic) |
-|---|:---:|:---:|:---:|:---:|
-| **SPI** | 0,74 🔴 | 1,00 🟢 | 0,84 🔴 | 1,00 🟢 |
-| **CPI** | 1,00 🟢 | 1,00 🟢 | 0,84 🔴 | 0,86 🟡 |
-| **EAC** | $4.468.927 | $4.468.927 | $5.292.649 | $5.194.689 |
-| **% completado** | 20,8 % | 48,9 % | 63,7 % | 75,5 % |
+| | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 (proyectada) |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **SPI** | 0,74 🔴 | 1,00 🟢 | 0,84 🔴 | 0,97 🟢 | 1,00 🟢 |
+| **CPI** | 1,00 🟢 | 1,00 🟢 | 0,84 🔴 | 0,97 🟢 | 1,00 🟢 |
+| **EAC** | $4.468.927 | $4.468.927 | $5.292.649 | $4.630.667 | $4.468.927 |
+| **% completado** | 20,8 % | 48,9 % | 63,7 % | 84,7 % | 100 % |
 
-Al 03-dic el proyecto va al día en cronograma (SPI = 1,00). Se han ganado **$3.373.275** de un BAC de **$4.468.927** (75,5 %). Quedan el Sprint 4 (pruebas y validación, en curso) y el Sprint 5 (despliegue y cierre), que termina con la demostración en vivo del **10-dic-2026**.
+Al cierre del Sprint 4 (07-dic) se ganaron **$3.784.145** de un BAC de **$4.468.927** (84,7 %). Cuatro de las seis pruebas cerraron a tiempo; SCRUM-45 (latencia MQTT) y SCRUM-48 (recuperación ante fallos) se integraron el 08-dic y el 09-dic. Si el Sprint 5 se termina el **10-dic-2026**, el proyecto cierra con el 100 % del BAC ganado, SPI = CPI = 1,00 y sin usar la reserva de imprevistos.
 
 ---
 
@@ -58,7 +59,7 @@ Fuente: Acta de Constitución, sección Presupuesto.
 
 ### Entregables
 
-Cada entregable corresponde a una épica de Jira.
+Cada entregable corresponde a una épica de Jira. **Ojo:** la numeración E1–E9 de este documento no es la de las épicas E1–E6 de [Historias de Usuario](Historias_de_Usuario.md). En Jira, E1 a E9 son las épicas `SCRUM-1` a `SCRUM-9`. Equivalencias con las historias: E1 → `SCRUM-1` (gestión); E2 → épica E3 de las historias (nodo IoT); E3 → E1 (parpadeos); E4 → E2 (exposición); E5 → E4 (motor); E6 → E5 (dashboard); E7, E8 y E9 → E6 (privacidad, rendimiento, validación, despliegue y cierre).
 
 | Entregable | Descripción breve | SP | Sueldo (COP) | Componentes (COP) | BAC parcial (COP) | % del BAC |
 |---|---|---:|---:|---:|---:|---:|
@@ -116,10 +117,10 @@ El Sprint 1 incluye los componentes electrónicos ($268.927).
 | 1 | 17-nov-2026 | $1.250.449 | $1.250.449 | $930.884 | $930.884 | $930.884 | $930.884 |
 | 2 | 23-nov-2026 | $935.870 | $2.186.318 | $1.255.435 | $2.186.318 | $1.255.435 | $2.186.318 |
 | 3 | 30-nov-2026 | $1.186.957 | $3.373.275 | $661.957 | $2.848.275 | $1.186.957 | $3.373.275 |
-| 4 | 07-dic-2026 | $547.826 | $3.921.101 | *pendiente* | | | |
-| 5 | 10-dic-2026 | $547.826 | $4.468.927 | *pendiente* | | | |
+| 4 | 07-dic-2026 | $547.826 | $3.921.101 | $935.870 | $3.784.145 | $547.826 | $3.921.101 |
+| 5 | 10-dic-2026 | $547.826 | $4.468.927 | $684.782 | $4.468.927 | $547.826 | $4.468.927 |
 
-El PV de todo el proyecto se conoce desde el inicio. EV y AC se llenan al cerrar cada sprint.
+El PV de todo el proyecto se conoce desde el inicio. EV y AC se llenan al cerrar cada sprint. La semana 5 es una proyección: supone que SCRUM-50 a 54 se aceptan el 10-dic.
 
 ```mermaid
 ---
@@ -136,34 +137,34 @@ xychart-beta
     x-axis "Semana (sprint)" [0, 1, 2, 3, 4, 5]
     y-axis "Millones de COP" 0 --> 5
     line [0, 1.25, 2.19, 3.37, 3.92, 4.47]
-    line [0, 0.93, 2.19, 2.85]
-    line [0, 0.93, 2.19, 3.37]
+    line [0, 0.93, 2.19, 2.85, 3.78, 4.47]
+    line [0, 0.93, 2.19, 3.37, 3.92, 4.47]
 ```
 
-> En las semanas 0–2, EV y AC tienen los mismos valores, así que sus líneas se superponen.
-> Si el gráfico no se ve en tu plataforma de git, usa la imagen: `![Curva S](EVM_Blinky_curva_S.png)`.
+> En las semanas 0–2, EV y AC tienen los mismos valores, así que sus líneas se superponen. En la semana 5 (proyectada) las tres líneas llegan al BAC.
+> Si el gráfico no se ve en tu plataforma de git, los mismos valores están en la tabla de arriba.
 
 ---
 
 ## 7.3 Tabla de seguimiento semanal
 
-| Indicador | Fórmula | Semana 1 | Sem. | Semana 2 | Sem. | Semana 3 | Sem. | Semana 4 (parcial) | Sem. |
-|---|---|---:|:---:|---:|:---:|---:|:---:|---:|:---:|
-| Fecha de corte | cierre del sprint | 17-nov | | 23-nov | | 30-nov | | 03-dic | |
-| BAC | fijo | $4.468.927 | — | $4.468.927 | — | $4.468.927 | — | $4.468.927 | — |
-| % plan | PV / BAC | 28,0 % | — | 48,9 % | — | 75,5 % | — | 75,5 % | — |
-| PV | % plan × BAC | $1.250.449 | — | $2.186.318 | — | $3.373.275 | — | $3.373.275 | — |
-| % real | EV / BAC | 20,8 % | — | 48,9 % | — | 63,7 % | — | 75,5 % | — |
-| EV | % real completado × BAC | $930.884 | — | $2.186.318 | — | $2.848.275 | — | $3.373.275 | — |
-| AC | costo real hasta hoy | $930.884 | — | $2.186.318 | — | $3.373.275 | — | $3.921.101 | — |
-| SV | EV − PV | −$319.565 | 🔴 | $0 | 🟢 | −$525.000 | 🔴 | $0 | 🟢 |
-| CV | EV − AC | $0 | 🟢 | $0 | 🟢 | −$525.000 | 🔴 | −$547.826 | 🟡 |
-| SPI | EV / PV | 0,74 | 🔴 | 1,00 | 🟢 | 0,84 | 🔴 | 1,00 | 🟢 |
-| CPI | EV / AC | 1,00 | 🟢 | 1,00 | 🟢 | 0,84 | 🔴 | 0,86 | 🟡 |
-| EAC | BAC / CPI | $4.468.927 | — | $4.468.927 | — | $5.292.649 | — | $5.194.689 | — |
-| ETC | EAC − AC | $3.538.043 | — | $2.282.609 | — | $1.919.374 | — | $1.273.588 | — |
-| VAC | BAC − EAC | $0 | — | $0 | — | −$823.722 | — | −$725.762 | — |
-| TCPI | (BAC − EV) / (BAC − AC) | 1,00 | 🟢 | 1,00 | 🟢 | 1,48 | 🔴 | 2,00 | 🔴 |
+| Indicador | Fórmula | Semana 1 | Sem. | Semana 2 | Sem. | Semana 3 | Sem. | Semana 4 | Sem. | Semana 5 (proy.) | Sem. |
+|---|---|---:|:---:|---:|:---:|---:|:---:|---:|:---:|---:|:---:|
+| Fecha de corte | cierre del sprint | 17-nov | | 23-nov | | 30-nov | | 07-dic | | 10-dic | |
+| BAC | fijo | $4.468.927 | — | $4.468.927 | — | $4.468.927 | — | $4.468.927 | — | $4.468.927 | — |
+| % plan | PV / BAC | 28,0 % | — | 48,9 % | — | 75,5 % | — | 87,7 % | — | 100 % | — |
+| PV | % plan × BAC | $1.250.449 | — | $2.186.318 | — | $3.373.275 | — | $3.921.101 | — | $4.468.927 | — |
+| % real | EV / BAC | 20,8 % | — | 48,9 % | — | 63,7 % | — | 84,7 % | — | 100 % | — |
+| EV | % real completado × BAC | $930.884 | — | $2.186.318 | — | $2.848.275 | — | $3.784.145 | — | $4.468.927 | — |
+| AC | costo real hasta hoy | $930.884 | — | $2.186.318 | — | $3.373.275 | — | $3.921.101 | — | $4.468.927 | — |
+| SV | EV − PV | −$319.565 | 🔴 | $0 | 🟢 | −$525.000 | 🔴 | −$136.956 | 🟢 | $0 | 🟢 |
+| CV | EV − AC | $0 | 🟢 | $0 | 🟢 | −$525.000 | 🔴 | −$136.956 | 🟢 | $0 | 🟢 |
+| SPI | EV / PV | 0,74 | 🔴 | 1,00 | 🟢 | 0,84 | 🔴 | 0,97 | 🟢 | 1,00 | 🟢 |
+| CPI | EV / AC | 1,00 | 🟢 | 1,00 | 🟢 | 0,84 | 🔴 | 0,97 | 🟢 | 1,00 | 🟢 |
+| EAC | BAC / CPI | $4.468.927 | — | $4.468.927 | — | $5.292.649 | — | $4.630.667 | — | $4.468.927 | — |
+| ETC | EAC − AC | $3.538.043 | — | $2.282.609 | — | $1.919.374 | — | $709.566 | — | $0 | — |
+| VAC | BAC − EAC | $0 | — | $0 | — | −$823.722 | — | −$161.740 | — | $0 | — |
+| TCPI | (BAC − EV) / (BAC − AC) | 1,00 | 🟢 | 1,00 | 🟢 | 1,48 | 🔴 | 1,25 | 🔴 | — | — |
 
 **Criterios del semáforo**
 
@@ -172,7 +173,7 @@ xychart-beta
 | SPI, CPI (SV y CV se leen con ellos) | ≥ 0,95 | 0,85 – 0,94 | < 0,85 |
 | TCPI | ≤ 1 (alcanzable) | 1 – 1,2 (exigente) | > 1,2 (muy difícil) |
 
-La semana 4 es un corte parcial al 03-dic. Su PV no incluye el Sprint 4 porque ese sprint cierra el 07-dic.
+La semana 4 reemplaza el corte parcial del 03-dic (SPI 1,00; CPI 0,86) por el cierre del Sprint 4 al 07-dic. La semana 5 es una proyección con todo el Sprint 5 aceptado el 10-dic; el TCPI no aplica porque ya no queda trabajo ni presupuesto por gastar.
 
 ---
 
@@ -180,23 +181,25 @@ La semana 4 es un corte parcial al 03-dic. Su PV no incluye el Sprint 4 porque e
 
 PV y EV acumulados en COP (regla 0/100) en cada corte. Un entregable va al día cuando su EV es igual a su PV.
 
-| Entregable | BAC parcial | PV S1 | EV S1 | PV S2 | EV S2 | PV S3 | EV S3 | PV S4p | EV S4p |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| E1 | $547.826 | $502.174 | $182.609 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 |
-| E2 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 |
-| E3 | $479.348 | $0 | $0 | $365.217 | $365.217 | $479.348 | $365.217 | $479.348 | $479.348 |
-| E4 | $296.739 | $0 | $0 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 |
-| E5 | $273.913 | $0 | $0 | $228.261 | $228.261 | $273.913 | $273.913 | $273.913 | $273.913 |
-| E6 | $433.696 | $0 | $0 | $0 | $0 | $433.696 | $319.565 | $433.696 | $433.696 |
-| E7 | $593.478 | $0 | $0 | $0 | $0 | $593.478 | $296.739 | $593.478 | $593.478 |
-| E8 | $547.826 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
-| E9 | $547.826 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 |
-| **TOTAL** | **$4.468.927** | **$1.250.449** | **$930.884** | **$2.186.318** | **$2.186.318** | **$3.373.275** | **$2.848.275** | **$3.373.275** | **$3.373.275** |
+| Entregable | BAC parcial | PV S1 | EV S1 | PV S2 | EV S2 | PV S3 | EV S3 | PV S4 | EV S4 | PV S5 (proy.) | EV S5 (proy.) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E1 | $547.826 | $502.174 | $182.609 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 | $547.826 |
+| E2 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 | $748.275 |
+| E3 | $479.348 | $0 | $0 | $365.217 | $365.217 | $479.348 | $365.217 | $479.348 | $479.348 | $479.348 | $479.348 |
+| E4 | $296.739 | $0 | $0 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 | $296.739 |
+| E5 | $273.913 | $0 | $0 | $228.261 | $228.261 | $273.913 | $273.913 | $273.913 | $273.913 | $273.913 | $273.913 |
+| E6 | $433.696 | $0 | $0 | $0 | $0 | $433.696 | $319.565 | $433.696 | $433.696 | $433.696 | $433.696 |
+| E7 | $593.478 | $0 | $0 | $0 | $0 | $593.478 | $296.739 | $593.478 | $593.478 | $593.478 | $593.478 |
+| E8 | $547.826 | $0 | $0 | $0 | $0 | $0 | $0 | $547.826 | $410.870 | $547.826 | $547.826 |
+| E9 | $547.826 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $0 | $547.826 | $547.826 |
+| **TOTAL** | **$4.468.927** | **$1.250.449** | **$930.884** | **$2.186.318** | **$2.186.318** | **$3.373.275** | **$2.848.275** | **$3.921.101** | **$3.784.145** | **$4.468.927** | **$4.468.927** |
 
 **Lectura de la tabla**
 
 - En la semana 1, el único entregable atrasado es E1 ($182.609 de $502.174), por las tareas de gestión SCRUM-55 a 60.
 - En la semana 3 hay 3 entregables atrasados: E3 ($365.217 de $479.348), E6 ($319.565 de $433.696) y E7 ($296.739 de $593.478).
+- En la semana 4 el único entregable atrasado es E8 ($410.870 de $547.826), por SCRUM-45 y SCRUM-48, que se integraron el 08-dic y el 09-dic.
+- En la semana 5 (proyectada) todos los entregables quedan completos.
 
 ---
 
@@ -252,19 +255,27 @@ Tareas que causaron el atraso de la semana 3:
 | SCRUM-24 Optimizar el consumo de CPU y memoria de visión | E3 | 5 | $114.130 | 01-dic |
 | **Total** | | **23** | **$525.000** | |
 
-### Semana 4: Sprint 4 (corte parcial al 03-dic)
+### Semana 4: Sprint 4 (01–07 dic)
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Cuál es el SPI? | **1,00 🟢** ($3.373.275 / $3.373.275). El atraso del Sprint 3 ya se recuperó. Las tareas del Sprint 4 vencen el 07-dic. |
-| ¿Cuál es el CPI? ¿Estoy gastando bien? | **0,86 🟡** ($3.373.275 / $3.921.101). Las 6 pruebas del Sprint 4 ($547.826) están en curso. |
-| ¿Qué causó el atraso o el sobrecosto? | No hay atraso. El CPI ámbar viene de la aproximación del AC del sueldo: las pruebas en curso ya cuentan completas en AC pero todavía no en EV. |
-| ¿Cuál es el EAC? ¿Es aceptable? | **$5.194.689** (VAC = −$725.762; TCPI = 2,00). Vuelve al BAC en cuanto se acepten las pruebas; no hace falta negociar. |
-| ¿Qué acción voy a tomar? | Cerrar las 6 pruebas antes del 07-dic. SCRUM-61 y SCRUM-62 solo entran con cambio formal si no ponen en riesgo la demo del 10-dic; si no, pasan a mejoras posteriores. Registrar horas reales en Jira desde ahora. |
+| ¿Cuál es el SPI? | **0,97 🟢** ($3.784.145 / $3.921.101) |
+| ¿Cuál es el CPI? ¿Estoy gastando bien? | **0,97 🟢** ($3.784.145 / $3.921.101). Hay $136.956 de trabajo iniciado sin aceptar al corte. |
+| ¿Qué causó el atraso o el sobrecosto? | Cuatro de las seis pruebas cerraron a tiempo, el 07-dic: SCRUM-46 y SCRUM-47 (casos del motor y del dashboard, en revisión al 06-dic), SCRUM-49 (privacidad, CPU y memoria) y SCRUM-44 (exactitud de parpadeo). SCRUM-45 (latencia MQTT con el ESP32 real) se integró el 08-dic, después de corregir la lectura I2C de los sensores, y SCRUM-48 (recuperación ante fallos con el nodo real) el 09-dic. Con la regla 0/100 valen $0 al corte. Como en la semana 3, el CPI baja por los mismos $136.956: no es un sobrecosto real. Además se hicieron SCRUM-61 (selector de cámara, 07-dic) y SCRUM-62 (mensajes ambientales con dirección, 08-dic), que están fuera de la línea base. |
+| ¿Cuál es el EAC? ¿Es aceptable? | **$4.630.667** (VAC = −$161.740; TCPI = 1,25 🔴). Supera el presupuesto total aprobado ($4.518.927), pero solo por la aproximación del AC: las dos pruebas atrasadas ya cuentan en AC y todavía no en EV. Al aceptarlas (08 y 09-dic) el EAC vuelve al BAC, así que no hace falta negociar. |
+| ¿Qué acción voy a tomar? | Aceptar SCRUM-45 y SCRUM-48 el 08 y 09-dic y no abrir más trabajo fuera de la línea base antes de la demo. Registrar SCRUM-61 y SCRUM-62 como cambio de alcance aprobado (sin cambiar el BAC) o como mejora fuera del proyecto. |
 
-### Semana 5: Sprint 5 (08–10 dic)
+### Semana 5: Sprint 5 (08–10 dic), proyectada
 
-*Pendiente.* Se completa al cierre del Sprint 5 (10-dic-2026).
+*Proyección:* supone que SCRUM-50 a 54 (despliegue, manual de instalación y de usuario, informe final, demo y acta de cierre) se terminan y se aceptan el 10-dic, como dice el sprint. Se confirma o se corrige al cierre.
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Cuál es el SPI? | **1,00 🟢** ($4.468.927 / $4.468.927) |
+| ¿Cuál es el CPI? ¿Estoy gastando bien? | **1,00 🟢** ($4.468.927 / $4.468.927). Todo el trabajo iniciado queda aceptado. |
+| ¿Qué causó el atraso o el sobrecosto? | No hay atraso si el sprint cierra a tiempo. Las dos pruebas del Sprint 4 que se cerraron tarde (SCRUM-45 y SCRUM-48, $136.956) entran en el EV de esta semana. |
+| ¿Cuál es el EAC? ¿Es aceptable? | **$4.468.927** = BAC (VAC = $0). Aceptable; la reserva de imprevistos ($50.000) no se usa. |
+| ¿Qué acción voy a tomar? | Cerrar el proyecto: aprobar el acta de cierre, registrar lecciones aprendidas (crear las tareas de gestión al planificar el sprint, dividir tareas grandes y registrar horas reales en Jira) y actualizar esta proyección con las fechas reales de Jira. |
 
 ---
 
@@ -286,7 +297,7 @@ Tareas que causaron el atraso de la semana 3:
 
 ## Anexo B: Tareas de Jira
 
-Estado al 03-dic-2026. Valor = SP × $22.826.
+Estado al 09-dic-2026. Valor = SP × $22.826. Las fechas de SCRUM-45 y 48 son las fechas en que su evidencia se integró a `main` (GitHub). Las de SCRUM-44, 46, 47 y 49 se fijan en el cierre del sprint (07-dic) porque al 06-dic ninguna estaba *Finalizada* en Jira ([Seguimiento](Seguimiento_Retrospectivas.md), sección 6.1); las de SCRUM-50 a 54 son proyectadas (*10-dic, proy.*). Hay que confirmarlas con Jira.
 
 | Clave | Resumen | Entregable | Sprint | SP | Valor (COP) | Estado | Resuelta |
 |---|---|:---:|:---:|---:|---:|---|---|
@@ -324,17 +335,17 @@ Estado al 03-dic-2026. Valor = SP × $22.826.
 | SCRUM-41 | Almacenamiento SQLite en storage/ | E7 | 3 | 5 | $114.130 | Finalizada | 30-nov |
 | SCRUM-42 | main.py: arranque, configuración y modos de ejecución | E7 | 3 | 5 | $114.130 | Finalizada | 26-nov |
 | SCRUM-43 | Privacidad: procesar video solo en memoria | E7 | 3 | 3 | $68.478 | Finalizada | 27-nov |
-| SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | E8 | 4 | 5 | $114.130 | En curso | — |
-| SCRUM-45 | Validar latencia MQTT P95 < 2 s | E8 | 4 | 3 | $68.478 | En curso | — |
-| SCRUM-46 | 20 casos de prueba del motor de decisión | E8 | 4 | 5 | $114.130 | En curso | — |
-| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | E8 | 4 | 5 | $114.130 | En curso | — |
-| SCRUM-48 | Pruebas de recuperación ante fallos | E8 | 4 | 3 | $68.478 | En curso | — |
-| SCRUM-49 | Pruebas de privacidad, CPU y memoria | E8 | 4 | 3 | $68.478 | En curso | — |
-| SCRUM-50 | Despliegue del sistema en el equipo objetivo | E9 | 5 | 5 | $114.130 | Por hacer | — |
-| SCRUM-51 | Manual de instalación y de usuario | E9 | 5 | 5 | $114.130 | Por hacer | — |
-| SCRUM-52 | Informe final del proyecto | E9 | 5 | 8 | $182.609 | Por hacer | — |
-| SCRUM-53 | Preparar y ensayar la demostración en vivo (10 dic) | E9 | 5 | 3 | $68.478 | Por hacer | — |
-| SCRUM-54 | Acta de cierre y lecciones aprendidas | E9 | 5 | 3 | $68.478 | Por hacer | — |
+| SCRUM-44 | Validar exactitud de detección de parpadeo (≥ 85 %) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-45 | Validar latencia MQTT P95 < 2 s | E8 | 4 | 3 | $68.478 | Finalizada | 08-dic |
+| SCRUM-46 | 20 casos de prueba del motor de decisión | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-47 | 20 casos de prueba del dashboard (< 1 s) | E8 | 4 | 5 | $114.130 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-48 | Pruebas de recuperación ante fallos | E8 | 4 | 3 | $68.478 | Finalizada | 09-dic |
+| SCRUM-49 | Pruebas de privacidad, CPU y memoria | E8 | 4 | 3 | $68.478 | Finalizada | 07-dic (por confirmar) |
+| SCRUM-50 | Despliegue del sistema en el equipo objetivo | E9 | 5 | 5 | $114.130 | Finalizada (proy.) | 10-dic (proy.) |
+| SCRUM-51 | Manual de instalación y de usuario | E9 | 5 | 5 | $114.130 | Finalizada (proy.) | 10-dic (proy.) |
+| SCRUM-52 | Informe final del proyecto | E9 | 5 | 8 | $182.609 | Finalizada (proy.) | 10-dic (proy.) |
+| SCRUM-53 | Preparar y ensayar la demostración en vivo (10 dic) | E9 | 5 | 3 | $68.478 | Finalizada (proy.) | 10-dic (proy.) |
+| SCRUM-54 | Acta de cierre y lecciones aprendidas | E9 | 5 | 3 | $68.478 | Finalizada (proy.) | 10-dic (proy.) |
 | SCRUM-55 | Reporte de seguimiento | E1 | 1 | 3 | $68.478 | Finalizada | 18-nov |
 | SCRUM-56 | Cálculo de SPI y CPI | E1 | 1 | 3 | $68.478 | Finalizada | 18-nov |
 | SCRUM-57 | Cálculo de los avances (0/100) | E1 | 1 | 2 | $45.652 | Finalizada | 18-nov |
@@ -345,9 +356,11 @@ Estado al 03-dic-2026. Valor = SP × $22.826.
 
 Los valores por tarea están redondeados al peso; el total exacto es $4.200.000.
 
-**Fuera de la línea base** (sin estimar y sin sprint; requieren un cambio formal de alcance):
+**Fuera de la línea base** (sin estimar y sin sprint; no suman al PV ni al EV):
 
-| Clave | Resumen | Estado | Creada |
-|---|---|---|---|
-| SCRUM-61 | Agregar botón para seleccionar la cámara entre las disponibles | Por hacer | 03-dic |
-| SCRUM-62 | Mensajes de métricas ambientales fuera de rango: indicar si hay que subir o bajar | Por hacer | 03-dic |
+| Clave | Resumen | Estado | Creada | Integrada a `main` |
+|---|---|---|---|---|
+| SCRUM-61 | Agregar botón para seleccionar la cámara entre las disponibles | Hecha (PR #23) | 03-dic | 07-dic |
+| SCRUM-62 | Mensajes de métricas ambientales fuera de rango: indicar si hay que subir o bajar | Hecha (PR #27) | 03-dic | 08-dic |
+
+Se implementaron sin un cambio formal de alcance. Falta registrar ese cambio o dejarlas como mejoras fuera del proyecto.
