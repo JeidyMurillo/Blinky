@@ -93,7 +93,7 @@ class NotificationToast:
             self.window, fg_color=CARD, corner_radius=0, border_width=1, border_color=BORDER
         )
         card.pack(fill="both", expand=True)
-        ctk.CTkFrame(card, width=6, fg_color=accent, corner_radius=0).pack(side="left", fill="y")
+        ctk.CTkFrame(card, width=6, height=1, fg_color=accent, corner_radius=0).pack(side="left", fill="y")
 
         body = ctk.CTkFrame(card, fg_color="transparent")
         body.pack(side="left", fill="both", expand=True, padx=(14, 8), pady=12)
@@ -337,21 +337,38 @@ class DesktopAlerts:
         self.known_ids = {item.id for item in state.recommendations}
         self.toasts = []
         self.break_window = None
+        self._syncing = False
+        self._sync_again = False
+        self._creating_break = False
 
     def on_state(self, topic):
         if topic == "recommendations":
             self._sync_recommendations()
-        elif topic in ("tick", "break", "presence") and self.break_window is not None:
+        elif topic in ("tick", "break", "presence") and self.break_window is not None and not self._creating_break:
             self.break_window.refresh()
 
     def _sync_recommendations(self):
-        current = list(self.state.recommendations)
-        for recommendation in new_recommendations(self.known_ids, current):
-            if recommendation.id == BREAK_ID:
-                self.show_break_window()
-            else:
-                self.notify(recommendation)
-        self.known_ids = {item.id for item in current}
+        # Crear una ventana CTkToplevel ejecuta update() y puede volver a
+        # entrar aquí: se pospone para no duplicar notificaciones.
+        if self._syncing:
+            self._sync_again = True
+            return
+        self._syncing = True
+        try:
+            while True:
+                self._sync_again = False
+                current = list(self.state.recommendations)
+                fresh = new_recommendations(self.known_ids, current)
+                self.known_ids = {item.id for item in current}
+                for recommendation in fresh:
+                    if recommendation.id == BREAK_ID:
+                        self.show_break_window()
+                    else:
+                        self.notify(recommendation)
+                if not self._sync_again:
+                    break
+        finally:
+            self._syncing = False
 
     def notify(self, recommendation):
         while len(self.toasts) >= self.MAX_TOASTS:
@@ -363,13 +380,19 @@ class DesktopAlerts:
         self._layout_toasts()
 
     def show_break_window(self):
+        if self._creating_break:
+            return
         if self.break_window is not None:
             self.break_window.refresh()
             self.break_window.window.lift()
             return
-        self.break_window = BreakReminderWindow(
-            self.master, self.state, on_close=self._break_closed, on_open_app=self.on_open_app
-        )
+        self._creating_break = True
+        try:
+            self.break_window = BreakReminderWindow(
+                self.master, self.state, on_close=self._break_closed, on_open_app=self.on_open_app
+            )
+        finally:
+            self._creating_break = False
 
     def _toast_closed(self, toast):
         if toast in self.toasts:
