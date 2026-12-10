@@ -26,14 +26,17 @@ from fatiga_visual.ui.theme import (
 )
 from fatiga_visual.ui.views.main_view import MainView
 from fatiga_visual.ui.views.recommendations_view import RecommendationsView
+from fatiga_visual.ui.views.settings_view import SettingsView
 from fatiga_visual.ui.views.stats_view import StatsView
 from fatiga_visual.ui.widgets.camera_indicator import CameraIndicator
 from fatiga_visual.ui.widgets.desktop_alerts import DesktopAlerts
+from fatiga_visual.ui.widgets.session_summary import SessionSummaryWindow, should_show_summary
 
 TABS = (
     ("monitoring", "Monitoreo"),
     ("stats", "Estadisticas"),
     ("recommendations", "Recomendaciones"),
+    ("settings", "Ajustes"),
 )
 
 GWL_EXSTYLE = -20
@@ -74,6 +77,7 @@ class MainWindow(ctk.CTk):
         self._poll_job = None
         self._pending_borderless = False
         self._state_wakeup_bound = False
+        self._summary = None
 
         self.protocol("WM_DELETE_WINDOW", self._close)
         self.bind("<Map>", self._on_map)
@@ -167,6 +171,8 @@ class MainWindow(ctk.CTk):
             )
         if key == "stats":
             return StatsView(self._content, self.app_state, repository=self.repository)
+        if key == "settings":
+            return SettingsView(self._content, self.app_state)
         return RecommendationsView(self._content, self.app_state)
 
     def show(self, key):
@@ -457,7 +463,26 @@ class MainWindow(ctk.CTk):
         self.focus_force()
 
     def _close(self):
+        """Antes de cerrar muestra el resumen de la sesión (si duró ≥ 1 min)."""
+        if self._summary is not None:
+            return
+        try:
+            if should_show_summary(self.app_state):
+                if self._is_minimized():
+                    self.deiconify()
+                self._summary = SessionSummaryWindow(
+                    self,
+                    self.app_state,
+                    on_close_app=self.destroy,
+                    on_keep_working=self._summary_closed,
+                )
+                return
+        except Exception:
+            traceback.print_exc()
         self.destroy()
+
+    def _summary_closed(self):
+        self._summary = None
 
     def destroy(self):
         for attribute in ("_tick_job", "_poll_job"):
@@ -476,6 +501,10 @@ class MainWindow(ctk.CTk):
         if indicator is not None:
             indicator.close()
             self.camera_indicator = None
+        summary = getattr(self, "_summary", None)
+        if summary is not None:
+            summary.close()
+            self._summary = None
         for view in list(self._views.values()):
             try:
                 view.destroy()

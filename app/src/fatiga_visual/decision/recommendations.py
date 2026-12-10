@@ -76,7 +76,7 @@ def eye_hydration(session_minutes):
         id="eye-hydration",
         title="Hidrata tus ojos",
         message=(
-            f"Llevas {session_minutes:.0f} minutos de sesion. Toma agua y parpadea "
+            f"Llevas {session_minutes:.0f} minutos de sesión. Toma agua y parpadea "
             "despacio 10 veces para repartir la lagrima y evitar el ojo seco."
         ),
         severity="low",
@@ -89,8 +89,8 @@ def long_session_break(session_minutes):
         id="long-break",
         title="Toma un descanso largo",
         message=(
-            f"Llevas {session_minutes:.0f} minutos frente a la pantalla. Ademas de las "
-            "pausas de 20 s, levantate 10 a 15 minutos: camina y mira por la ventana."
+            f"Llevas {session_minutes:.0f} minutos frente a la pantalla. Además de las "
+            "pausas de 20 s, levántate 10 a 15 minutos: camina y mira por la ventana."
         ),
         severity="medium",
         created_at=datetime.now(),
@@ -99,9 +99,9 @@ def long_session_break(session_minutes):
 
 def lighting_out_of_range(lux, low=True):
     if low:
-        title = "Aumenta la iluminacion"
+        title = "Aumenta la iluminación"
         message = (
-            f"Hay {lux:.0f} lux en tu espacio. Enciende una lampara o abre una cortina "
+            f"Hay {lux:.0f} lux en tu espacio. Enciende una lámpara o abre una cortina "
             "para trabajar con luz suficiente y reducir el esfuerzo visual."
         )
     else:
@@ -123,14 +123,14 @@ def temperature_out_of_range(temperature, low=True):
     if low:
         title = "Sube la temperatura del espacio"
         message = (
-            f"La temperatura es de {temperature:.1f} C. Ajusta la calefaccion o abrigate "
+            f"La temperatura es de {temperature:.1f} °C. Ajusta la calefacción o abrígate "
             "para trabajar en un ambiente confortable."
         )
     else:
         title = "Baja la temperatura del espacio"
         message = (
-            f"La temperatura es de {temperature:.1f} C. Ventila la habitacion o baja "
-            "la calefaccion para evitar el aire calido."
+            f"La temperatura es de {temperature:.1f} °C. Ventila la habitación o baja "
+            "la calefacción para evitar el aire cálido."
         )
     return Recommendation(
         id="temperature-low" if low else "temperature-high",
@@ -143,16 +143,16 @@ def temperature_out_of_range(temperature, low=True):
 
 def humidity_out_of_range(humidity, low=True):
     if low:
-        title = "El aire esta muy seco"
+        title = "El aire está muy seco"
         message = (
             f"La humedad es de {humidity:.0f} %. Toma agua, ventila y aleja el flujo "
             "directo del aire acondicionado para no resecar tus ojos."
         )
     else:
-        title = "El aire esta muy humedo"
+        title = "El aire está muy húmedo"
         message = (
             f"La humedad es de {humidity:.0f} %. Ventila el espacio para mantener "
-            "un ambiente comodo."
+            "un ambiente cómodo."
         )
     return Recommendation(
         id="humidity-low" if low else "humidity-high",
@@ -166,13 +166,13 @@ def humidity_out_of_range(humidity, low=True):
 def combined_low_blink_bad_light(blink_rate, lux, low=True):
     """Recomendacion especifica cuando se combinan poco parpadeo y mala luz (HU-13)."""
     condition = "poca luz" if low else "exceso de luz"
-    fix = "Enciende una lampara" if low else "Cierra una cortina o baja el brillo"
+    fix = "Enciende una lámpara" if low else "Cierra una cortina o baja el brillo"
     return Recommendation(
         id="blink-light",
         title="Corrige la luz y descansa la vista",
         message=(
             f"Parpadeas {blink_rate:.0f} veces por minuto y hay {condition} ({lux:.0f} lux). "
-            f"{fix}, y mira un punto lejano durante 20 segundos."
+            f"{fix} y mira un punto lejano durante 20 segundos."
         ),
         severity="high",
         action="Ver recomendaciones",

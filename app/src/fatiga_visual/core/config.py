@@ -127,7 +127,8 @@ DEFAULTS = {
     "storage": {"enabled": True, "path": "", "retention_days": 90},
     "preferences": {"path": ""},
     # Alertas de escritorio: sonido al avisar y recordatorio de la pausa.
-    "alerts": {"sound": True, "remind_minutes": 5},
+    # snooze_minutes: "Posponer" en las tarjetas y notificaciones de alerta.
+    "alerts": {"sound": True, "remind_minutes": 5, "snooze_minutes": 10},
 }
 
 
@@ -152,6 +153,23 @@ class Settings:
                 return fallback
             node = node[part]
         return node
+
+    def apply_overrides(self, overrides):
+        """Mezcla valores elegidos por el usuario (Ajustes) sobre los del YAML.
+
+        `overrides` usa rutas con puntos: {"thresholds.continuous_minutes": 25}.
+        Se aplica en memoria; settings.yaml no se reescribe.
+        """
+        for dotted_key, value in (overrides or {}).items():
+            node = self._values
+            parts = str(dotted_key).split(".")
+            for part in parts[:-1]:
+                child = node.get(part)
+                if not isinstance(child, dict):
+                    child = {}
+                    node[part] = child
+                node = child
+            node[parts[-1]] = value
 
     def section(self, name):
         value = self._values.get(name, {})

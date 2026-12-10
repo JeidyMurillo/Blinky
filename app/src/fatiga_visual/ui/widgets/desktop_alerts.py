@@ -125,9 +125,20 @@ class NotificationToast:
     MARGIN = 18
     GAP = 12
 
-    def __init__(self, master, recommendation, on_open=None, on_closed=None, timeout_ms=12000):
+    def __init__(
+        self,
+        master,
+        recommendation,
+        on_open=None,
+        on_closed=None,
+        timeout_ms=12000,
+        on_snooze=None,
+        snooze_minutes=10,
+    ):
         self.on_open = on_open
         self.on_closed = on_closed
+        self.on_snooze = on_snooze
+        self.recommendation_id = recommendation.id
         self.window = _topmost_window(master)
         self._job = None
 
@@ -176,6 +187,21 @@ class NotificationToast:
         label(body, recommendation.message, 11, MUTED, wrap=self.WIDTH - 60).pack(
             anchor="w", pady=(3, 0)
         )
+        if on_snooze is not None:
+            ctk.CTkButton(
+                body,
+                text=f"Posponer {snooze_minutes} min",
+                command=self._snooze,
+                height=28,
+                width=130,
+                corner_radius=7,
+                fg_color="#ffffff",
+                hover_color="#f2f2f8",
+                border_width=1,
+                border_color=BORDER,
+                text_color="#5a4fd1",
+                font=fnt(10, True),
+            ).pack(anchor="w", pady=(8, 0))
         for widget in (body, card):
             widget.bind("<Button-1>", self._open)
 
@@ -196,6 +222,11 @@ class NotificationToast:
     def _open(self, _event=None):
         if self.on_open is not None:
             self.on_open()
+        self.close()
+
+    def _snooze(self):
+        if self.on_snooze is not None:
+            self.on_snooze(self.recommendation_id)
         self.close()
 
     def close(self):
@@ -402,14 +433,23 @@ class DesktopAlerts:
         self._creating_break = False
         self._remind_job = None
         self._last_incomplete = getattr(state, "last_incomplete_break", None)
-        settings = getattr(state, "settings", None)
-        get = getattr(settings, "get", None)
-        self.sound_enabled = bool(get("alerts.sound", True)) if get else True
+
+    # Se leen en cada uso: la pestaña Ajustes los cambia sin reiniciar.
+    def _setting(self, key, default):
+        get = getattr(getattr(self.state, "settings", None), "get", None)
+        return get(key, default) if get else default
+
+    @property
+    def sound_enabled(self):
+        return bool(self._setting("alerts.sound", True))
+
+    @property
+    def remind_ms(self):
         try:
-            remind = float(get("alerts.remind_minutes", 5)) if get else 5.0
+            remind = float(self._setting("alerts.remind_minutes", 5))
         except (TypeError, ValueError):
             remind = 5.0
-        self.remind_ms = max(0, int(remind * 60 * 1000))
+        return max(0, int(remind * 60 * 1000))
 
     def _play_sound(self, kind):
         if not self.sound_enabled:
@@ -422,6 +462,8 @@ class DesktopAlerts:
     def on_state(self, topic):
         if topic == "recommendations":
             self._sync_recommendations()
+        elif topic == "unsnoozed":
+            self._notify_unsnoozed()
         elif topic in ("tick", "break", "presence") and self.break_window is not None and not self._creating_break:
             self.break_window.refresh()
         if topic == "break":
@@ -456,6 +498,9 @@ class DesktopAlerts:
                 fresh = new_recommendations(self.known_ids, current)
                 self.known_ids = {item.id for item in current}
                 for recommendation in fresh:
+                    is_snoozed = getattr(self.state, "is_snoozed", None)
+                    if is_snoozed is not None and is_snoozed(recommendation.id):
+                        continue
                     # Un fallo en una alerta no debe impedir mostrar las demás.
                     try:
                         if recommendation.id == BREAK_ID:
@@ -469,11 +514,36 @@ class DesktopAlerts:
         finally:
             self._syncing = False
 
+    def _notify_unsnoozed(self):
+        """Una alerta pospuesta que sigue activa vuelve a notificarse."""
+        take = getattr(self.state, "take_unsnoozed", None)
+        if take is None:
+            return
+        for recommendation in take():
+            try:
+                if recommendation.id == BREAK_ID:
+                    self.show_break_window()
+                else:
+                    self.notify(recommendation)
+            except Exception:
+                traceback.print_exc()
+
+    def _snooze(self, recommendation_id):
+        snooze = getattr(self.state, "snooze_recommendation", None)
+        if snooze is not None:
+            snooze(recommendation_id)
+
     def notify(self, recommendation):
         while len(self.toasts) >= self.MAX_TOASTS:
             self.toasts[0].close()
+        can_snooze = hasattr(self.state, "snooze_recommendation")
         toast = NotificationToast(
-            self.master, recommendation, on_open=self.on_open_app, on_closed=self._toast_closed
+            self.master,
+            recommendation,
+            on_open=self.on_open_app,
+            on_closed=self._toast_closed,
+            on_snooze=self._snooze if can_snooze else None,
+            snooze_minutes=getattr(self.state, "snooze_minutes", 10),
         )
         self.toasts.append(toast)
         self._layout_toasts()

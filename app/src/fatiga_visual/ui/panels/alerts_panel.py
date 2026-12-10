@@ -144,6 +144,23 @@ class AlertsPanel(ctk.CTkFrame):
             # Clic en cualquier parte de la tarjeta (menos los botones) abre el detalle.
             bind_tree(card, "<Button-1>", open_detail)
             card.configure(cursor="hand2")
+        if hasattr(self.state, "snooze_recommendation"):
+            ctk.CTkButton(
+                buttons,
+                text=f"Posponer {self.state.snooze_minutes} min",
+                command=lambda: self.after(
+                    0, lambda: self.state.snooze_recommendation(recommendation_id)
+                ),
+                height=34,
+                width=150,
+                corner_radius=7,
+                fg_color="#ffffff",
+                hover_color="#f4f5f9",
+                border_width=1,
+                border_color="#e5e8ef",
+                text_color="#5a4fd1",
+                font=fnt(10, True),
+            ).pack(side="left", padx=(0, 8))
         ctk.CTkButton(
             buttons,
             text="Descartar",

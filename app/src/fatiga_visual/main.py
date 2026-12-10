@@ -28,6 +28,7 @@ if __package__ in (None, ""):
 from fatiga_visual.ambient.ambient_state import AmbientState
 from fatiga_visual.core.config import load_settings
 from fatiga_visual.core.events import EventBus
+from fatiga_visual.core.user_settings import apply_user_settings
 from fatiga_visual.runtime import RealPipeline, SimulatedPipeline
 from fatiga_visual.runtime.iot import start_mqtt as _start_mqtt
 from fatiga_visual.runtime.simulated import SCENARIOS
@@ -138,6 +139,8 @@ def _parse_args(argv=None):
 def main(argv=None):
     args = _parse_args(argv)
     settings = load_settings()
+    # Lo elegido en la pestaña Ajustes (blinky_prefs.json) manda sobre el YAML.
+    apply_user_settings(settings)
     forced_source = "simulated" if args.simulated else args.source
     source = _source(settings, forced_source=forced_source)
     if args.scenario and source != "simulated":

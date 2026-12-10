@@ -79,7 +79,7 @@ class RuleTests(unittest.TestCase):
         low = rules.ambient_temperature(blink(18), exposure(5), ambient(temperature=14), THRESHOLDS)
         self.assertEqual(high.id, "temperature-high")
         self.assertEqual(low.id, "temperature-low")
-        self.assertIn("29.0 C", high.message)
+        self.assertIn("29.0 °C", high.message)
 
     def test_temperature_in_range_ignored(self):
         self.assertIsNone(rules.ambient_temperature(blink(18), exposure(5), ambient(), THRESHOLDS))
@@ -116,7 +116,7 @@ class RuleTests(unittest.TestCase):
         result = rules.combined_blink_light(blink(8), exposure(5), ambient(lux=120), THRESHOLDS)
         self.assertEqual(result.id, "blink-light")
         self.assertEqual(result.severity, "high")
-        self.assertIn("lampara", result.message)
+        self.assertIn("lámpara", result.message)
         # Sin una de las dos condiciones, no se emite el aviso combinado.
         self.assertIsNone(rules.combined_blink_light(blink(18), exposure(5), ambient(lux=120), THRESHOLDS))
         self.assertIsNone(rules.combined_blink_light(blink(8), exposure(5), ambient(lux=500), THRESHOLDS))

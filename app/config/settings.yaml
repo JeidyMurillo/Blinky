@@ -135,3 +135,4 @@ preferences:
 alerts:
   sound: true               # suena un aviso al mostrar la pausa o una notificación
   remind_minutes: 5         # "Recordármelo luego" vuelve a mostrar la pausa tras estos minutos
+  snooze_minutes: 10        # "Posponer" oculta una alerta estos minutos y luego vuelve a avisar

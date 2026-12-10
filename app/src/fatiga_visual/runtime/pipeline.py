@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from fatiga_visual.core.preferences import camera_index
+from fatiga_visual.core.user_settings import CHANGED_TOPIC as SETTINGS_CHANGED_TOPIC
 from fatiga_visual.core.models import BlinkEvent, FaceOverlay, PresenceEvent, VisionStatus
 from fatiga_visual.decision.engine import DecisionEngine
 from fatiga_visual.exposure.breaks import BreakDetector
@@ -37,7 +38,7 @@ from fatiga_visual.exposure.presence import PresenceTracker
 from fatiga_visual.vision.blink_detector import BlinkDetector
 from fatiga_visual.vision.blink_metrics import BlinkMetricsAggregator
 from fatiga_visual.vision.budget import VisionBudget
-from fatiga_visual.vision.calibration import EarCalibration
+from fatiga_visual.vision.calibration import RECALIBRATE_TOPIC, EarCalibration
 from fatiga_visual.vision.camera import CameraStream
 from fatiga_visual.vision.ear import average_eye_aspect_ratio, eye_aspect_ratios
 from fatiga_visual.vision.face_landmarks import FaceLandmarkDetector, overlay_from_landmarks
@@ -158,6 +159,34 @@ class RuntimePipeline:
         self._calibration_started = False
         self._aggregator_started = False
         self._presence_event = None
+        # "Calibrar mis ojos" (pestaña Ajustes) y cambios de ajustes en vivo.
+        self._recalibrate = threading.Event()
+        if bus is not None:
+            bus.subscribe(RECALIBRATE_TOPIC, self.request_recalibration)
+            bus.subscribe(SETTINGS_CHANGED_TOPIC, self.apply_settings)
+
+    def request_recalibration(self, _payload=None):
+        """Pide recalibrar el umbral EAR; se hace en el hilo de visión."""
+        self._recalibrate.set()
+
+    def apply_settings(self, _payload=None):
+        """Aplica en vivo los ajustes que guardan objetos ya creados."""
+        try:
+            minutes = float(self.settings.get("thresholds.continuous_minutes"))
+            self.timer.break_after = max(1, int(minutes * 60))
+            self.break_detector.min_break_seconds = max(
+                0.0, float(self.settings.get("exposure.break_min_seconds", 20))
+            )
+        except (TypeError, ValueError):
+            pass
+
+    def _start_recalibration(self):
+        """Descarta la calibración actual: la siguiente cara visible recalibra."""
+        if self.calibration.ready:
+            self.calibration.fallback = self.calibration.threshold_value
+        self.calibration.reset()
+        self._calibration_started = False
+        self.auto_calibrate = True
 
     @staticmethod
     def _resolve_calibration_path(settings):
@@ -238,6 +267,9 @@ class RuntimePipeline:
 
         while not self._stop.is_set():
             now = time.monotonic()
+            if self._recalibrate.is_set():
+                self._recalibrate.clear()
+                self._start_recalibration()
             current_index = getattr(self.camera, "index", None)
             if current_index != camera_index:
                 camera_index = current_index
