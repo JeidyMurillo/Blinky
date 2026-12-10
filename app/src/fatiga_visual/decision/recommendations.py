@@ -61,8 +61,9 @@ def long_exposure(minutes):
         id="break-20",
         title="Aplica la regla 20-20-20",
         message=(
-            f"Llevas {minutes:.0f} minutos frente a la pantalla. Mira a 20 pies "
-            "(6 m) durante 20 segundos para relajar la vista."
+            f"Llevas {minutes:.0f} minutos frente a la pantalla. Haz una pausa: "
+            "aparta la vista, mira a 20 pies (6 m) durante 20 segundos y "
+            "parpadea despacio. Al volver, el contador se reinicia."
         ),
         severity="medium",
         action="Ver recomendaciones",

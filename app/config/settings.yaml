@@ -109,6 +109,10 @@ runtime:
     blink_rate: 18.0
     ambient_seconds: 5.0
     jitter: 2.0
+    # Pausa simulada: el aviso 20-20-20 sale primero; el usuario simulado se
+    # aleja estos segundos despues y vuelve tras la duracion indicada.
+    break_delay_seconds: 20
+    break_duration_seconds: 20
     # Centro de las lecturas ambientales simuladas. Cambialos para probar las
     # recomendaciones sin ESP32: lux 120 (baja) o 1400 (alta), temperatura 14 o
     # 30, humedad 20 (seca) o 75 (humeda).

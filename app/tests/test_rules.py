@@ -341,6 +341,32 @@ class EngineTests(unittest.TestCase):
         )
         self.assertEqual([item.id for item in again], ["break-20"])
 
+    def test_break_alert_stays_active_until_a_valid_break(self):
+        """La alerta 20-20-20 no se resuelve sola mientras la pausa siga pendiente."""
+        bus = EventBus()
+        emitted, resolved = [], []
+        bus.subscribe("decision.recommendation", lambda rec: emitted.append(rec.id))
+        bus.subscribe("decision.recommendation.resolved", lambda item: resolved.append(item.id))
+        engine = DecisionEngine(self.settings, bus)
+        start = datetime(2026, 1, 1, 8, 0, 0)
+
+        def exp(seconds, breaks=0):
+            return ExposureMetrics(
+                timestamp=start,
+                session_seconds=seconds,
+                continuous_seconds=seconds,
+                breaks_taken=breaks,
+            )
+
+        for step, seconds in enumerate((1199, 1200, 1201, 1202, 1260, 1500)):
+            engine.evaluate(None, exp(seconds), None, now=start + timedelta(seconds=step))
+        self.assertEqual(emitted, ["break-20"])
+        self.assertEqual(resolved, [])
+
+        engine.evaluate(None, exp(0, breaks=1), None, now=start + timedelta(seconds=10))
+        engine.evaluate(None, exp(1, breaks=1), None, now=start + timedelta(seconds=11))
+        self.assertEqual(resolved, ["break-20"])
+
     def test_ambient_recommendations_are_published(self):
         bus = EventBus()
         received = []

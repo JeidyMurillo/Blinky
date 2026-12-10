@@ -177,23 +177,57 @@ class PipelineBreakTests(unittest.TestCase):
 
 
 class SimulatedBreakTests(unittest.TestCase):
-    def test_publishes_break_when_continuous_goal_is_reached(self):
-        bus = EventBus()
-        events = []
-        bus.subscribe("exposure.break", events.append)
+    def _pipeline(self, bus):
         settings = Settings(
             {
                 "session": {"initial_continuous_seconds": 1200},
                 "thresholds": {"continuous_minutes": 20},
+                "runtime": {
+                    "simulated": {"break_delay_seconds": 20, "break_duration_seconds": 20}
+                },
             }
         )
-        pipeline = SimulatedPipeline(settings, bus, simulate_ambient=False)
+        return SimulatedPipeline(settings, bus, simulate_ambient=False)
+
+    def test_alert_fires_before_the_simulated_break(self):
+        """El aviso 20-20-20 sale antes de que la pausa simulada reinicie el contador."""
+        bus = EventBus()
+        events, alerts = [], []
+        bus.subscribe("exposure.break", events.append)
+        bus.subscribe("decision.recommendation", lambda rec: alerts.append(rec.id))
+        pipeline = self._pipeline(bus)
+
         pipeline._tick(0.0)
-        self.assertEqual(len(events), 1)
-        self.assertEqual(events[0].kind, "finished")
-        self.assertEqual(events[0].duration_seconds, 20.0)
+        self.assertIn("break-20", alerts)
+        self.assertEqual(events, [])
+        self.assertEqual(pipeline.timer.breaks_taken, 0)
+
+        pipeline._tick(10.0)
+        self.assertEqual(events, [])
+
+    def test_publishes_started_and_finished_break_after_the_alert(self):
+        bus = EventBus()
+        events = []
+        bus.subscribe("exposure.break", events.append)
+        pipeline = self._pipeline(bus)
+
+        pipeline._tick(0.0)
+        pipeline._tick(20.0)
+        self.assertEqual([event.kind for event in events], ["started"])
         self.assertEqual(pipeline.timer.continuous_seconds, 0)
         self.assertEqual(pipeline.timer.breaks_taken, 1)
+
+        # Durante la pausa el usuario simulado no está: el contador no avanza.
+        pipeline._tick(10.0)
+        self.assertEqual(pipeline.timer.continuous_seconds, 0)
+
+        pipeline._tick(10.0)
+        self.assertEqual([event.kind for event in events], ["started", "finished"])
+        self.assertEqual(events[1].duration_seconds, 20.0)
+        self.assertEqual(events[1].continuous_before_seconds, 1220)
+
+        pipeline._tick(5.0)
+        self.assertEqual(pipeline.timer.continuous_seconds, 5)
 
 
 class AppStateBreakTests(unittest.TestCase):
