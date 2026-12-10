@@ -118,10 +118,22 @@ class TwentyTwentyTwenty:
     no produce repetición mientras el usuario siga frente a la pantalla.
     """
 
+    RECOMMENDATION_ID = "break-20"
+
     def __init__(self):
         self._alerted = False
         self._breaks_taken = None
         self._continuous_seconds = 0.0
+
+    @property
+    def pending(self):
+        """True mientras el aviso ya se emitió y la pausa sigue sin hacerse.
+
+        El motor lo usa para no dar la alerta por resuelta: la regla solo
+        devuelve la recomendación una vez, pero la condición sigue vigente
+        hasta que el usuario haga una pausa válida.
+        """
+        return self._alerted
 
     def __call__(self, blink, exposure, ambient, thresholds):
         if exposure is None:

@@ -118,6 +118,8 @@ DEFAULTS = {
             "ambient_lux": 420.0,
             "ambient_temperature": 23.4,
             "ambient_humidity": 48.0,
+            "break_delay_seconds": 20.0,
+            "break_duration_seconds": 20.0,
         },
     },
     "storage": {"enabled": True, "path": "", "retention_days": 90},

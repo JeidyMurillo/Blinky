@@ -84,6 +84,12 @@ class DecisionEngine:
             results.append(recommendation)
             if self.bus is not None:
                 self.bus.publish("decision.recommendation", recommendation)
+        if self._twenty_twenty.pending:
+            # La regla 20-20-20 avisa una sola vez, pero la pausa sigue
+            # pendiente: la alerta no se resuelve hasta una pausa válida.
+            pending_id = self._twenty_twenty.RECOMMENDATION_ID
+            fired.add(pending_id)
+            self._misses[pending_id] = 0
         for recommendation_id in list(self._active):
             if recommendation_id in fired:
                 continue

@@ -4,6 +4,7 @@ Contenido:
 - Marco sin bordes de 1512x1000 centrado, arrastrable y con controles.
 - Pestanas Monitoreo / Estadisticas / Recomendaciones.
 - Tick de 1 segundo que avanza AppState y anima el parpadeo simulado.
+- Alertas de escritorio (notificaciones y ventana de pausa) aunque esté minimizada.
 """
 
 import ctypes
@@ -24,6 +25,7 @@ from fatiga_visual.ui.theme import (
 from fatiga_visual.ui.views.main_view import MainView
 from fatiga_visual.ui.views.recommendations_view import RecommendationsView
 from fatiga_visual.ui.views.stats_view import StatsView
+from fatiga_visual.ui.widgets.desktop_alerts import DesktopAlerts
 
 TABS = (
     ("monitoring", "Monitoreo"),
@@ -74,6 +76,7 @@ class MainWindow(ctk.CTk):
         self._content.pack(fill="both", expand=True)
 
         self.show("monitoring")
+        self.desktop_alerts = DesktopAlerts(self, state, on_open_app=self.bring_to_front)
         self._bind_state_wakeup()
         self._tick_job = self.after(1000, self._tick)
         self._poll_job = self.after(self.DASHBOARD_POLL_MS, self._poll_state)
@@ -210,6 +213,21 @@ class MainWindow(ctk.CTk):
         current = self._views.get(self._current)
         if current is not None:
             current.refresh(topic)
+        alerts = getattr(self, "desktop_alerts", None)
+        if alerts is not None:
+            try:
+                alerts.on_state(topic)
+            except Exception:
+                # Una notificación fallida no debe detener el panel.
+                pass
+
+    def bring_to_front(self):
+        """Muestra Blinky desde una notificación, aunque esté minimizada."""
+        if self.state() == "iconic":
+            self.deiconify()
+        self.show("recommendations")
+        self.lift()
+        self.focus_force()
 
     def _poll_state(self):
         self._poll_job = None
@@ -319,6 +337,10 @@ class MainWindow(ctk.CTk):
                 except Exception:
                     pass
                 setattr(self, attribute, None)
+        alerts = getattr(self, "desktop_alerts", None)
+        if alerts is not None:
+            alerts.close()
+            self.desktop_alerts = None
         for view in list(self._views.values()):
             try:
                 view.destroy()

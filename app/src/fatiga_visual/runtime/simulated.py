@@ -5,7 +5,8 @@ ESP32 no están disponibles. Publica exactamente los mismos temas del EventBus:
 
 - blink.metrics
 - exposure.metrics
-- exposure.break (pausa tomada al cumplirse el objetivo)
+- exposure.break (pausa simulada: se inicia un rato después del aviso 20-20-20
+  y termina tras `break_duration_seconds`, igual que en el pipeline real)
 - ambient.reading (opcional)
 - decision.recommendation
 
@@ -15,7 +16,7 @@ Nunca actualiza widgets directamente.
 import random
 import threading
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from fatiga_visual.core.models import (
     AmbientReading,
@@ -95,6 +96,18 @@ class SimulatedPipeline:
         )
         self._next_ambient = 0.0
         self._presence_published = False
+        # Pausa simulada: el aviso 20-20-20 se evalúa primero y el "usuario"
+        # se aleja `break_delay_seconds` después; vuelve tras la duración.
+        self.break_delay = max(
+            0.0, float(settings.get("runtime.simulated.break_delay_seconds", 20.0))
+        )
+        self.break_duration = max(
+            0.0, float(settings.get("runtime.simulated.break_duration_seconds", 20.0))
+        )
+        self._due_elapsed = None
+        self._break_elapsed = None
+        self._break_started_at = None
+        self._break_continuous_before = 0.0
         self._thread = None
         self._stop = threading.Event()
 
@@ -123,16 +136,15 @@ class SimulatedPipeline:
                 self._tick(elapsed)
 
     def _tick(self, elapsed):
-        self.timer.tick(elapsed)
+        in_break = self._break_elapsed is not None
+        # Durante la pausa simulada el usuario no está frente a la pantalla.
+        self.timer.tick(elapsed, present=not in_break)
         if not self._presence_published:
             self.exposure_bus.publish_presence(
                 PresenceEvent(timestamp=datetime.now(), present=True, confidence=1.0)
             )
             self._presence_published = True
-        if self.timer.break_due:
-            continuous_before = self.timer.continuous_seconds
-            self.timer.take_break()
-            self._publish_break(continuous_before)
+        self._advance_break(elapsed)
 
         self._maybe_publish_ambient()
 
@@ -180,16 +192,47 @@ class SimulatedPipeline:
             ambient = self._ambient
         self.engine.evaluate(blink, exposure, ambient)
 
-    def _publish_break(self, continuous_before):
-        """La fuente simulada no detecta rostro: publica la pausa automática."""
-        now = datetime.now()
+    def _advance_break(self, elapsed):
+        """Avanza la pausa simulada sin adelantarse al aviso 20-20-20.
+
+        El primer tick con la pausa debida no hace nada: el motor de reglas
+        evalúa esas métricas y emite el aviso. La pausa empieza después de
+        `break_delay` y termina tras `break_duration` (eventos started y
+        finished, como BreakDetector en el pipeline real).
+        """
+        elapsed = max(0.0, float(elapsed))
+        if self._break_elapsed is not None:
+            self._break_elapsed += elapsed
+            if self._break_elapsed >= self.break_duration:
+                self._publish_break("finished", self._break_elapsed)
+                self._break_elapsed = None
+                self._break_started_at = None
+            return
+        if not self.timer.break_due:
+            self._due_elapsed = None
+            return
+        if self._due_elapsed is None:
+            self._due_elapsed = 0.0
+            return
+        self._due_elapsed += elapsed
+        if self._due_elapsed < self.break_delay:
+            return
+        self._due_elapsed = None
+        self._break_continuous_before = self.timer.continuous_seconds
+        self._break_started_at = datetime.now()
+        self._break_elapsed = 0.0
+        self.timer.take_break()
+        self._publish_break("started")
+
+    def _publish_break(self, kind, duration_seconds=0.0):
+        """La fuente simulada no detecta rostro: publica la pausa simulada."""
         self.exposure_bus.publish_break(
             BreakEvent(
-                timestamp=now,
-                started_at=now - timedelta(seconds=20),
-                kind="finished",
-                duration_seconds=20.0,
-                continuous_before_seconds=continuous_before,
+                timestamp=datetime.now(),
+                started_at=self._break_started_at,
+                kind=kind,
+                duration_seconds=duration_seconds,
+                continuous_before_seconds=self._break_continuous_before,
             )
         )
 
