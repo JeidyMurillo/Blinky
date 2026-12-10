@@ -37,10 +37,14 @@ from fatiga_visual.ui.theme import (
     icon_image,
     label,
 )
+from fatiga_visual.core.models import Recommendation
 from fatiga_visual.ui.widgets.alert_sound import play_alert_sound
 
 BREAK_ID = "break-20"
 FATIGUE_IDS = {"blink-low", "eye-closure", "blink-light"}
+AMBIENT_GROUP_ID = "ambient-group"
+SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
+TOAST_TIMEOUT_MS = 12000
 AMBIENT_PREFIXES = {"light", "temperature", "humidity"}
 
 SEVERITY_COLORS = {
@@ -134,7 +138,12 @@ class NotificationToast:
         timeout_ms=12000,
         on_snooze=None,
         snooze_minutes=10,
+        action=None,
+        recommendation_ids=None,
     ):
+        """`action` = (texto, función) para el botón principal de la alerta."""
+        self.recommendation_ids = list(recommendation_ids or [recommendation.id])
+        self.kind = "ambient" if recommendation.id == AMBIENT_GROUP_ID or sound_for(recommendation) == "ambient" else ""
         self.on_open = on_open
         self.on_closed = on_closed
         self.on_snooze = on_snooze
@@ -187,9 +196,31 @@ class NotificationToast:
         label(body, recommendation.message, 11, MUTED, wrap=self.WIDTH - 60).pack(
             anchor="w", pady=(3, 0)
         )
+        buttons = ctk.CTkFrame(body, fg_color="transparent")
+        if action is not None or on_snooze is not None:
+            buttons.pack(anchor="w", pady=(8, 0))
+        if action is not None:
+            text, callback = action
+
+            def run_action():
+                self.close()
+                callback()
+
+            ctk.CTkButton(
+                buttons,
+                text=text,
+                command=run_action,
+                height=28,
+                width=150,
+                corner_radius=7,
+                fg_color=PURPLE,
+                hover_color=PURPLE_DARK,
+                text_color="#ffffff",
+                font=fnt(10, True),
+            ).pack(side="left", padx=(0, 8))
         if on_snooze is not None:
             ctk.CTkButton(
-                body,
+                buttons,
                 text=f"Posponer {snooze_minutes} min",
                 command=self._snooze,
                 height=28,
@@ -201,7 +232,7 @@ class NotificationToast:
                 border_color=BORDER,
                 text_color="#5a4fd1",
                 font=fnt(10, True),
-            ).pack(anchor="w", pady=(8, 0))
+            ).pack(side="left")
         for widget in (body, card):
             widget.bind("<Button-1>", self._open)
 
@@ -216,6 +247,9 @@ class NotificationToast:
         x = right - self.WIDTH - self.MARGIN
         y = bottom - self.height - self.MARGIN - offset
         self.window.geometry(f"{self.WIDTH}x{self.height}+{x}+{max(top, y)}")
+        # Aplicar la posición antes de mover la siguiente: si no, al apilar
+        # varias notificaciones Tk podía dejarlas todas en la misma esquina.
+        self.window.update_idletasks()
         self.window.deiconify()
         self.window.lift()
 
@@ -226,7 +260,8 @@ class NotificationToast:
 
     def _snooze(self):
         if self.on_snooze is not None:
-            self.on_snooze(self.recommendation_id)
+            for recommendation_id in self.recommendation_ids:
+                self.on_snooze(recommendation_id)
         self.close()
 
     def close(self):
@@ -299,7 +334,12 @@ class BreakReminderWindow:
         self.status_label = label(
             self.status, "", 11, "#9c6d21", True, bg="#fff5df", wrap=self.WIDTH - 100
         )
-        self.status_label.pack(fill="x", padx=14, pady=11)
+        self.status_label.pack(fill="x", padx=14, pady=(11, 11))
+        # Avance hacia los 20 s sin rostro (solo visible mientras te alejas).
+        self.away_bar = ctk.CTkProgressBar(
+            self.status, height=8, progress_color="#3c72b8", fg_color="#d6e6fa"
+        )
+        self.away_bar.set(0)
 
         buttons = ctk.CTkFrame(inner, fg_color="transparent")
         buttons.pack(fill="x", pady=(18, 0))
@@ -348,8 +388,20 @@ class BreakReminderWindow:
             return
         phase = break_phase(self.state)
         minutes = self.state.continuous_seconds // 60
+        phase_key = None
         incomplete = incomplete_break_text(self.state) if phase == PHASE_PENDING else None
-        if incomplete:
+        away_fn = getattr(self.state, "away_seconds", None)
+        away = away_fn() if (phase == PHASE_PENDING and away_fn is not None) else 0.0
+        needed = break_min_seconds(self.state)
+        if phase == PHASE_PENDING and away >= 1:
+            self.subtitle.configure(text="Pausa en curso. Sigue mirando a lo lejos.")
+            shown = min(int(away), needed)
+            text = f"Llevas {shown} de {needed} s lejos de la pantalla. No vuelvas todavía."
+            colors = ("#eaf3ff", "#3c72b8")
+            button = "Recordármelo luego"
+            phase_key = "away"
+            incomplete = None
+        elif incomplete:
             self.subtitle.configure(text=f"Llevas {minutes} minutos seguidos frente a la pantalla.")
             text = incomplete
             colors = ("#fdeceb", "#b0473a")
@@ -377,7 +429,7 @@ class BreakReminderWindow:
             )
             colors = (GREEN_SOFT, GREEN_TEXT)
             button = "Continuar trabajando"
-        if not incomplete:
+        if phase_key is None:
             phase_key = phase
         if phase_key != getattr(self, "_phase_key", None):
             self._phase_key = phase_key
@@ -392,6 +444,14 @@ class BreakReminderWindow:
                 # El usuario vuelve a la pantalla: que la ventana se vea.
                 self.window.lift()
         self.status_label.configure(text=text)
+        if phase_key == "away":
+            self.away_bar.set(min(1.0, away / max(1, needed)))
+            if not getattr(self, "_bar_shown", False):
+                self.away_bar.pack(fill="x", padx=14, pady=(0, 12))
+                self._bar_shown = True
+        elif getattr(self, "_bar_shown", False):
+            self.away_bar.pack_forget()
+            self._bar_shown = False
 
     def _primary(self):
         remind = self.phase == PHASE_PENDING and self.on_remind_later is not None
@@ -433,6 +493,7 @@ class DesktopAlerts:
         self._creating_break = False
         self._remind_job = None
         self._last_incomplete = getattr(state, "last_incomplete_break", None)
+        self._deferred = []
 
     # Se leen en cada uso: la pestaña Ajustes los cambia sin reiniciar.
     def _setting(self, key, default):
@@ -464,10 +525,11 @@ class DesktopAlerts:
             self._sync_recommendations()
         elif topic == "unsnoozed":
             self._notify_unsnoozed()
-        elif topic in ("tick", "break", "presence") and self.break_window is not None and not self._creating_break:
+        elif topic in ("tick", "break", "presence", "vision") and self.break_window is not None and not self._creating_break:
             self.break_window.refresh()
         if topic == "break":
             self._check_incomplete_break()
+            self._flush_deferred()
 
     def _check_incomplete_break(self):
         """Pausa interrumpida antes del mínimo: se avisa que aún no cuenta."""
@@ -533,10 +595,76 @@ class DesktopAlerts:
         if snooze is not None:
             snooze(recommendation_id)
 
+    def _action_for(self, recommendation):
+        """Botón principal de la notificación según el tipo de alerta."""
+        settings = getattr(self.state, "settings", None)
+        if recommendation.id == AMBIENT_GROUP_ID:
+            if self.on_open_app is None:
+                return None
+            return ("Ver ajustes", self.on_open_app)
+        kind = sound_for(recommendation)
+        if kind == "fatigue":
+            def start_pause():
+                from fatiga_visual.ui.widgets.guided_pause import start_guided_pause
+
+                start_guided_pause(self.master, break_min_seconds(self.state), sound=self.sound_enabled, state=self.state)
+
+            return ("Iniciar pausa de 20 s", start_pause)
+
+        from fatiga_visual.decision.details import recommendation_detail
+
+        if recommendation_detail(recommendation.id, settings) is None:
+            return None
+
+        def open_detail():
+            from fatiga_visual.ui.widgets.recommendation_detail import show_recommendation_detail
+
+            show_recommendation_detail(self.master, recommendation.id, settings)
+
+        return ("Ver cómo corregirlo" if kind == "ambient" else "Ver detalle", open_detail)
+
+    def _group_ambient(self, recommendation):
+        """Varias alertas de entorno a la vez se muestran en una sola notificación."""
+        open_ambient = [toast for toast in self.toasts if toast.kind == "ambient" and toast.window is not None]
+        if not open_ambient:
+            return recommendation, [recommendation.id]
+        active = {item.id: item for item in self.state.recommendations}
+        ids = []
+        for toast in open_ambient:
+            ids.extend(rec_id for rec_id in toast.recommendation_ids if rec_id in active)
+            toast.on_closed = None
+            toast.close()
+            if toast in self.toasts:
+                self.toasts.remove(toast)
+        ids = [rec_id for rec_id in dict.fromkeys(ids) if rec_id != recommendation.id] + [recommendation.id]
+        items = [active.get(rec_id, recommendation if rec_id == recommendation.id else None) for rec_id in ids]
+        items = [item for item in items if item is not None]
+        if len(items) < 2:
+            return recommendation, [recommendation.id]
+        severity = min((item.severity for item in items), key=lambda value: SEVERITY_ORDER.get(value, 3))
+        grouped = Recommendation(
+            id=AMBIENT_GROUP_ID,
+            title=f"Ajusta tu entorno ({len(items)} avisos)",
+            message="\n".join(f"• {item.title}" for item in items),
+            severity=severity,
+        )
+        return grouped, ids
+
     def notify(self, recommendation):
+        # Durante una pausa el usuario no está: los avisos que no son de
+        # fatiga esperan a que vuelva, para no acumular ventanas.
+        if getattr(self.state, "break_active", False) and sound_for(recommendation) != "fatigue":
+            if all(item.id != recommendation.id for item in self._deferred):
+                self._deferred.append(recommendation)
+            return
+        ids = [recommendation.id]
+        if sound_for(recommendation) == "ambient":
+            recommendation, ids = self._group_ambient(recommendation)
         while len(self.toasts) >= self.MAX_TOASTS:
             self.toasts[0].close()
         can_snooze = hasattr(self.state, "snooze_recommendation")
+        # Las alertas de fatiga (prioridad alta) se quedan hasta que el usuario las atienda.
+        timeout = 0 if recommendation.severity == "high" else TOAST_TIMEOUT_MS
         toast = NotificationToast(
             self.master,
             recommendation,
@@ -544,10 +672,29 @@ class DesktopAlerts:
             on_closed=self._toast_closed,
             on_snooze=self._snooze if can_snooze else None,
             snooze_minutes=getattr(self.state, "snooze_minutes", 10),
+            action=self._action_for(recommendation),
+            recommendation_ids=ids,
+            timeout_ms=timeout,
         )
         self.toasts.append(toast)
         self._layout_toasts()
-        self._play_sound(sound_for(recommendation))
+        self._play_sound("ambient" if recommendation.id == AMBIENT_GROUP_ID else sound_for(recommendation))
+
+    def _flush_deferred(self):
+        """Al volver de la pausa se muestran los avisos que siguen activos."""
+        if getattr(self.state, "break_active", False) or not self._deferred:
+            return
+        pending, self._deferred = self._deferred, []
+        active = {item.id: item for item in self.state.recommendations}
+        is_snoozed = getattr(self.state, "is_snoozed", lambda _id: False)
+        for recommendation in pending:
+            current = active.get(recommendation.id)
+            if current is None or is_snoozed(current.id):
+                continue
+            try:
+                self.notify(current)
+            except Exception:
+                traceback.print_exc()
 
     def show_break_window(self):
         self._cancel_remind()
