@@ -1,0 +1,12 @@
+# SCRUM-45 / Criterio de éxito 2 del Acta: prueba continua de 10 minutos
+# Fecha: 2026-12-09, 22:30-22:40 (hora de Colombia), PC de la demo (Windows 11), ESP32 real
+# Comando: python tools\mqtt_latency_test.py --echo --count 600 --interval 1 --timeout 10
+# Latencia: ida y vuelta PC -> broker -> ESP32 -> broker -> PC (cota superior de ESP32 -> PC)
+
+tópico:   fatiga/test/ping -> fatiga/test/pong
+mensajes: 600/600 (perdidos: 0)
+media:    30.37 ms
+mediana:  19.83 ms
+p95:      84.75 ms
+mínima:   7.66 ms
+máxima:   342.20 ms
