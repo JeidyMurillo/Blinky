@@ -49,6 +49,7 @@ class AppState:
         self.last_blink_kind = None
         self.break_history = []
         self.active_break = None
+        self.last_incomplete_break = None
         self.last_break_at = None
         self.presence_state = None
         self.running = True
@@ -401,7 +402,14 @@ class AppState:
     def update_break_event(self, event):
         if event is None:
             return
-        if getattr(event, "kind", "finished") == "started":
+        kind = getattr(event, "kind", "finished")
+        if kind == "incomplete":
+            # Volvió antes del mínimo: no es una pausa; la UI lo avisa.
+            self.last_incomplete_break = event
+            self.emit("break")
+            return
+        self.last_incomplete_break = None
+        if kind == "started":
             self.active_break = event
         else:
             self.active_break = None

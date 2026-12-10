@@ -7,10 +7,16 @@ Qué va aquí:
   instrucciones de la pausa y que indica cuándo se puede seguir trabajando.
 - DesktopAlerts: decide qué mostrar a partir de AppState; no calcula reglas.
 
+Cada alerta nueva suena (ver alert_sound.py; `alerts.sound` en settings.yaml).
+"Recordármelo luego" cierra la ventana de pausa y la vuelve a mostrar tras
+`alerts.remind_minutes` si la pausa sigue pendiente.
+
 Las ventanas son "siempre encima" y no dependen de la principal: siguen
 apareciendo con Blinky minimizada. Las funciones puras (`new_recommendations`
 y `break_phase`) concentran la lógica para poder probarla sin Tk.
 """
+
+import traceback
 
 import customtkinter as ctk
 
@@ -31,8 +37,11 @@ from fatiga_visual.ui.theme import (
     icon_image,
     label,
 )
+from fatiga_visual.ui.widgets.alert_sound import play_alert_sound
 
 BREAK_ID = "break-20"
+FATIGUE_IDS = {"blink-low", "eye-closure", "blink-light"}
+AMBIENT_PREFIXES = {"light", "temperature", "humidity"}
 
 SEVERITY_COLORS = {
     "high": ("#d9604a", "#fdeceb"),
@@ -64,6 +73,40 @@ def break_phase(state):
     if state.continuous_seconds < state.break_after_seconds:
         return PHASE_DONE
     return PHASE_PENDING
+
+
+def break_min_seconds(state):
+    settings = getattr(state, "settings", None)
+    get = getattr(settings, "get", None)
+    try:
+        return int(float(get("exposure.break_min_seconds", 20))) if get else 20
+    except (TypeError, ValueError):
+        return 20
+
+
+def incomplete_break_text(state):
+    """Mensaje cuando el usuario volvió antes de cumplir la pausa mínima."""
+    event = getattr(state, "last_incomplete_break", None)
+    if event is None:
+        return None
+    away = int(round(float(getattr(event, "duration_seconds", 0) or 0)))
+    needed = break_min_seconds(state)
+    return (
+        f"Aún no completas la pausa: estuviste {away} s lejos de la pantalla y se "
+        f"necesitan al menos {needed} s. Vuelve a apartar la vista y mira a lo lejos."
+    )
+
+
+def sound_for(recommendation):
+    """Tono según el tipo de alerta: fatiga (urgente), ambiente o general."""
+    rec_id = getattr(recommendation, "id", "") or ""
+    if rec_id == BREAK_ID:
+        return "break"
+    if rec_id in FATIGUE_IDS:
+        return "fatigue"
+    if rec_id.split("-")[0] in AMBIENT_PREFIXES:
+        return "ambient"
+    return "notification"
 
 
 def _topmost_window(master):
@@ -174,10 +217,11 @@ class BreakReminderWindow:
 
     WIDTH = 620
 
-    def __init__(self, master, state, on_close=None, on_open_app=None):
+    def __init__(self, master, state, on_close=None, on_open_app=None, on_remind_later=None):
         self.state = state
         self.on_close = on_close
         self.on_open_app = on_open_app
+        self.on_remind_later = on_remind_later
         self.window = _topmost_window(master)
         self.phase = None
 
@@ -273,9 +317,19 @@ class BreakReminderWindow:
             return
         phase = break_phase(self.state)
         minutes = self.state.continuous_seconds // 60
-        if phase == PHASE_PENDING:
+        incomplete = incomplete_break_text(self.state) if phase == PHASE_PENDING else None
+        if incomplete:
             self.subtitle.configure(text=f"Llevas {minutes} minutos seguidos frente a la pantalla.")
-            text = "Esperando tu pausa: aléjate de la cámara y Blinky la registrará automáticamente."
+            text = incomplete
+            colors = ("#fdeceb", "#b0473a")
+            button = "Recordármelo luego"
+            phase_key = "incomplete"
+        elif phase == PHASE_PENDING:
+            self.subtitle.configure(text=f"Llevas {minutes} minutos seguidos frente a la pantalla.")
+            text = (
+                "Esperando tu pausa: aléjate de la cámara al menos "
+                f"{break_min_seconds(self.state)} s y Blinky la registrará automáticamente."
+            )
             colors = ("#fff5df", "#9c6d21")
             button = "Recordármelo luego"
         elif phase == PHASE_ACTIVE:
@@ -292,7 +346,10 @@ class BreakReminderWindow:
             )
             colors = (GREEN_SOFT, GREEN_TEXT)
             button = "Continuar trabajando"
-        if phase != self.phase:
+        if not incomplete:
+            phase_key = phase
+        if phase_key != getattr(self, "_phase_key", None):
+            self._phase_key = phase_key
             self.phase = phase
             self.status.configure(fg_color=colors[0])
             self.status_label.configure(bg=colors[0], fg=colors[1])
@@ -306,7 +363,10 @@ class BreakReminderWindow:
         self.status_label.configure(text=text)
 
     def _primary(self):
+        remind = self.phase == PHASE_PENDING and self.on_remind_later is not None
         self.close()
+        if remind:
+            self.on_remind_later()
 
     def _open_app(self):
         if self.on_open_app is not None:
@@ -340,12 +400,47 @@ class DesktopAlerts:
         self._syncing = False
         self._sync_again = False
         self._creating_break = False
+        self._remind_job = None
+        self._last_incomplete = getattr(state, "last_incomplete_break", None)
+        settings = getattr(state, "settings", None)
+        get = getattr(settings, "get", None)
+        self.sound_enabled = bool(get("alerts.sound", True)) if get else True
+        try:
+            remind = float(get("alerts.remind_minutes", 5)) if get else 5.0
+        except (TypeError, ValueError):
+            remind = 5.0
+        self.remind_ms = max(0, int(remind * 60 * 1000))
+
+    def _play_sound(self, kind):
+        if not self.sound_enabled:
+            return
+        try:
+            play_alert_sound(kind, widget=self.master)
+        except Exception:
+            traceback.print_exc()
 
     def on_state(self, topic):
         if topic == "recommendations":
             self._sync_recommendations()
         elif topic in ("tick", "break", "presence") and self.break_window is not None and not self._creating_break:
             self.break_window.refresh()
+        if topic == "break":
+            self._check_incomplete_break()
+
+    def _check_incomplete_break(self):
+        """Pausa interrumpida antes del mínimo: se avisa que aún no cuenta."""
+        event = getattr(self.state, "last_incomplete_break", None)
+        if event is None or event is self._last_incomplete:
+            return
+        self._last_incomplete = event
+        pending = any(item.id == BREAK_ID for item in self.state.recommendations)
+        if not pending or break_phase(self.state) != PHASE_PENDING:
+            return
+        if self.break_window is None:
+            self.show_break_window()
+        else:
+            self.break_window.window.lift()
+            self._play_sound("notification")
 
     def _sync_recommendations(self):
         # Crear una ventana CTkToplevel ejecuta update() y puede volver a
@@ -361,10 +456,14 @@ class DesktopAlerts:
                 fresh = new_recommendations(self.known_ids, current)
                 self.known_ids = {item.id for item in current}
                 for recommendation in fresh:
-                    if recommendation.id == BREAK_ID:
-                        self.show_break_window()
-                    else:
-                        self.notify(recommendation)
+                    # Un fallo en una alerta no debe impedir mostrar las demás.
+                    try:
+                        if recommendation.id == BREAK_ID:
+                            self.show_break_window()
+                        else:
+                            self.notify(recommendation)
+                    except Exception:
+                        traceback.print_exc()
                 if not self._sync_again:
                     break
         finally:
@@ -378,8 +477,10 @@ class DesktopAlerts:
         )
         self.toasts.append(toast)
         self._layout_toasts()
+        self._play_sound(sound_for(recommendation))
 
     def show_break_window(self):
+        self._cancel_remind()
         if self._creating_break:
             return
         if self.break_window is not None:
@@ -389,10 +490,38 @@ class DesktopAlerts:
         self._creating_break = True
         try:
             self.break_window = BreakReminderWindow(
-                self.master, self.state, on_close=self._break_closed, on_open_app=self.on_open_app
+                self.master,
+                self.state,
+                on_close=self._break_closed,
+                on_open_app=self.on_open_app,
+                on_remind_later=self._remind_later,
             )
         finally:
             self._creating_break = False
+        self._play_sound("break")
+
+    def _remind_later(self):
+        """"Recordármelo luego": vuelve a avisar si la pausa sigue pendiente."""
+        self._cancel_remind()
+        if not self.remind_ms:
+            return
+        try:
+            self._remind_job = self.master.after(self.remind_ms, self._remind_now)
+        except Exception:
+            self._remind_job = None
+
+    def _remind_now(self):
+        self._remind_job = None
+        if self.break_window is None and break_phase(self.state) == PHASE_PENDING:
+            self.show_break_window()
+
+    def _cancel_remind(self):
+        if self._remind_job is not None:
+            try:
+                self.master.after_cancel(self._remind_job)
+            except Exception:
+                pass
+            self._remind_job = None
 
     def _toast_closed(self, toast):
         if toast in self.toasts:
@@ -411,6 +540,7 @@ class DesktopAlerts:
             offset += toast.height + NotificationToast.GAP
 
     def close(self):
+        self._cancel_remind()
         for toast in list(self.toasts):
             toast.close()
         if self.break_window is not None:

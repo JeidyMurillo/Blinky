@@ -61,7 +61,7 @@ DEFAULTS = {
         "model_path": "",
         "allow_model_download": True,
     },
-    "exposure": {"absent_after_seconds": 10, "break_min_seconds": 10},
+    "exposure": {"absent_after_seconds": 10, "break_min_seconds": 20, "break_incomplete_seconds": 3},
     "bus": {
         "topics": {
             "exposure_metrics": "exposure.metrics",
@@ -81,6 +81,8 @@ DEFAULTS = {
         "perclos_min_observation_seconds": 60,
         "long_closures_per_minute": 3,
         "continuous_minutes": 20,
+        "hydration_minutes": 60,
+        "long_break_minutes": 120,
         "cooldown_seconds": 300,
         "lux_min": 300,
         "lux_max": 1000,
@@ -124,6 +126,8 @@ DEFAULTS = {
     },
     "storage": {"enabled": True, "path": "", "retention_days": 90},
     "preferences": {"path": ""},
+    # Alertas de escritorio: sonido al avisar y recordatorio de la pausa.
+    "alerts": {"sound": True, "remind_minutes": 5},
 }
 
 

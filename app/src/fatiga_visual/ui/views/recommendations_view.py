@@ -8,6 +8,7 @@ Qué va aquí:
 
 import customtkinter as ctk
 
+from fatiga_visual.decision.details import EYE_TIPS
 from fatiga_visual.ui.panels.alerts_panel import AlertsPanel
 from fatiga_visual.ui.panels.ambient_panel import AmbientPanel
 from fatiga_visual.ui.theme import (
@@ -20,11 +21,13 @@ from fatiga_visual.ui.theme import (
     PURPLE_SOFT,
     TEXT,
     TEXT_STRONG,
+    bind_tree,
     card_frame,
     fnt,
     icon_image,
     label,
 )
+from fatiga_visual.ui.widgets.recommendation_detail import show_recommendation_detail
 
 class RecommendationsView(ctk.CTkFrame):
     def __init__(self, master, state):
@@ -88,7 +91,18 @@ class RecommendationsView(ctk.CTkFrame):
         titles.pack(side="left")
         label(titles, "Rutina 20-20-20", 15, TEXT_STRONG, True).pack(anchor="w")
         label(titles, "Alivio rapido para tus ojos", 11, MUTED_SOFT).pack(anchor="w", pady=(3, 0))
-        ctk.CTkLabel(top, text="", image=icon_image("clock", 20, "#858d9c", 1.7)).pack(side="right", anchor="n")
+        ctk.CTkButton(
+            top,
+            text="Ver detalle",
+            command=lambda: self._show_detail("break-20"),
+            height=28,
+            width=96,
+            corner_radius=7,
+            fg_color=PURPLE_SOFT,
+            hover_color="#e4e0ff",
+            text_color="#5a4fd1",
+            font=fnt(10, True),
+        ).pack(side="right", anchor="n")
 
         steps = ctk.CTkFrame(routine, fg_color="transparent")
         steps.pack(fill="x", padx=17, pady=(13, 17))
@@ -119,22 +133,30 @@ class RecommendationsView(ctk.CTkFrame):
         self.ambient_panel = AmbientPanel(side)
         self.ambient_panel.pack(fill="x", pady=(14, 0))
 
-        streak = ctk.CTkFrame(side, fg_color="#6b5de0", corner_radius=12, height=74)
-        streak.pack(fill="x", pady=(14, 0))
-        streak.pack_propagate(False)
-        inner = ctk.CTkFrame(streak, fg_color="transparent")
-        inner.pack(fill="both", expand=True, padx=16, pady=12)
-        tile = ctk.CTkFrame(inner, width=36, height=36, fg_color="#7c6de8", corner_radius=9)
-        tile.pack(side="left", padx=(0, 12))
-        tile.pack_propagate(False)
-        ctk.CTkLabel(tile, text="", image=icon_image("check", 18, "#ffffff", 1.9), fg_color="#7c6de8").place(
-            relx=0.5, rely=0.5, anchor="center"
-        )
-        copy = ctk.CTkFrame(inner, fg_color="transparent")
-        copy.pack(side="left")
-        label(copy, "Racha de cuidado", 12, "#ffffff", True, bg="#6b5de0").pack(anchor="w")
-        label(copy, "4 dias cumpliendo tus pausas", 10, "#d7d2f7", bg="#6b5de0").pack(anchor="w", pady=(3, 0))
+        # Consejos generales de cuidado visual: clic para ver el detalle.
+        tips = card_frame(side)
+        tips.pack(fill="x", pady=(14, 0))
+        top = ctk.CTkFrame(tips, fg_color="transparent")
+        top.pack(fill="x", padx=17, pady=(13, 0))
+        label(top, "Mas consejos para tu vista", 15, TEXT_STRONG, True).pack(side="left")
+        label(top, "Clic para ver detalle", 10, MUTED_SOFT).pack(side="right")
+        tip_rows = ctk.CTkFrame(tips, fg_color="transparent")
+        tip_rows.pack(fill="x", padx=11, pady=(8, 11))
+        for tip_id, title, _summary in EYE_TIPS:
+            row = ctk.CTkFrame(tip_rows, fg_color="#fafbfc", corner_radius=9, cursor="hand2")
+            row.pack(fill="x", pady=(0, 4))
+            # Una sola línea por consejo para que la tarjeta quepa en la columna.
+            label(row, title, 11, TEXT_STRONG, True, bg="#fafbfc").pack(
+                side="left", padx=(10, 4), pady=5
+            )
+            ctk.CTkLabel(
+                row, text="", image=icon_image("chevron_right", 14, "#9aa1b2", 1.8), fg_color="#fafbfc"
+            ).pack(side="right", padx=(0, 10))
+            bind_tree(row, "<Button-1>", lambda _event, rec=tip_id: self._show_detail(rec))
         self.refresh()
+
+    def _show_detail(self, rec_id):
+        self.after(0, lambda: show_recommendation_detail(self, rec_id, getattr(self.state, "settings", None)))
 
     def refresh(self, topic=None):
         self.ambient_panel.refresh(self.state.ambient)

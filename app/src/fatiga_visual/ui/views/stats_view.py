@@ -9,9 +9,17 @@ La vista se refresca con cada evento del bus (varias veces por segundo), pero
 el historial guardado cambia mucho más despacio: SQLite se consulta al abrir la
 pestaña y, después, como mucho cada DB_REFRESH_SECONDS. Consultarlo en cada
 evento dejaba la ventana sin responder con historiales grandes.
+
+Además, las consultas a SQLite se hacen en un hilo de fondo: con una base de
+varias horas de uso (cientos de miles de muestras) cada lectura tarda segundos,
+y hacerla en el hilo de Tk congelaba la ventana al abrir Estadísticas (Windows
+la marcaba "No responde" y parecía que la app se cerraba). La vista se dibuja
+al instante y el gráfico/historial se completan cuando llegan los datos.
 """
 
+import threading
 import time
+import traceback
 import tkinter as tk
 from datetime import datetime
 
@@ -172,6 +180,10 @@ class StatsView(ctk.CTkFrame):
         self.repository = repository
         self._history_signature = None
         self._last_db_refresh = None
+        self._stored_lock = threading.Lock()
+        self._stored_loading = False
+        self._stored_result = None
+        self._stored_poll_job = None
 
         self.page = ctk.CTkScrollableFrame(
             self,
@@ -314,12 +326,12 @@ class StatsView(ctk.CTkFrame):
             return list(self.state.blink_history)
         try:
             rows = self.repository.daily_blinks(days=7)
+            return [
+                (str(row["day"])[5:], int(row["max_blinks"] or 0))
+                for row in rows
+            ]
         except Exception:
             return []
-        return [
-            (str(row["day"])[5:], int(row["max_blinks"] or 0))
-            for row in rows
-        ]
 
     def _history_signature_of(self, sessions):
         return tuple(
@@ -398,8 +410,61 @@ class StatsView(ctk.CTkFrame):
             self._refresh_stored()
         self._refresh_live()
 
-    def _refresh_stored(self):
+    def _load_stored(self):
+        """Lee SQLite. Se ejecuta fuera del hilo de Tk cuando hay repositorio."""
         history = self._daily_history()
+        sessions = []
+        if self.repository is not None:
+            try:
+                sessions = self.repository.session_history(limit=20)
+            except Exception:
+                sessions = []
+        return history, sessions
+
+    def _refresh_stored(self):
+        if self.repository is None:
+            self._apply_stored(*self._load_stored())
+            return
+        with self._stored_lock:
+            if self._stored_loading:
+                return
+            self._stored_loading = True
+        if self._history_signature is None:
+            self.average_label.configure(text="Cargando datos...")
+        threading.Thread(target=self._load_stored_worker, name="stats-loader", daemon=True).start()
+        self._schedule_stored_poll()
+
+    def _load_stored_worker(self):
+        try:
+            result = self._load_stored()
+        except Exception:
+            traceback.print_exc()
+            result = ([], [])
+        with self._stored_lock:
+            self._stored_result = result
+            self._stored_loading = False
+
+    def _schedule_stored_poll(self):
+        if self._stored_poll_job is None:
+            try:
+                self._stored_poll_job = self.after(100, self._poll_stored)
+            except Exception:
+                self._stored_poll_job = None
+
+    def _poll_stored(self):
+        self._stored_poll_job = None
+        with self._stored_lock:
+            result, self._stored_result = self._stored_result, None
+            loading = self._stored_loading
+        if result is not None:
+            try:
+                self._apply_stored(*result)
+            except Exception:
+                traceback.print_exc()
+        if loading:
+            self._schedule_stored_poll()
+
+    def _apply_stored(self, history, sessions):
         self.chart.set_history(history)
         if history:
             average = sum(value for _, value in history) / len(history)
@@ -407,16 +472,19 @@ class StatsView(ctk.CTkFrame):
         else:
             self.average_label.configure(text="Sin datos guardados")
 
-        sessions = []
-        if self.repository is not None:
-            try:
-                sessions = self.repository.session_history(limit=20)
-            except Exception:
-                sessions = []
         self._render_history(sessions)
         self.history_count.configure(
             text=f"{len(sessions)} sesiones guardadas" if self.repository else "Sin almacenamiento"
         )
+
+    def destroy(self):
+        if self._stored_poll_job is not None:
+            try:
+                self.after_cancel(self._stored_poll_job)
+            except Exception:
+                pass
+            self._stored_poll_job = None
+        super().destroy()
 
     def _refresh_live(self):
         self.summary["Tiempo activo"].configure(text=format_clock(self.state.session_seconds))

@@ -96,7 +96,7 @@ def is_valid(payload):
             return False
         if not _is_datetime(payload["timestamp"]) or not _is_datetime(payload["started_at"]):
             return False
-        if payload["kind"] not in ("started", "finished"):
+        if payload["kind"] not in ("started", "finished", "incomplete"):
             return False
         return all(
             _is_non_negative_number(payload[key])

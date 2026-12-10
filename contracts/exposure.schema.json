@@ -41,7 +41,7 @@
         "event": { "const": "exposure.break" },
         "timestamp": { "type": "string", "format": "date-time" },
         "started_at": { "type": "string", "format": "date-time" },
-        "kind": { "enum": ["started", "finished"] },
+        "kind": { "enum": ["started", "finished", "incomplete"] },
         "duration_seconds": { "type": "number", "minimum": 0 },
         "continuous_before_seconds": { "type": "number", "minimum": 0 }
       }
