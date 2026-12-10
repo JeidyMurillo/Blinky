@@ -71,6 +71,32 @@ def long_exposure(minutes):
     )
 
 
+def eye_hydration(session_minutes):
+    return Recommendation(
+        id="eye-hydration",
+        title="Hidrata tus ojos",
+        message=(
+            f"Llevas {session_minutes:.0f} minutos de sesion. Toma agua y parpadea "
+            "despacio 10 veces para repartir la lagrima y evitar el ojo seco."
+        ),
+        severity="low",
+        created_at=datetime.now(),
+    )
+
+
+def long_session_break(session_minutes):
+    return Recommendation(
+        id="long-break",
+        title="Toma un descanso largo",
+        message=(
+            f"Llevas {session_minutes:.0f} minutos frente a la pantalla. Ademas de las "
+            "pausas de 20 s, levantate 10 a 15 minutos: camina y mira por la ventana."
+        ),
+        severity="medium",
+        created_at=datetime.now(),
+    )
+
+
 def lighting_out_of_range(lux, low=True):
     if low:
         title = "Aumenta la iluminacion"

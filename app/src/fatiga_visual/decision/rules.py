@@ -166,6 +166,34 @@ class TwentyTwentyTwenty:
         self._continuous_seconds = 0.0
 
 
+class PeriodicReminder:
+    """Recordatorio por tiempo total de sesión (hidratación, descanso largo).
+
+    Al cumplirse cada periodo devuelve la recomendación durante una ventana
+    corta (`window_seconds`): el motor la emite una sola vez (cooldown) y la
+    retira sola cuando la ventana termina, sin quedar fija en la lista.
+    """
+
+    def __init__(self, minutes_key, factory, window_seconds=300):
+        self.minutes_key = minutes_key
+        self.factory = factory
+        self.window_seconds = float(window_seconds)
+
+    def __call__(self, blink, exposure, ambient, thresholds):
+        if exposure is None:
+            return None
+        minutes = float(thresholds[self.minutes_key] or 0)
+        if minutes <= 0:
+            return None
+        period = minutes * 60.0
+        session = float(getattr(exposure, "session_seconds", 0) or 0)
+        if session < period:
+            return None
+        if session - (session // period) * period >= self.window_seconds:
+            return None
+        return self.factory(session / 60.0)
+
+
 def ambient_light(blink, exposure, ambient, thresholds):
     if not _ambient_data(ambient):
         return None

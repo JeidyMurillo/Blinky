@@ -36,9 +36,24 @@ class BreakDetectorTests(unittest.TestCase):
         self.assertIsNone(self.detector.update(True, self.at(0)))
         self.assertIsNone(self.detector.update(False, self.at(1)))
         self.assertIsNone(self.detector.update(False, self.at(10)))
-        self.assertIsNone(self.detector.update(True, self.at(11)))
+        # Volvió antes de 20 s: no es pausa, se informa como incompleta.
+        event = self.detector.update(True, self.at(11))
+        self.assertEqual(event.kind, "incomplete")
+        self.assertEqual(event.duration_seconds, 10)
         self.assertFalse(self.detector.active)
         self.assertIsNone(self.detector.absent_since)
+
+    def test_very_short_absence_is_ignored(self):
+        self.assertIsNone(self.detector.update(True, self.at(0)))
+        self.assertIsNone(self.detector.update(False, self.at(1)))
+        self.assertIsNone(self.detector.update(True, self.at(2)))
+
+    def test_incomplete_break_matches_exposure_contract(self):
+        from fatiga_visual.exposure.bus import break_payload, is_valid
+
+        self.detector.update(False, self.at(0))
+        event = self.detector.update(True, self.at(12))
+        self.assertTrue(is_valid(break_payload(event)))
 
     def test_long_absence_emits_start_then_finish(self):
         self.assertIsNone(self.detector.update(True, self.at(0)))

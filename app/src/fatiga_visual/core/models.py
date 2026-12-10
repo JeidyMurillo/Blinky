@@ -56,8 +56,9 @@ class ExposureMetrics:
 class BreakEvent:
     """Pausa validada frente a la pantalla.
 
-    `kind` es "started" cuando la ausencia supera el mínimo configurable y
-    "finished" cuando el usuario vuelve a ser detectado.
+    `kind` es "started" cuando la ausencia supera el mínimo configurable,
+    "finished" cuando el usuario vuelve a ser detectado e "incomplete" cuando
+    volvió antes de cumplir el mínimo (la pausa no cuenta).
     """
 
     timestamp: datetime

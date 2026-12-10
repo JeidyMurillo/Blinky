@@ -21,7 +21,7 @@ from datetime import datetime, timedelta
 
 from fatiga_visual.core.config import DEFAULTS
 from fatiga_visual.core.models import RecommendationResolved
-from fatiga_visual.decision import rules
+from fatiga_visual.decision import recommendations, rules
 
 
 _RESOLUTION_MISSES = 2
@@ -50,6 +50,8 @@ class DecisionEngine:
         self._misses = {}
         self._low_blink_rate = rules.SustainedLowBlinkRate()
         self._twenty_twenty = rules.TwentyTwentyTwenty()
+        self._hydration = rules.PeriodicReminder("hydration_minutes", recommendations.eye_hydration)
+        self._long_session = rules.PeriodicReminder("long_break_minutes", recommendations.long_session_break)
 
     def _rules(self):
         return (
@@ -57,6 +59,8 @@ class DecisionEngine:
             self._low_blink_rate,
             rules.prolonged_eye_closure,
             self._twenty_twenty,
+            self._long_session,
+            self._hydration,
             rules.ambient_light,
             rules.ambient_temperature,
             rules.ambient_humidity,

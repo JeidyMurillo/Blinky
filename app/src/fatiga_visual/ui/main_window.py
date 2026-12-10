@@ -10,6 +10,7 @@ Contenido:
 
 import ctypes
 import os
+import traceback
 
 import customtkinter as ctk
 
@@ -171,13 +172,22 @@ class MainWindow(ctk.CTk):
     def show(self, key):
         if self._current == key:
             return
+        # Se construye la vista nueva antes de ocultar la actual: si algo falla
+        # al crearla, la ventana no se queda en blanco (parecía un cierre).
+        if key not in self._views:
+            try:
+                self._views[key] = self._make_view(key)
+            except Exception:
+                traceback.print_exc()
+                return
         if self._current is not None:
             self._views[self._current].pack_forget()
-        if key not in self._views:
-            self._views[key] = self._make_view(key)
         self._current = key
         self._views[key].pack(fill="both", expand=True)
-        self._views[key].refresh()
+        try:
+            self._views[key].refresh()
+        except Exception:
+            traceback.print_exc()
         self._update_tabs()
 
     def _update_tabs(self):
@@ -225,8 +235,9 @@ class MainWindow(ctk.CTk):
             try:
                 alerts.on_state(topic)
             except Exception:
-                # Una notificación fallida no debe detener el panel.
-                pass
+                # Una notificación fallida no debe detener el panel, pero se
+                # registra en consola para poder diagnosticarla.
+                traceback.print_exc()
         if topic in ("camera", "presence", "break"):
             self._update_camera_indicator()
 

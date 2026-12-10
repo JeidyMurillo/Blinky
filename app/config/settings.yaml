@@ -45,7 +45,8 @@ vision:
 
 exposure:
   absent_after_seconds: 10  # tolerancia antes de dejar de contar presencia
-  break_min_seconds: 10     # ausencia mínima para validar una pausa (HU-08)
+  break_min_seconds: 20     # ausencia mínima para validar una pausa 20-20-20 (HU-08): 20 s sin rostro
+  break_incomplete_seconds: 3  # ausencias más cortas se ignoran; entre esto y el mínimo = "pausa incompleta"
 
 # ---------------------------------------------------------------------------
 # Umbrales del motor de decisión (SCRUM-32). Fuente única: este archivo.
@@ -70,6 +71,8 @@ thresholds:
   perclos_min_observation_seconds: 60 # s mínimos observados antes de avisar por PERCLOS; el denominador crece desde 0 y en sesiones cortas un solo cierre parecía fatiga.
   long_closures_per_minute: 3  # cierres >1.5 s por minuto (ver vision.long_closure_seconds): 3 o más sugiere microsueño.
   continuous_minutes: 20       # regla 20-20-20 de la American Academy of Ophthalmology: pausa cada 20 min.
+  hydration_minutes: 60        # recordatorio de hidratación/parpadeo consciente cada 60 min de sesión (prevención de ojo seco).
+  long_break_minutes: 120      # descanso largo de 10-15 min cada 2 h de pantalla (recomendación habitual de salud ocupacional).
   cooldown_seconds: 300        # 5 min sin repetir la misma alerta; antes estaba fijo en DecisionEngine y generaba avisos redundantes.
   lux_min: 300                 # lux mínimos para lectura en interiores (guías de iluminación de oficina / EN 12464-1).
   lux_max: 1000                # lux máximos antes de considerar deslumbramiento sobre la pantalla.
@@ -127,3 +130,8 @@ storage:
 
 preferences:
   path: ""                  # vacío = app/blinky_prefs.json (cámara elegida en la interfaz)
+
+# Alertas de escritorio (notificaciones y ventana de pausa 20-20-20).
+alerts:
+  sound: true               # suena un aviso al mostrar la pausa o una notificación
+  remind_minutes: 5         # "Recordármelo luego" vuelve a mostrar la pausa tras estos minutos

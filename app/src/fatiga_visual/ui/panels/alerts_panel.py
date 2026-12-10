@@ -2,7 +2,9 @@ from datetime import datetime
 
 import customtkinter as ctk
 
-from fatiga_visual.ui.theme import MUTED, TEXT_STRONG, fnt, icon_image, label
+from fatiga_visual.decision.details import recommendation_detail
+from fatiga_visual.ui.theme import MUTED, TEXT_STRONG, bind_tree, fnt, icon_image, label
+from fatiga_visual.ui.widgets.recommendation_detail import show_recommendation_detail
 
 SEVERITY = {
     "high": ("#fff3ef", "#f3d8d1", "#c96e5b", "Prioridad alta"),
@@ -120,8 +122,30 @@ class AlertsPanel(ctk.CTkFrame):
         ).pack(anchor="w", pady=(3, 8))
 
         recommendation_id = recommendation.id
+        settings = getattr(self.state, "settings", None)
+        buttons = ctk.CTkFrame(content, fg_color="transparent")
+        buttons.pack(anchor="w")
+        if recommendation_detail(recommendation_id, settings) is not None:
+            def open_detail(_event=None):
+                self.after(0, lambda: show_recommendation_detail(self, recommendation_id, settings))
+
+            ctk.CTkButton(
+                buttons,
+                text="Ver detalle",
+                command=open_detail,
+                height=34,
+                width=150,
+                corner_radius=7,
+                fg_color=accent,
+                hover_color=accent,
+                text_color="#ffffff",
+                font=fnt(10, True),
+            ).pack(side="left", padx=(0, 8))
+            # Clic en cualquier parte de la tarjeta (menos los botones) abre el detalle.
+            bind_tree(card, "<Button-1>", open_detail)
+            card.configure(cursor="hand2")
         ctk.CTkButton(
-            content,
+            buttons,
             text="Descartar",
             command=lambda: self.after(
                 0, lambda: self.state.dismiss_recommendation(recommendation_id)
@@ -135,4 +159,4 @@ class AlertsPanel(ctk.CTkFrame):
             border_color="#e5e8ef",
             text_color="#656d7e",
             font=fnt(10, True),
-        ).pack(anchor="w")
+        ).pack(side="left")

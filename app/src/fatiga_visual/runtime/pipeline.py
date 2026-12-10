@@ -113,7 +113,8 @@ class RuntimePipeline:
             break_after_minutes=int(settings.get("thresholds.continuous_minutes"))
         )
         self.break_detector = BreakDetector(
-            min_break_seconds=float(settings.get("exposure.break_min_seconds", 20))
+            min_break_seconds=float(settings.get("exposure.break_min_seconds", 20)),
+            min_incomplete_seconds=float(settings.get("exposure.break_incomplete_seconds", 3)),
         )
         self.engine = DecisionEngine(settings, bus)
         self.exposure_bus = ExposureBusPublisher(bus, settings)
@@ -464,6 +465,7 @@ class RuntimePipeline:
             if break_event.kind == "started":
                 # HU-08: la ausencia minima cumplida reinicia el contador.
                 self.timer.take_break()
+            # "incomplete": volvió antes del mínimo; el contador sigue igual.
             self._publish_break_event(break_event)
 
         self.timer.tick(elapsed, present=present)

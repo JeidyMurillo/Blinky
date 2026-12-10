@@ -16,10 +16,16 @@ class BreakDetector:
     `min_break_seconds`. En ese momento devuelve un evento ``started`` (el
     contador continuo debe reiniciarse) y, cuando vuelve el rostro, un evento
     ``finished`` con la duración real de la pausa (HU-08).
+
+    Si el rostro vuelve antes de cumplir el mínimo, pero la ausencia duró al
+    menos `min_incomplete_seconds`, devuelve un evento ``incomplete`` con la
+    duración real: la UI avisa que la pausa 20-20-20 aún no se completó.
+    Las pérdidas más cortas (mirar a un lado, taparse la cara) se ignoran.
     """
 
-    def __init__(self, min_break_seconds=20):
+    def __init__(self, min_break_seconds=20, min_incomplete_seconds=3):
         self.min_break_seconds = max(0.0, float(min_break_seconds))
+        self.min_incomplete_seconds = max(0.0, float(min_incomplete_seconds))
         self.absent_since = None
         self.started_at = None
         self.active = False
@@ -41,7 +47,17 @@ class BreakDetector:
                 self.absent_since = None
                 self.started_at = None
                 return event
-            self.absent_since = None
+            absent_since, self.absent_since = self.absent_since, None
+            if absent_since is not None:
+                absence = max(0.0, (now - absent_since).total_seconds())
+                if absence >= self.min_incomplete_seconds:
+                    return BreakEvent(
+                        timestamp=now,
+                        started_at=absent_since,
+                        kind="incomplete",
+                        duration_seconds=absence,
+                        continuous_before_seconds=continuous_seconds,
+                    )
             return None
 
         if self.absent_since is None:
