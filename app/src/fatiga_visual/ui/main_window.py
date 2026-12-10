@@ -5,6 +5,7 @@ Contenido:
 - Pestanas Monitoreo / Estadisticas / Recomendaciones.
 - Tick de 1 segundo que avanza AppState y anima el parpadeo simulado.
 - Alertas de escritorio (notificaciones y ventana de pausa) aunque esté minimizada.
+- Miniatura de "cámara activa" en segundo plano (minimizada o detrás de otra app).
 """
 
 import ctypes
@@ -25,6 +26,7 @@ from fatiga_visual.ui.theme import (
 from fatiga_visual.ui.views.main_view import MainView
 from fatiga_visual.ui.views.recommendations_view import RecommendationsView
 from fatiga_visual.ui.views.stats_view import StatsView
+from fatiga_visual.ui.widgets.camera_indicator import CameraIndicator
 from fatiga_visual.ui.widgets.desktop_alerts import DesktopAlerts
 
 TABS = (
@@ -39,7 +41,10 @@ WS_EX_APPWINDOW = 0x00040000
 SWP_NOSIZE = 0x0001
 SWP_NOMOVE = 0x0002
 SWP_NOZORDER = 0x0004
+SWP_NOACTIVATE = 0x0010
 SWP_FRAMECHANGED = 0x0020
+WS_EX_TOPMOST = 0x00000008
+HWND_NOTOPMOST = -2
 
 
 class MainWindow(ctk.CTk):
@@ -77,6 +82,8 @@ class MainWindow(ctk.CTk):
 
         self.show("monitoring")
         self.desktop_alerts = DesktopAlerts(self, state, on_open_app=self.bring_to_front)
+        self.camera_indicator = CameraIndicator(self, state, on_open=self._restore_from_indicator)
+        self.bind("<Unmap>", self._on_visibility_change, add="+")
         self._bind_state_wakeup()
         self._tick_job = self.after(1000, self._tick)
         self._poll_job = self.after(self.DASHBOARD_POLL_MS, self._poll_state)
@@ -220,6 +227,114 @@ class MainWindow(ctk.CTk):
             except Exception:
                 # Una notificación fallida no debe detener el panel.
                 pass
+        if topic in ("camera", "presence", "break"):
+            self._update_camera_indicator()
+
+    def _is_minimized(self):
+        try:
+            return self.state() in ("iconic", "withdrawn")
+        except Exception:
+            return False
+
+    def _is_in_background(self):
+        """Minimizada, o con otra aplicación en primer plano.
+
+        Las ventanas propias de Blinky (notificaciones, pausa, miniatura)
+        comparten proceso, así que tocarlas no cuenta como segundo plano.
+        """
+        if self._is_minimized():
+            return True
+        if os.name != "nt":
+            return False
+        try:
+            user32 = ctypes.windll.user32
+            user32.GetForegroundWindow.restype = ctypes.c_void_p
+            user32.GetWindowThreadProcessId.argtypes = (
+                ctypes.c_void_p,
+                ctypes.POINTER(ctypes.c_ulong),
+            )
+            foreground = user32.GetForegroundWindow()
+            if not foreground:
+                return False
+            pid = ctypes.c_ulong(0)
+            user32.GetWindowThreadProcessId(foreground, ctypes.byref(pid))
+            if pid.value != os.getpid():
+                return True
+            # Usar la propia miniatura (arrastrarla, retraerla) no es volver a Blinky.
+            return self._is_indicator_handle(foreground, user32)
+        except Exception:
+            return False
+
+    def _is_indicator_handle(self, handle, user32):
+        indicator = getattr(self, "camera_indicator", None)
+        window = getattr(indicator, "window", None)
+        if window is None:
+            return False
+        try:
+            user32.GetAncestor.restype = ctypes.c_void_p
+            user32.GetAncestor.argtypes = (ctypes.c_void_p, ctypes.c_uint)
+            own = user32.GetAncestor(window.winfo_id(), 2)
+            return bool(own) and user32.GetAncestor(handle, 2) == own
+        except Exception:
+            return False
+
+    def _update_camera_indicator(self):
+        indicator = getattr(self, "camera_indicator", None)
+        if indicator is None:
+            return
+        try:
+            indicator.update(self.app_state.camera_on, self._is_in_background())
+        except Exception:
+            # La miniatura es informativa: un fallo no debe detener el panel.
+            pass
+
+    def _on_visibility_change(self, event=None):
+        if event is not None and event.widget is not self:
+            return
+        # El estado "iconic" se aplica justo después del evento.
+        self.after(50, self._update_camera_indicator)
+
+    def _restore_from_indicator(self):
+        if self._is_minimized():
+            self.deiconify()
+        self.show("monitoring")
+        self.lift()
+        self.focus_force()
+        # Sin "-topmost": al restaurar desde minimizada la ventana se recrea
+        # (overrideredirect) y el estilo "siempre encima" podía quedar pegado.
+        # El clic en la miniatura da permiso para pasar al primer plano.
+        self.after(150, self._bring_to_foreground)
+        self.after(300, self._update_camera_indicator)
+
+    def _bring_to_foreground(self):
+        self.lift()
+        if os.name != "nt":
+            return
+        try:
+            handle, user32 = self._window_handle()
+            user32.SetForegroundWindow.argtypes = (ctypes.c_void_p,)
+            user32.SetForegroundWindow(handle)
+        except Exception:
+            pass
+
+    def _clear_stuck_topmost(self):
+        """Blinky nunca debe tapar a las demás apps de forma permanente."""
+        if os.name != "nt":
+            return
+        try:
+            handle, user32 = self._window_handle()
+            if user32.GetWindowLongW(handle, GWL_EXSTYLE) & WS_EX_TOPMOST:
+                user32.SetWindowPos(
+                    handle,
+                    HWND_NOTOPMOST,
+                    0,
+                    0,
+                    0,
+                    0,
+                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE,
+                )
+        except Exception:
+            pass
 
     def bring_to_front(self):
         """Muestra Blinky desde una notificación, aunque esté minimizada."""
@@ -233,6 +348,8 @@ class MainWindow(ctk.CTk):
         self._poll_job = None
         try:
             self._flush_state_events()
+            self._update_camera_indicator()
+            self._clear_stuck_topmost()
         finally:
             self._poll_job = self.after(self.DASHBOARD_POLL_MS, self._poll_state)
 
@@ -241,6 +358,7 @@ class MainWindow(ctk.CTk):
         try:
             if self.app_state.tick():
                 self.after(180, self.app_state.finish_blink)
+            self._update_camera_indicator()
         finally:
             self._tick_job = self.after(1000, self._tick)
 
@@ -309,6 +427,8 @@ class MainWindow(ctk.CTk):
         self.iconify()
 
     def _on_map(self, event):
+        if event is None or event.widget is self:
+            self.after(50, self._update_camera_indicator)
         if self._pending_borderless:
             self.after_idle(self._restore_borderless)
 
@@ -341,6 +461,10 @@ class MainWindow(ctk.CTk):
         if alerts is not None:
             alerts.close()
             self.desktop_alerts = None
+        indicator = getattr(self, "camera_indicator", None)
+        if indicator is not None:
+            indicator.close()
+            self.camera_indicator = None
         for view in list(self._views.values()):
             try:
                 view.destroy()
