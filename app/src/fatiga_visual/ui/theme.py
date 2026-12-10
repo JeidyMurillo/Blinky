@@ -177,6 +177,10 @@ def render_icon(name, px, color, stroke=1.8):
         line([(9, 5.5), (18.5, 12), (9, 18.5), (9, 5.5)])
     elif name == "arrow":
         line([(14.5, 5.5), (8.5, 12), (14.5, 18.5)])
+    elif name == "alert":
+        line([(12, 3.5), (21.5, 20), (2.5, 20), (12, 3.5)])
+        line([(12, 9.5), (12, 14.2)])
+        ellipse([11.3, 16.4, 12.7, 17.8])
     elif name == "check":
         line([(4.5, 12.5), (9.5, 17.5), (19.5, 6.5)])
     elif name == "close":

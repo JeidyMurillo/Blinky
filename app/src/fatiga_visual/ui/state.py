@@ -56,6 +56,12 @@ class AppState:
         self.camera_on = False
         self.alert_dismissed = False
         self.dismissed_ids = set()
+        # "Posponer": id -> hora a la que la alerta vuelve a mostrarse.
+        self.snoozed_until = {}
+        self._unsnoozed = []
+        # Para el resumen al cerrar: alertas nuevas recibidas en la sesión.
+        self.alerts_received = 0
+        self.started_at = datetime.now()
 
         self.ambient = AmbientReading(
             timestamp=datetime.now(),
@@ -201,6 +207,7 @@ class AppState:
         return topics
 
     def tick(self):
+        self.check_snoozes()
         if not self.running:
             return False
         self._refresh_ambient_stale()
@@ -259,8 +266,48 @@ class AppState:
         return [
             item
             for item in self.ordered_recommendations()
-            if item.id not in self.dismissed_ids
+            if item.id not in self.dismissed_ids and not self.is_snoozed(item.id)
         ]
+
+    @property
+    def snooze_minutes(self):
+        try:
+            return max(1, int(float(self.settings.get("alerts.snooze_minutes", 10))))
+        except (TypeError, ValueError):
+            return 10
+
+    def is_snoozed(self, recommendation_id, now=None):
+        until = self.snoozed_until.get(recommendation_id)
+        return until is not None and (now or datetime.now()) < until
+
+    def snooze_recommendation(self, recommendation_id, minutes=None, now=None):
+        """Oculta la alerta unos minutos; si sigue activa, vuelve a avisar."""
+        minutes = self.snooze_minutes if minutes is None else max(1, float(minutes))
+        self.snoozed_until[recommendation_id] = (now or datetime.now()) + timedelta(minutes=minutes)
+        self.emit("recommendations")
+
+    def check_snoozes(self, now=None):
+        """Libera las alertas cuyo tiempo de espera terminó. Devuelve sus ids."""
+        if not self.snoozed_until:
+            return []
+        now = now or datetime.now()
+        expired = [key for key, until in self.snoozed_until.items() if until <= now]
+        if not expired:
+            return []
+        active = {item.id for item in self.recommendations}
+        for key in expired:
+            self.snoozed_until.pop(key, None)
+            if key in active and key not in self.dismissed_ids:
+                self._unsnoozed.append(key)
+        self.emit("recommendations")
+        if self._unsnoozed:
+            self.emit("unsnoozed")
+        return expired
+
+    def take_unsnoozed(self):
+        """Alertas que vuelven tras posponerse y siguen activas."""
+        ids, self._unsnoozed = self._unsnoozed, []
+        return [item for item in self.recommendations if item.id in ids]
 
     def primary_recommendation(self):
         visible = self.visible_recommendations()
@@ -302,11 +349,13 @@ class AppState:
     def complete_recommendation(self, recommendation_id):
         self.recommendations = [item for item in self.recommendations if item.id != recommendation_id]
         self.dismissed_ids.discard(recommendation_id)
+        self.snoozed_until.pop(recommendation_id, None)
         self.alert_dismissed = False
         self.emit("recommendations")
 
     def dismiss_recommendation(self, recommendation_id):
         self.dismissed_ids.add(recommendation_id)
+        self.snoozed_until.pop(recommendation_id, None)
         self.alert_dismissed = True
         self.emit("recommendations")
 
@@ -319,6 +368,7 @@ class AppState:
             item for item in self.recommendations if item.id != recommendation_id
         ]
         self.dismissed_ids.discard(recommendation_id)
+        self.snoozed_until.pop(recommendation_id, None)
         if len(self.recommendations) == before:
             return
         if not self.recommendations:
@@ -338,6 +388,7 @@ class AppState:
             self.recommendations[self.recommendations.index(existing)] = recommendation
         else:
             self.recommendations.append(recommendation)
+            self.alerts_received += 1
         self.dismissed_ids.discard(recommendation.id)
         self.alert_dismissed = False
         self.emit("recommendations")

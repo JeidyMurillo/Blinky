@@ -18,6 +18,7 @@ import threading
 import time
 from datetime import datetime
 
+from fatiga_visual.core.user_settings import CHANGED_TOPIC as SETTINGS_CHANGED_TOPIC
 from fatiga_visual.core.models import (
     AmbientReading,
     BlinkMetrics,
@@ -86,6 +87,8 @@ class SimulatedPipeline:
         self._blink_fraction = 0.0
         self.engine = DecisionEngine(settings, bus)
         self.exposure_bus = ExposureBusPublisher(bus, settings)
+        if bus is not None:
+            bus.subscribe(SETTINGS_CHANGED_TOPIC, self.apply_settings)
 
         self._ambient = AmbientReading(
             timestamp=datetime.now(),
@@ -110,6 +113,14 @@ class SimulatedPipeline:
         self._break_continuous_before = 0.0
         self._thread = None
         self._stop = threading.Event()
+
+    def apply_settings(self, _payload=None):
+        """La pestaña Ajustes puede cambiar los minutos hasta la pausa."""
+        try:
+            minutes = float(self.settings.get("thresholds.continuous_minutes"))
+            self.timer.break_after = max(1, int(minutes * 60))
+        except (TypeError, ValueError):
+            pass
 
     def start(self):
         if self._thread is not None and self._thread.is_alive():

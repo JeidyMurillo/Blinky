@@ -38,6 +38,37 @@ EYE_TIPS = (
 )
 
 
+# Acción corta (una línea) para las filas de la pestaña Recomendaciones.
+SHORT_ACTIONS = {
+    "light-low": "Enciende una lámpara o abre una cortina.",
+    "light-high": "Cierra una cortina o baja el brillo de la pantalla.",
+    "temperature-low": "Cierra ventanas o abrígate.",
+    "temperature-high": "Ventila la habitación o baja la calefacción.",
+    "humidity-low": "Toma agua y aleja el flujo del aire acondicionado.",
+    "humidity-high": "Ventila el espacio.",
+    "eye-hydration": "Toma agua y parpadea despacio 10 veces.",
+    "long-break": "Levántate y camina 10 a 15 minutos.",
+    "break-20": "Mira a 6 metros durante 20 segundos.",
+    "blink-low": "Parpadea despacio 10 veces y mira a lo lejos.",
+    "eye-closure": "Detén la tarea y descansa la vista.",
+    "blink-light": "Corrige la luz y mira a lo lejos 20 segundos.",
+}
+
+
+def short_action(rec_id):
+    return SHORT_ACTIONS.get(rec_id or "", "")
+
+
+def ambient_ranges(settings=None):
+    """Rangos sanos por métrica para mostrar cuando no hay alerta."""
+    t = _thresholds(settings)
+    return {
+        "light": f"{_num(t['lux_min'])}-{_num(t['lux_max'])} lux",
+        "temperature": f"{_num(t['temperature_min'])}-{_num(t['temperature_max'])} °C",
+        "humidity": f"{_num(t['humidity_min'])}-{_num(t['humidity_max'])} %",
+    }
+
+
 def recommendation_detail(rec_id, settings=None):
     """Devuelve dict(title, about, steps, ranges) para un id de recomendación."""
     t = _thresholds(settings)

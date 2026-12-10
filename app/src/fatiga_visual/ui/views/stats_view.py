@@ -22,9 +22,11 @@ import time
 import traceback
 import tkinter as tk
 from datetime import datetime
+from tkinter import filedialog
 
 import customtkinter as ctk
 
+from fatiga_visual.storage.export import export_sessions_csv
 from fatiga_visual.ui.panels.ambient_panel import AmbientPanel
 from fatiga_visual.ui.theme import (
     BG,
@@ -184,6 +186,8 @@ class StatsView(ctk.CTkFrame):
         self._stored_loading = False
         self._stored_result = None
         self._stored_poll_job = None
+        self._export_result = None
+        self._export_job = None
 
         self.page = ctk.CTkScrollableFrame(
             self,
@@ -290,8 +294,23 @@ class StatsView(ctk.CTkFrame):
             11,
             MUTED_SOFT,
         ).pack(anchor="w", pady=(3, 0))
+        self.export_button = ctk.CTkButton(
+            top,
+            text="Exportar CSV",
+            command=self._export_csv,
+            height=32,
+            width=130,
+            corner_radius=8,
+            fg_color=PURPLE_SOFT,
+            hover_color="#e2deff",
+            text_color="#5a4fd1",
+            font=fnt(10, True),
+            state="normal" if repository is not None else "disabled",
+        )
+        self.export_button.pack(side="right", anchor="n", padx=(12, 0))
         self.history_count = label(top, "", 11, "#8b93a2")
         self.history_count.pack(side="right", anchor="n", pady=(2, 0))
+        self.export_status = label(history_card, "", 10, MUTED)
 
         # Alto para HISTORY_VISIBLE_ROWS sesiones; si hay más, la tabla se
         # desplaza por dentro (con el mouse encima solo se mueve la tabla).
@@ -477,7 +496,58 @@ class StatsView(ctk.CTkFrame):
             text=f"{len(sessions)} sesiones guardadas" if self.repository else "Sin almacenamiento"
         )
 
+    # ------------------------------------------------------------ exportar
+    def _export_csv(self):
+        if self.repository is None or self._export_job is not None:
+            return
+        path = filedialog.asksaveasfilename(
+            parent=self,
+            title="Exportar historial de sesiones",
+            defaultextension=".csv",
+            initialfile=f"blinky_sesiones_{datetime.now():%Y-%m-%d}.csv",
+            filetypes=(("CSV (Excel)", "*.csv"), ("Todos los archivos", "*.*")),
+        )
+        if not path:
+            return
+        self.export_button.configure(state="disabled", text="Exportando…")
+        self._show_export_status("Exportando el historial…", MUTED)
+        # Con bases grandes la consulta tarda: se hace fuera del hilo de Tk.
+        threading.Thread(target=self._export_worker, args=(path,), daemon=True).start()
+        self._export_job = self.after(150, self._poll_export)
+
+    def _export_worker(self, path):
+        try:
+            rows = export_sessions_csv(self.repository, path)
+            result = (True, f"Listo: {rows} sesiones exportadas a {path}")
+        except Exception as exc:
+            traceback.print_exc()
+            result = (False, f"No se pudo exportar: {exc}")
+        with self._stored_lock:
+            self._export_result = result
+
+    def _poll_export(self):
+        with self._stored_lock:
+            result, self._export_result = self._export_result, None
+        if result is None:
+            self._export_job = self.after(150, self._poll_export)
+            return
+        self._export_job = None
+        ok, message = result
+        self.export_button.configure(state="normal", text="Exportar CSV")
+        self._show_export_status(message, "#27845e" if ok else "#b0473a")
+
+    def _show_export_status(self, text, color):
+        self.export_status.configure(text=text, fg=color)
+        if not self.export_status.winfo_manager():
+            self.export_status.pack(anchor="w", padx=20, pady=(0, 12), before=self.history_body)
+
     def destroy(self):
+        if self._export_job is not None:
+            try:
+                self.after_cancel(self._export_job)
+            except Exception:
+                pass
+            self._export_job = None
         if self._stored_poll_job is not None:
             try:
                 self.after_cancel(self._stored_poll_job)

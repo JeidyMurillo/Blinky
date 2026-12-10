@@ -19,6 +19,9 @@ from datetime import datetime
 from pathlib import Path
 
 
+# Tema del bus para pedir una calibración nueva desde la interfaz.
+RECALIBRATE_TOPIC = "vision.recalibrate"
+
 def _seconds(timestamp):
     if timestamp is None:
         return time.monotonic()
