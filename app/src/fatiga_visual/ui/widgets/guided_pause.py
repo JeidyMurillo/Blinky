@@ -1,13 +1,18 @@
 """Pausa guiada de 20 segundos (botón "Iniciar pausa de 20 s").
 
-Muestra una cuenta regresiva con la instrucción de la regla 20-20-20 y suena
-al terminar. Si el usuario se aleja de la cámara durante la pausa, el
-detector de pausas del pipeline la registra como pausa válida.
+Muestra la instrucción de la regla 20-20-20 y suena al terminar. Cuando la
+cámara está activa, la cuenta solo avanza mientras el rostro NO está frente a
+la cámara: si el usuario sigue mirando la pantalla la pausa no se da por
+completada (el detector de pausas del pipeline usa el mismo criterio para
+registrarla). Sin cámara real no se puede verificar y se usa un temporizador.
 """
+
+import math
 
 import customtkinter as ctk
 
 from fatiga_visual.ui.theme import (
+    AMBER_TEXT,
     CARD,
     GREEN,
     GREEN_TEXT,
@@ -26,9 +31,21 @@ WIDTH = 460
 _current = {"window": None}
 
 
+TICK_MS = 250
+
+
 class GuidedPause:
-    def __init__(self, master, seconds=20, sound=True):
+    INSTRUCTION = "Aparta la vista y mira un punto a 6 metros. Parpadea despacio."
+    NOT_AWAY = (
+        "Aún te vemos frente a la cámara. Aléjate de la pantalla y mira un punto "
+        "a 6 metros: la cuenta solo avanza mientras no estás frente a ella."
+    )
+
+    def __init__(self, master, seconds=20, sound=True, state=None):
+        self.state = state
         self.seconds = int(seconds)
+        self.elapsed = 0.0
+        self.done = False
         self.remaining = self.seconds
         self.sound = sound
         self._job = None
@@ -49,7 +66,7 @@ class GuidedPause:
         self.count.pack(anchor="center", pady=(6, 0))
         self.message = label(
             inner,
-            "Aparta la vista y mira un punto a 6 metros. Parpadea despacio.",
+            self.INSTRUCTION,
             12,
             MUTED,
             anchor="center",
@@ -76,28 +93,54 @@ class GuidedPause:
         )
         self.button.pack(anchor="center", pady=(18, 0))
 
+        # Reserva el alto del mensaje más largo para que no se recorte.
+        self.message.configure(text=self.NOT_AWAY)
         self.window.update_idletasks()
         height = card.winfo_reqheight()
+        self.message.configure(text=self.INSTRUCTION)
         left, top, right, bottom = get_work_area()
         x = left + (right - left - WIDTH) // 2
         y = top + (bottom - top - height) // 2
         self.window.geometry(f"{WIDTH}x{height}+{x}+{y}")
         self.window.deiconify()
         self.window.lift()
-        self._job = self.window.after(1000, self._tick)
+        self._job = self.window.after(TICK_MS, self._tick)
+
+    def verified(self):
+        """True si la cámara real puede confirmar que el usuario se alejó."""
+        state = self.state
+        if state is None or not getattr(state, "camera_on", False):
+            return False
+        status = getattr(state, "vision_status", None)
+        if status is None or getattr(status, "backend", "") == "simulated":
+            return False
+        return True
 
     def _tick(self):
         self._job = None
-        if self.window is None:
+        if self.window is None or self.done:
             return
-        self.remaining -= 1
-        self.progress.set((self.seconds - self.remaining) / max(1, self.seconds))
-        if self.remaining > 0:
+        if self.verified():
+            # Solo cuenta el tiempo seguido sin rostro frente a la cámara.
+            self.elapsed = self.state.away_seconds()
+            if self.elapsed <= 0:
+                self.message.configure(
+                    text=self.NOT_AWAY,
+                    fg=AMBER_TEXT,
+                )
+            else:
+                self.message.configure(text=self.INSTRUCTION, fg=MUTED)
+        else:
+            self.elapsed += TICK_MS / 1000.0
+        self.remaining = max(0, math.ceil(self.seconds - self.elapsed))
+        self.progress.set(min(1.0, self.elapsed / max(1, self.seconds)))
+        if self.elapsed < self.seconds:
             self.count.configure(text=str(self.remaining))
-            self._job = self.window.after(1000, self._tick)
+            self._job = self.window.after(TICK_MS, self._tick)
             return
+        self.done = True
         self.count.configure(text="¡Listo!", fg=GREEN_TEXT)
-        self.message.configure(text="Pausa completada. Ya puedes continuar trabajando.")
+        self.message.configure(text="Pausa completada. Ya puedes continuar trabajando.", fg=MUTED)
         self.progress.configure(progress_color=GREEN)
         self.button.configure(
             text="Continuar", fg_color=PURPLE, hover_color=PURPLE_DARK, text_color="#ffffff", border_width=0
@@ -122,10 +165,10 @@ class GuidedPause:
             _current["pause"] = None
 
 
-def start_guided_pause(master, seconds=20, sound=True):
+def start_guided_pause(master, seconds=20, sound=True, state=None):
     previous = _current.get("pause")
     if previous is not None:
         previous.close()
-    pause = GuidedPause(master, seconds=seconds, sound=sound)
+    pause = GuidedPause(master, seconds=seconds, sound=sound, state=state)
     _current["pause"] = pause
     return pause

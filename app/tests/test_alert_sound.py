@@ -176,3 +176,163 @@ class PeriodicReminderTests(unittest.TestCase):
         self.assertEqual(at(60 * 60 + 10).id, "eye-hydration")
         self.assertIsNone(at(66 * 60))
         self.assertIsNotNone(at(120 * 60 + 5))
+
+
+class FakeToast:
+    GAP = 12
+    def __init__(self, master, recommendation, **kwargs):
+        self.recommendation = recommendation
+        self.kwargs = kwargs
+        self.recommendation_ids = kwargs.get("recommendation_ids") or [recommendation.id]
+        self.kind = "ambient" if recommendation.id == "ambient-group" or desktop_alerts.sound_for(recommendation) == "ambient" else ""
+        self.window = object()
+        self.on_closed = kwargs.get("on_closed")
+        self.height = 100
+
+    def place(self, offset):
+        pass
+
+    def close(self):
+        self.window = None
+
+
+def rec(rec_id, severity="medium"):
+    return SimpleNamespace(id=rec_id, title=rec_id, message="", severity=severity)
+
+
+class SmarterNotificationTests(unittest.TestCase):
+    def make(self, recommendations, break_active=False):
+        state = fake_state()
+        state.recommendations = recommendations
+        state.break_active = break_active
+        alerts = DesktopAlerts(FakeMaster(), state)
+        return state, alerts
+
+    def test_fatigue_alert_stays_and_offers_a_guided_pause(self):
+        _, alerts = self.make([rec("blink-low", "high")])
+        with mock.patch.object(desktop_alerts, "NotificationToast", FakeToast), \
+                mock.patch.object(desktop_alerts, "play_alert_sound") as play:
+            alerts.notify(rec("blink-low", "high"))
+        toast = alerts.toasts[0]
+        self.assertEqual(toast.kwargs["timeout_ms"], 0)
+        self.assertEqual(toast.kwargs["action"][0], "Iniciar pausa de 20 s")
+        play.assert_called_once_with("fatigue", widget=alerts.master)
+
+    def test_simultaneous_ambient_alerts_are_grouped(self):
+        items = [rec("light-low"), rec("temperature-high", "low"), rec("humidity-high", "low")]
+        _, alerts = self.make(items)
+        with mock.patch.object(desktop_alerts, "NotificationToast", FakeToast), \
+                mock.patch.object(desktop_alerts, "play_alert_sound"):
+            for item in items:
+                alerts.notify(item)
+        self.assertEqual(len(alerts.toasts), 1)
+        grouped = alerts.toasts[0]
+        self.assertEqual(grouped.recommendation.id, "ambient-group")
+        self.assertEqual(set(grouped.recommendation_ids), {"light-low", "temperature-high", "humidity-high"})
+        self.assertIn("3 avisos", grouped.recommendation.title)
+        self.assertEqual(grouped.recommendation.severity, "medium")
+
+    def test_non_urgent_alerts_wait_until_the_break_ends(self):
+        state, alerts = self.make([rec("light-low")], break_active=True)
+        with mock.patch.object(desktop_alerts, "NotificationToast", FakeToast), \
+                mock.patch.object(desktop_alerts, "play_alert_sound"):
+            alerts.notify(rec("light-low"))
+            self.assertEqual(alerts.toasts, [])
+            state.break_active = False
+            alerts.on_state("break")
+        self.assertEqual([toast.recommendation.id for toast in alerts.toasts], ["light-low"])
+
+
+class AwaySecondsTests(unittest.TestCase):
+    def test_counts_time_without_face_only_with_real_camera(self):
+        from datetime import datetime, timedelta
+
+        from fatiga_visual.core.events import EventBus
+        from fatiga_visual.ui.state import AppState
+
+        state = AppState(Settings({}), EventBus(), simulate=False, seed_demo=False)
+        state.camera_on = True
+        start = datetime(2026, 1, 1, 12, 0, 0)
+        state.update_vision_status(SimpleNamespace(backend="mediapipe", face_found=False, timestamp=start))
+        self.assertEqual(state.away_seconds(now=start + timedelta(seconds=12)), 12)
+        state.update_vision_status(SimpleNamespace(backend="mediapipe", face_found=True, timestamp=start))
+        self.assertEqual(state.away_seconds(), 0)
+        state.update_vision_status(SimpleNamespace(backend="simulated", face_found=False, timestamp=start))
+        self.assertEqual(state.away_seconds(), 0)
+
+
+def _pause_state(camera_on=True, backend="mediapipe"):
+    from types import SimpleNamespace
+
+    from fatiga_visual.ui.state import AppState
+
+    state = AppState.__new__(AppState)
+    state.camera_on = camera_on
+    state.vision_status = SimpleNamespace(backend=backend)
+    state.face_away_since = None
+    return state
+
+
+def _fake_pause(state, seconds=20):
+    from fatiga_visual.ui.widgets import guided_pause
+
+    pause = guided_pause.GuidedPause.__new__(guided_pause.GuidedPause)
+    pause.state = state
+    pause.seconds = seconds
+    pause.elapsed = 0.0
+    pause.done = False
+    pause.remaining = seconds
+    pause.sound = False
+    pause._job = None
+    calls = {}
+
+    class Widget:
+        def __init__(self, name):
+            self.name = name
+
+        def configure(self, **kw):
+            calls.setdefault(self.name, []).append(kw)
+
+        def set(self, value):
+            calls.setdefault(self.name + ".set", []).append(value)
+
+        def after(self, ms, fn):
+            return "job"
+
+    pause.window = Widget("window")
+    pause.count = Widget("count")
+    pause.message = Widget("message")
+    pause.progress = Widget("progress")
+    pause.button = Widget("button")
+    return pause, calls
+
+
+def test_guided_pause_does_not_complete_while_face_in_front():
+    state = _pause_state()
+    pause, calls = _fake_pause(state)
+    for _ in range(200):  # 50 s de ticks con el rostro presente
+        pause._tick()
+    assert not pause.done
+    assert pause.elapsed == 0
+    assert calls["message"][-1]["text"] == pause.NOT_AWAY
+
+
+def test_guided_pause_completes_after_20s_away():
+    from datetime import datetime, timedelta
+
+    state = _pause_state()
+    pause, _ = _fake_pause(state)
+    state.face_away_since = datetime.now() - timedelta(seconds=10)
+    pause._tick()
+    assert not pause.done and pause.remaining == 10
+    state.face_away_since = datetime.now() - timedelta(seconds=21)
+    pause._tick()
+    assert pause.done
+
+
+def test_guided_pause_without_camera_uses_timer():
+    state = _pause_state(camera_on=False)
+    pause, _ = _fake_pause(state)
+    for _ in range(80):
+        pause._tick()
+    assert pause.done

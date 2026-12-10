@@ -50,6 +50,7 @@ class AppState:
         self.break_history = []
         self.active_break = None
         self.last_incomplete_break = None
+        self.face_away_since = None
         self.last_break_at = None
         self.presence_state = None
         self.running = True
@@ -156,6 +157,13 @@ class AppState:
     @property
     def break_due(self):
         return self.continuous_seconds >= self.break_after_seconds
+
+    def away_seconds(self, now=None):
+        """Segundos seguidos sin rostro frente a la cámara (0 si está presente)."""
+        since = getattr(self, "face_away_since", None)
+        if since is None:
+            return 0.0
+        return max(0.0, ((now or datetime.now()) - since).total_seconds())
 
     @property
     def break_active(self):
@@ -439,6 +447,13 @@ class AppState:
             return
         self.vision_status = status
         self.calibration_progress = getattr(status, "calibration_progress", 1.0)
+        # Desde cuándo la cámara no ve el rostro: la ventana de pausa muestra
+        # el avance hacia los 20 s. Sin cámara o en modo simulado no cuenta.
+        real = getattr(status, "backend", "") != "simulated" and getattr(self, "camera_on", True)
+        if not real or getattr(status, "face_found", True):
+            self.face_away_since = None
+        elif self.face_away_since is None:
+            self.face_away_since = getattr(status, "timestamp", None) or datetime.now()
         self.emit("vision")
 
     def update_exposure(self, metrics):

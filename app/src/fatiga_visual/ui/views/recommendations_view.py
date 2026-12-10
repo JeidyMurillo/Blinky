@@ -182,7 +182,7 @@ class RecommendationsView(ctk.CTkFrame):
         get = getattr(self.settings, "get", None)
         if get:
             sound = bool(get("alerts.sound", True))
-        self.after(0, lambda: start_guided_pause(self, 20, sound=sound))
+        self.after(0, lambda: start_guided_pause(self, 20, sound=sound, state=self.state))
 
     def _link(self, parent, text, command, bg, color="#5a4fd1"):
         widget = label(parent, text, 10, color, True, bg=bg)
